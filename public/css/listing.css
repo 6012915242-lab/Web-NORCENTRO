@@ -533,3 +533,38 @@
     max-width: 120px;
   }
 }
+.catalog-search {
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  border: 1px solid #d9dee6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.catalog-search h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.15rem;
+}
+
+.catalog-search label {
+  display: block;
+  margin-bottom: .4rem;
+}
+
+.catalog-search input {
+  width: 100%;
+  max-width: 34rem;
+  padding: .7rem .8rem;
+  border: 1px solid #c9d1dc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.catalog-search ul {
+  padding-left: 1.25rem;
+  line-height: 1.8;
+}
+
+.catalog-search a {
+  font-weight: 700;
+}

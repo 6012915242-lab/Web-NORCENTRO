@@ -15,6 +15,15 @@ use App\Configuracion\Herramientas;
         <a class="text-link" href="index.php?page=ofertas">Ver ofertas →</a>
     </section>
 
+    <section class="catalog-search" aria-labelledby="titulo-busqueda-rapida">
+        <h2 id="titulo-busqueda-rapida">Buscar por marca o modelo</h2>
+        <label for="busqueda-rapida">Escribe el nombre de una motocicleta</label>
+        <input id="busqueda-rapida" type="search" maxlength="100" autocomplete="off"
+               placeholder="Por ejemplo, Pulsar o Yamaha">
+        <p id="estado-busqueda" role="status" aria-live="polite"></p>
+        <ul id="resultados-busqueda" hidden></ul>
+    </section>
+
     <form class="catalog-filters" method="get" action="index.php">
         <input type="hidden" name="page" value="catalogo">
         <label>

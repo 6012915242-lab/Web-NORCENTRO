@@ -157,6 +157,9 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 </footer>
 <script src="js/app.js?v=20261103-recargo-credito" defer></script>
 <script src="js/cart.js?v=20260929-credit-review" defer></script>
+<?php if ($pagina === 'catalogo'): ?>
+  <script src="js/busqueda-catalogo.js" defer></script>
+<?php endif; ?>
 <?php if ($pagina === 'compra'): ?>
   <script src="js/order-status.js?v=20260927-mp" defer></script>
 <?php endif; ?>
