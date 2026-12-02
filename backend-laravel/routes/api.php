@@ -4,6 +4,7 @@
 use App\Http\Controllers\Api\CatalogoController;
 use App\Http\Controllers\Api\ClienteController;
 use App\Http\Controllers\Api\ConsultaDniController;
+use App\Http\Controllers\Api\ConsultaGuardadaController;
 use App\Http\Controllers\Api\InventarioController;
 use App\Http\Controllers\Api\OfertaController;
 use App\Http\Controllers\Api\SolicitudesCreditoController;
@@ -12,10 +13,14 @@ use App\Http\Middleware\ExigirSesionApi;
 use App\Http\Middleware\VerificarPermiso;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/motos', [CatalogoController::class, 'index']);
-Route::get('/motos/{id}', [CatalogoController::class, 'show'])->whereNumber('id');
+Route::get('/motos', [CatalogoController::class, 'index'])->name('api.motos.index');
+Route::get('/motos/{id}', [CatalogoController::class, 'show'])->whereNumber('id')->name('api.motos.show');
 
 Route::middleware(['web', ExigirSesionApi::class])->group(function (): void {
+    Route::get('/consultas-guardadas', [ConsultaGuardadaController::class, 'index']);
+    Route::post('/consultas-guardadas', [ConsultaGuardadaController::class, 'store']);
+    Route::get('/consultas-guardadas/{id}', [ConsultaGuardadaController::class, 'show'])->whereNumber('id');
+    Route::delete('/consultas-guardadas/{id}', [ConsultaGuardadaController::class, 'destroy'])->whereNumber('id');
     Route::middleware(VerificarPermiso::class.':ventas.registrar')->group(function (): void {
         Route::get('/ventas', [VentasController::class, 'index']);
         Route::get('/ventas/{id}', [VentasController::class, 'show'])->whereNumber('id');

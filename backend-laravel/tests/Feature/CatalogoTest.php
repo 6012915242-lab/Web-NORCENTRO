@@ -97,4 +97,21 @@ class CatalogoTest extends TestCase
 
         $this->getJson('/api/motos?buscar=Bajaj')->assertOk()->assertJsonCount(0, 'data');
     }
+    public function test_busqueda_q_admite_marca_y_modelo(): void
+    {
+        $this->getJson('/api/motos?q=Bajaj')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/api/motos?q=Pulsar')->assertOk()->assertJsonPath('data.0.modelo', 'Pulsar');
+        $this->getJson('/api/motos?q=sin-coincidencias')->assertOk()->assertJsonCount(0, 'data');
+    }
+
+    public function test_rechaza_busqueda_invalida_y_devuelve_json(): void
+    {
+        $this->getJson('/api/motos?q=' . str_repeat('a', 101))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('q');
+
+        $this->getJson('/api/motos?q[]=dato')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('q');
+    }
 }

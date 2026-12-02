@@ -14,6 +14,10 @@ class ExigirSesionApi
             return response()->json(['mensaje' => 'Debes iniciar sesión para acceder a este recurso.'], 401);
         }
 
+        if ($solicitud->user()->estado !== 'Activo') {
+            return response()->json(['mensaje' => 'La cuenta no está activa.'], 403);
+        }
+
         return $siguiente($solicitud);
     }
 }

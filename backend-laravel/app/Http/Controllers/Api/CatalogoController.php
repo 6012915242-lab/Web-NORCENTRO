@@ -13,9 +13,14 @@ class CatalogoController extends Controller
 
     public function index(Request $solicitud): JsonResponse
     {
-        $datos = $solicitud->validate(['buscar' => ['nullable', 'string', 'max:100']]);
+        $datos = $solicitud->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'buscar' => ['nullable', 'string', 'max:100'],
+        ]);
 
-        return response()->json($this->catalogo->listar(trim($datos['buscar'] ?? '')));
+        $busqueda = $datos['q'] ?? $datos['buscar'] ?? '';
+
+        return response()->json($this->catalogo->listar(trim($busqueda)));
     }
 
     public function show(int $id): JsonResponse
