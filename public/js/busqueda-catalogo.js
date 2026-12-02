@@ -42,7 +42,12 @@
 
         enlace.href = `index.php?page=moto&id=${encodeURIComponent(moto.id)}`;
         enlace.textContent = `${moto.marca} ${moto.modelo}`;
-        detalle.textContent = ` · ${moto.cilindrada} cc · ${moto.disponibles} disponible(s)`;
+        const precio = Number(moto.precio).toLocaleString('es-PE', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        const oferta = moto.en_oferta ? ' · Oferta' : '';
+        detalle.textContent =  ` · ${moto.cilindrada} cc · S/ ${precio}${oferta} · ${moto.disponibles} disponible(s)`;
         elemento.append(enlace, detalle);
         lista.append(elemento);
       });

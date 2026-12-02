@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+/** Comprueba accesos anónimos y CSRF sin crear ni modificar registros. */
+$base = rtrim($argv[1] ?? 'http://localhost/norcentro_web/public', '/');
+
+function solicitar(string $url, string $metodo = 'GET', string $contenido = ''): array
+{
+    $contexto = stream_context_create([
+        'http' => [
+            'method' => $metodo,
+            'ignore_errors' => true,
+            'follow_location' => 0,
+            'timeout' => 10,
+            'header' => "Content-Type: application/json\r\nAccept: application/json\r\n",
+            'content' => $contenido,
+        ],
+    ]);
+    $cuerpo = @file_get_contents($url, false, $contexto);
+    $cabeceras = $http_response_header ?? [];
+    $estados = array_values(array_filter($cabeceras, static fn (string $linea): bool => str_starts_with($linea, 'HTTP/')));
+    preg_match('/\s(\d{3})\s/', end($estados) ?: '', $coincidencias);
+    return [(int) ($coincidencias[1] ?? 0), $cuerpo ?: '', $cabeceras];
+}
+
+$errores = 0;
+foreach (['clientes', 'ventas', 'creditos', 'inventario', 'motos'] as $pagina) {
+    [$estado, , $cabeceras] = solicitar($base . '/index.php?page=' . $pagina);
+    $correcto = $estado === 302 && (bool) preg_grep('/^Location:.*page=login/i', $cabeceras);
+    echo ($correcto ? 'OK' : 'ERROR') . " - $pagina exige sesión\n";
+    $errores += $correcto ? 0 : 1;
+}
+
+foreach (['pedidos.php', 'consulta-dni.php'] as $api) {
+    [$estado] = solicitar($base . '/api/' . $api, 'POST', '{}');
+    $correcto = $estado === 403;
+    echo ($correcto ? 'OK' : 'ERROR') . " - $api rechaza solicitud sin CSRF (HTTP $estado)\n";
+    $errores += $correcto ? 0 : 1;
+}
+
+exit($errores === 0 ? 0 : 1);
