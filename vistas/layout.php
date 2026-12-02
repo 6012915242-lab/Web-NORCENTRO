@@ -176,9 +176,9 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
   <script src="js/asistente.js" defer></script>
 <?php endif; ?>
 <script src="js/app.js?v=20261103-recargo-credito" defer></script>
-<script src="js/cart.js?v=20260929-credit-review" defer></script>
+<script src="js/cart.js?v=20261202-json" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
-  <script src="js/busqueda-catalogo.js?v=20261201-tarjetas" defer></script>
+  <script src="js/busqueda-catalogo.js?v=20261202-json" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'ofertas'): ?>
   <script src="js/busqueda-ofertas.js?v=1" defer></script>

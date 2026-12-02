@@ -1,28 +1,102 @@
+// Consulta JSON y construye las tarjetas de los resultados en el navegador.
 (() => {
   const campo = document.querySelector('#busqueda-rapida');
   const estado = document.querySelector('#estado-busqueda');
   const contador = document.querySelector('.catalog-result-count');
-  const sinResultados = document.querySelector('#catalogo-sin-resultados');
-  const tarjetas = [...document.querySelectorAll('.product-card[data-moto-id]')];
+  const grid = document.querySelector('.product-grid');
+  if (!campo || !estado || !contador || !grid) return;
 
-  if (!campo || !estado || !contador || !sinResultados) {
-    return;
-  }
+  const tarjetasOriginales = [...document.querySelectorAll('.product-card[data-moto-id]')];
+  const contenidoOriginal = [...grid.children];
+  const idsPermitidos = new Set(tarjetasOriginales.map((tarjeta) => Number(tarjeta.dataset.motoId)));
 
   let temporizador;
   let peticionActual;
   let numeroBusqueda = 0;
 
-  function mostrarTarjetas(ids) {
-    let cantidad = 0;
-    tarjetas.forEach((tarjeta) => {
-      const visible = ids === null || ids.has(Number(tarjeta.dataset.motoId));
-      tarjeta.hidden = !visible;
-      if (visible) cantidad += 1;
-    });
+  function crearElemento(etiqueta, clase, texto) {
+    const elemento = document.createElement(etiqueta);
+    if (clase) elemento.className = clase;
+    if (texto !== undefined) elemento.textContent = texto;
+    return elemento;
+  }
 
+  function dinero(valor) {
+    return `S/ ${Number(valor).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+
+  function crearTarjeta(moto) {
+    const id = Number(moto.id);
+    const disponibles = Number(moto.disponibles);
+    const url = `index.php?page=moto&id=${encodeURIComponent(id)}`;
+    const articulo = crearElemento('article', 'product-card');
+    articulo.dataset.motoId = String(id);
+
+    const stock = crearElemento('span', `catalog-stock ${disponibles > 0 ? 'available' : 'unavailable'}`, disponibles > 0 ? 'Disponible' : 'Sin stock');
+    const imagenLink = crearElemento('a', 'product-image');
+    imagenLink.href = url;
+    const imagen = crearElemento('img');
+    imagen.src = moto.imagen;
+    imagen.alt = `${moto.marca} ${moto.modelo}`;
+    imagenLink.append(imagen);
+
+    const informacion = crearElemento('div', 'product-info');
+    const marca = crearElemento('span', 'eyebrow', moto.marca);
+    const titulo = crearElemento('h3');
+    const enlaceTitulo = crearElemento('a', 'product-title', moto.modelo);
+    enlaceTitulo.href = url;
+    titulo.append(enlaceTitulo);
+    const caracteristicas = crearElemento('p', '', `${moto.cilindrada} cc · ${moto.anio}`);
+    const descripcion = crearElemento('p', 'product-description', moto.descripcion);
+    informacion.append(marca, titulo, caracteristicas, descripcion);
+
+    if (Array.isArray(moto.colores) && moto.colores.length) {
+      const filaColores = crearElemento('div', 'catalog-color-row');
+      filaColores.append(crearElemento('span', '', 'Colores'));
+      moto.colores.forEach((color) => {
+        const enlace = crearElemento('a', 'catalog-color-swatch');
+        enlace.href = `${url}&color=${encodeURIComponent(Number(color.id))}`;
+        if (/^#[0-9a-f]{6}$/i.test(color.codigo_hex)) enlace.style.setProperty('--swatch-color', color.codigo_hex);
+        enlace.title = color.nombre;
+        enlace.setAttribute('aria-label', `Ver ${color.nombre}`);
+        filaColores.append(enlace);
+      });
+      const masColores = crearElemento('a', 'catalog-color-more', 'Ver colores');
+      masColores.href = url;
+      filaColores.append(masColores);
+      informacion.append(filaColores);
+    }
+
+    const precio = crearElemento('div', 'product-bottom');
+    if (moto.en_oferta && moto.precio_normal !== null) precio.append(crearElemento('s', '', dinero(moto.precio_normal)));
+    precio.append(crearElemento('strong', '', dinero(moto.precio)));
+    precio.append(crearElemento('span', '', `${disponibles} disponibles`));
+
+    const acciones = crearElemento('div', 'catalog-card-actions');
+    const detalle = crearElemento('a', 'text-link detail-link', 'Ver ficha →');
+    detalle.href = url;
+    const boton = crearElemento('button', 'button primary add-to-cart', 'Agregar al carrito');
+    boton.type = 'button';
+    boton.disabled = disponibles < 1;
+    boton.dataset.id = String(id);
+    boton.dataset.name = `${moto.marca} ${moto.modelo}`;
+    boton.dataset.price = String(moto.precio);
+    boton.dataset.colorId = String(moto.colores?.[0]?.id || 0);
+    boton.dataset.color = moto.colores?.[0]?.nombre || moto.color;
+    boton.dataset.image = moto.imagen;
+    acciones.append(detalle, boton);
+    informacion.append(precio, acciones);
+    articulo.append(stock, imagenLink, informacion);
+    return articulo;
+  }
+
+  function actualizarContador(cantidad) {
     contador.textContent = `${cantidad} ${cantidad === 1 ? 'modelo encontrado' : 'modelos encontrados'}`;
-    sinResultados.hidden = cantidad > 0 || (ids === null && tarjetas.length === 0);
+  }
+
+  function restaurarCatalogo() {
+    grid.replaceChildren(...contenidoOriginal);
+    actualizarContador(tarjetasOriginales.length);
   }
 
   async function buscar(termino, numero) {
@@ -37,16 +111,23 @@
         signal: controlador.signal,
       });
       if (!respuesta.ok) throw new Error('No se pudo completar la búsqueda.');
-
       const resultado = await respuesta.json();
       if (numero !== numeroBusqueda) return;
       if (!Array.isArray(resultado.datos)) throw new Error('Respuesta no válida.');
 
-      mostrarTarjetas(new Set(resultado.datos.map((moto) => Number(moto.id))));
+      const motos = resultado.datos.filter((moto) => idsPermitidos.has(Number(moto.id)));
+      if (motos.length) {
+        grid.replaceChildren(...motos.map(crearTarjeta));
+      } else {
+        const vacio = crearElemento('div', 'empty-state panel');
+        vacio.append(crearElemento('p', '', 'No encontramos motos para esta búsqueda con los filtros seleccionados.'));
+        grid.replaceChildren(vacio);
+      }
+      actualizarContador(motos.length);
       estado.textContent = '';
     } catch (error) {
       if (error.name !== 'AbortError' && numero === numeroBusqueda) {
-        mostrarTarjetas(null);
+        restaurarCatalogo();
         estado.textContent = 'No se pudo realizar la búsqueda. Inténtalo nuevamente.';
       }
     }
@@ -57,13 +138,11 @@
     peticionActual?.abort();
     const numero = ++numeroBusqueda;
     const termino = campo.value.trim();
-
     if (!termino) {
-      mostrarTarjetas(null);
+      restaurarCatalogo();
       estado.textContent = '';
       return;
     }
-
     estado.textContent = 'Preparando búsqueda...';
     temporizador = setTimeout(() => buscar(termino, numero), 350);
   });

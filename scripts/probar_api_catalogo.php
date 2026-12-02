@@ -35,6 +35,16 @@ foreach ($pruebas as [$nombre, $url, $metodo, $esperado]) {
     $correcto = $estado === $esperado && is_array($datos);
     if ($esperado === 200) {
         $correcto = $correcto && isset($datos['datos']) && is_array($datos['datos']);
+        foreach ($datos['datos'] ?? [] as $moto) {
+            $correcto = $correcto
+                && is_int($moto['id'] ?? null)
+                && is_string($moto['marca'] ?? null)
+                && is_string($moto['modelo'] ?? null)
+                && is_string($moto['imagen'] ?? null)
+                && is_array($moto['colores'] ?? null)
+                && is_numeric($moto['precio'] ?? null)
+                && is_int($moto['disponibles'] ?? null);
+        }
     }
     echo ($correcto ? 'OK' : 'ERROR') . " - $nombre (HTTP $estado)\n";
     $errores += $correcto ? 0 : 1;

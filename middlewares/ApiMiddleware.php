@@ -17,11 +17,15 @@ use PDO;
  */
 final class ApiMiddleware
 {
-    private const OPCIONES_JSON = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
+    private const OPCIONES_JSON = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE;
+
+    private static ?int $nivelBufferInicial = null;
 
     /** Prepara la petición: sesión segura, cabeceras de seguridad y respuesta JSON sin caché. */
     public static function iniciar(): void
     {
+        self::$nivelBufferInicial = ob_get_level();
+        ob_start();
         SeguridadMiddleware::inicializarEntornoSeguro(dirname(__DIR__).'/storage/sessions');
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
@@ -30,8 +34,24 @@ final class ApiMiddleware
     /** Envía una respuesta JSON con el código HTTP indicado y termina la ejecución. */
     public static function responder(int $estadoHttp, array $datos): never
     {
+        // Descarta solo la salida generada después de iniciar esta API.
+        if (self::$nivelBufferInicial !== null) {
+            while (ob_get_level() > self::$nivelBufferInicial) {
+                if (! @ob_end_clean()) {
+                    break;
+                }
+            }
+        }
+
+        $json = json_encode($datos, self::OPCIONES_JSON);
+        if ($json === false) {
+            http_response_code(500);
+            echo '{"ok":false,"mensaje":"No se pudo generar la respuesta."}';
+            exit;
+        }
+
         http_response_code($estadoHttp);
-        echo json_encode($datos, self::OPCIONES_JSON);
+        echo $json;
         exit;
     }
 
@@ -45,6 +65,7 @@ final class ApiMiddleware
     public static function exigirMetodo(array $metodosPermitidos): void
     {
         if (! in_array($_SERVER['REQUEST_METHOD'] ?? '', $metodosPermitidos, true)) {
+            header('Allow: '.implode(', ', $metodosPermitidos));
             self::error(405, 'Método no permitido.');
         }
     }

@@ -141,9 +141,11 @@
       button.textContent = oldLabel;
     }, 1200);
   };
-  document
-    .querySelectorAll(".add-to-cart")
-    .forEach((button) => button.addEventListener("click", () => addItem(button)));
+  // Las tarjetas de búsqueda también pueden crearse después de cargar la página.
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".add-to-cart");
+    if (button) addItem(button);
+  });
   document.querySelectorAll(".buy-on-credit").forEach((button) =>
     button.addEventListener("click", () => {
       addItem(button);
