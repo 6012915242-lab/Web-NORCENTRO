@@ -10,11 +10,13 @@ use App\Configuracion\Herramientas;
   <meta name="description" content="Sistema web Norcentro para motocicletas, clientes, ventas, créditos y ofertas.">
   <title><?= Herramientas::escaparHtml($titulo)?></title>
   <link rel="stylesheet" href="css/styles.css">
-  <?php if ($pagina === 'catalogo'): ?><link rel="stylesheet" href="css/smart-match.css"><?php endif; ?>
   <link rel="stylesheet" href="css/asistente.css">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
   <link rel="stylesheet" href="css/listing.css?v=20261201-tarjetas">
   <link rel="stylesheet" href="css/responsive.css?v=20261105-inventario">
+  <?php if ($pagina === 'catalogo'): ?>
+    <link rel="stylesheet" href="css/catalogo-moderno.css?v=1">
+  <?php endif; ?>
   <?php if ($pagina === 'dashboard' && isset($analitica)): ?><link rel="stylesheet" href="css/dashboard-smart.css?v=1"><?php endif; ?>
 </head>
 <body class="page-<?= Herramientas::escaparHtml($pagina)?><?= $mensajeError ? ' page-error' : ''?>">
@@ -176,7 +178,6 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 <script src="js/cart.js?v=20260929-credit-review" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
   <script src="js/busqueda-catalogo.js?v=20261201-tarjetas" defer></script>
-  <script src="js/smart-match.js" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'compra'): ?>
   <script src="js/order-status.js?v=20260927-mp" defer></script>

@@ -1,0 +1,133 @@
+/* Diseño del catálogo público. Los datos y fotografías provienen del proyecto. */
+.catalog-page .catalog-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 20px;
+}
+
+.catalog-page .catalog-intro h1 {
+  margin: 8px 0;
+}
+
+.catalog-page .catalog-intro p {
+  margin: 0;
+}
+
+.catalog-page .catalog-search {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.catalog-page .catalog-search label {
+  color: #27303d;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.catalog-page .catalog-search input {
+  width: 100%;
+  max-width: none;
+  min-height: 50px;
+  background: #fff;
+}
+
+.catalog-page .catalog-filters {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e1e5eb;
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(29, 37, 49, 0.04);
+}
+
+.catalog-page .catalog-result-count {
+  margin: 18px 0 12px;
+  color: #687386;
+}
+
+.catalog-page .product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(29, 37, 49, 0.05);
+}
+
+.catalog-page .product-card[hidden] {
+  display: none;
+}
+
+.catalog-page .catalog-stock {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.catalog-page .catalog-stock.available {
+  color: #167444;
+  background: #e8f7ed;
+}
+
+.catalog-page .catalog-stock.unavailable {
+  color: #73540e;
+  background: #fff3d7;
+}
+
+.catalog-page .product-info {
+  flex: 1;
+}
+
+.catalog-page .product-bottom strong {
+  color: #d60025;
+}
+
+.catalog-page .catalog-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.catalog-page .catalog-card-actions .detail-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #cfd6e0;
+  border-radius: 8px;
+  color: #252b35;
+  text-align: center;
+}
+
+.catalog-page .catalog-card-actions .add-to-cart {
+  flex: 1.5;
+  width: auto;
+  min-height: 46px;
+}
+
+@media (max-width: 760px) {
+  .catalog-page .catalog-intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .catalog-page .catalog-filters {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .catalog-page .catalog-card-actions {
+    flex-direction: column;
+  }
+}

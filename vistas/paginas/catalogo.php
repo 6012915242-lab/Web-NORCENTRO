@@ -12,16 +12,12 @@ use App\Configuracion\Herramientas;
             <h1>Encuentra tu próxima moto.</h1>
             <p>Compara modelos, revisa los colores disponibles y consulta la ficha de cada moto.</p>
         </div>
-        <a class="text-link" href="index.php?page=ofertas">Ver ofertas →</a>
-    </section>
-
-    <section class="catalog-search" aria-labelledby="titulo-busqueda-rapida">
-        <h2 id="titulo-busqueda-rapida">Buscar por marca o modelo</h2>
-        <label for="busqueda-rapida">Escribe el nombre de una motocicleta</label>
-        <input id="busqueda-rapida" type="search" maxlength="100" autocomplete="off"
-               placeholder="Por ejemplo, Pulsar o Yamaha">
-        <p id="estado-busqueda" role="status" aria-live="polite"></p>
-
+        <div class="catalog-search" aria-label="Búsqueda rápida">
+            <label for="busqueda-rapida">Buscar por marca o modelo</label>
+            <input id="busqueda-rapida" type="search" maxlength="100" autocomplete="off"
+                   placeholder="Por ejemplo, Pulsar o Yamaha">
+            <p id="estado-busqueda" role="status" aria-live="polite"></p>
+        </div>
     </section>
 
     <form class="catalog-filters" method="get" action="index.php">
@@ -85,6 +81,9 @@ use App\Configuracion\Herramientas;
             $precioTarjeta = (float) ($ofertaEnTarjeta['precio_oferta'] ?? $moto['precio']);
             ?>
             <article class="product-card" data-moto-id="<?= (int) $moto['id'] ?>">
+                <span class="catalog-stock <?= (int) $moto['disponibles'] > 0 ? 'available' : 'unavailable' ?>">
+                    <?= (int) $moto['disponibles'] > 0 ? 'Disponible' : 'Sin stock' ?>
+                </span>
                 <a class="product-image" href="index.php?page=moto&amp;id=<?= (int) $moto['id'] ?>">
                     <img src="<?= Herramientas::escaparHtml(Herramientas::rutaImagen($moto['imagen'])) ?>"
                          alt="<?= Herramientas::escaparHtml($moto['marca'] . ' ' . $moto['modelo']) ?>">
@@ -122,6 +121,7 @@ use App\Configuracion\Herramientas;
                         <strong><?= Herramientas::formatearDinero($precioTarjeta) ?></strong>
                         <span><?= (int) $moto['disponibles'] ?> disponibles</span>
                     </div>
+                    <div class="catalog-card-actions">
                     <a class="text-link detail-link" href="index.php?page=moto&amp;id=<?= (int) $moto['id'] ?>">
                         Ver ficha →
                     </a>
@@ -135,6 +135,7 @@ use App\Configuracion\Herramientas;
                             <?= (int) $moto['disponibles'] < 1 ? 'disabled' : '' ?>>
                         Agregar al carrito
                     </button>
+                    </div>
                 </div>
             </article>
         <?php endforeach; ?>
