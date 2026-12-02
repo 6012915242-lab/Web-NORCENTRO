@@ -10,7 +10,7 @@ use App\Configuracion\Herramientas;
   <meta name="description" content="Sistema web Norcentro para motocicletas, clientes, ventas, créditos y ofertas.">
   <title><?= Herramientas::escaparHtml($titulo)?></title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/asistente.css">
+  <link rel="stylesheet" href="css/asistente.css?v=20261201-sugerencias2">
   <link rel="stylesheet" href="css/mejoras-compra.css?v=1">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
   <link rel="stylesheet" href="css/listing.css?v=20261201-tarjetas">
@@ -173,7 +173,7 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 </footer>
 <?php if (in_array($pagina, ['inicio', 'catalogo', 'ofertas', 'contacto', 'moto'], true)): ?>
   <?php require __DIR__ . '/asistente.php'; ?>
-  <script src="js/asistente.js" defer></script>
+  <script src="js/asistente.js?v=20261201-sugerencias2" defer></script>
 <?php endif; ?>
 <script src="js/app.js?v=20261103-recargo-credito" defer></script>
 <script src="js/cart.js?v=20261202-json" defer></script>

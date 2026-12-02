@@ -18,9 +18,12 @@
       <?= Herramientas::campoCsrf() ?>
       <label class="asistente-etiqueta" for="asistente-texto">Tu mensaje</label>
       <div class="asistente-entrada">
-        <input id="asistente-texto" name="mensaje" maxlength="500" placeholder="Escribe tu consulta" autocomplete="off" required>
+        <input id="asistente-texto" name="mensaje" maxlength="500" placeholder="Escribe tu consulta" autocomplete="off" aria-describedby="asistente-ayuda-busqueda" required>
         <button type="submit">Enviar</button>
       </div>
+      <p id="asistente-ayuda-busqueda" class="asistente-ayuda">Escribe un modelo para ver sugerencias.</p>
+      <p class="asistente-estado-busqueda" role="status" aria-live="polite"></p>
+      <div class="asistente-sugerencias" aria-label="Modelos sugeridos" aria-live="polite" hidden></div>
     </form>
     <a class="asistente-contacto" href="https://wa.me/51900286035" target="_blank" rel="noopener">Hablar por WhatsApp ↗</a>
   </section>

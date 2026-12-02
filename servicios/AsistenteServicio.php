@@ -17,7 +17,8 @@ final class AsistenteServicio
         $texto = mb_strtolower(trim($mensaje), 'UTF-8');
 
         // Reconoce consultas de terreno sin asignar características que el catálogo no confirma.
-        if ($this->contiene($texto, ['todoterreno', 'todo terreno', 'off road', 'off-road', 'trocha', 'tierra', 'campo'])) {
+        if ($this->contiene($texto, ['todoterreno', 'todo terreno', 'off road', 'off-road', 'trocha', 'tierra', 'campo'])
+            || preg_match('/\b(?:troch|trocah|trohca)\b/u', $texto) === 1) {
             $catalogo = $this->motos->listar();
             $opciones = [];
             foreach ($catalogo as $moto) {
