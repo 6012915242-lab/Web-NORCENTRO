@@ -14,6 +14,7 @@ require_once dirname(__DIR__, 2).'/autoload.php';
 use App\AccesoDatos\PedidoDAO;
 use App\Configuracion\BaseDatos;
 use App\Middlewares\ApiMiddleware;
+use App\Servicios\AccesoPedidoSesion;
 use App\Servicios\PagoMercadoPago;
 use App\Servicios\ValidacionPedidoServicio;
 
@@ -30,6 +31,9 @@ try {
                 'ok' => false,
                 'mensaje' => 'Pedido no válido.',
             ]);
+        }
+        if (! AccesoPedidoSesion::permite($_SESSION, $idSolicitud)) {
+            ApiMiddleware::error(404, 'No encontramos el pedido.');
         }
         $pedidos->liberarPedidosVencidos();
         $pedido = $pedidos->obtenerPorRequest($idSolicitud);
@@ -85,7 +89,13 @@ try {
         ]);
     }
 
+    $pedidoExistente = $pedidos->obtenerPorRequest($idSolicitud);
+    if ($pedidoExistente !== null && ! AccesoPedidoSesion::permite($_SESSION, $idSolicitud)) {
+        ApiMiddleware::error(404, 'No encontramos el pedido.');
+    }
+
     $pedido = $pedidos->crear($datosPedido);
+    AccesoPedidoSesion::registrar($_SESSION, $idSolicitud);
     if (in_array($pedido['estado'], ['Pagado', 'Cancelado'], true)) {
         ApiMiddleware::responder(409, [
             'ok' => false,

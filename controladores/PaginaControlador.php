@@ -11,6 +11,7 @@ use App\AccesoDatos\PanelDAO;
 use App\AccesoDatos\PedidoDAO;
 use App\AccesoDatos\VentaDAO;
 use App\Nucleo\ContenedorDatos;
+use App\Servicios\AccesoPedidoSesion;
 use App\Servicios\CatalogoFiltrosServicio;
 use App\Servicios\OfertasCatalogoServicio;
 use App\Servicios\ResumenCreditosServicio;
@@ -192,7 +193,8 @@ final class PaginaControlador
     private function prepararCompra(string $requestId): array
     {
         $requestValido = preg_match('/^[0-9a-f-]{36}$/i', $requestId) === 1;
-        $pedidoCompra = $requestValido ? $this->pedidoDAO->obtenerPorRequest($requestId) : null;
+        $autorizado = $requestValido && AccesoPedidoSesion::permite($_SESSION ?? [], $requestId);
+        $pedidoCompra = $autorizado ? $this->pedidoDAO->obtenerPorRequest($requestId) : null;
 
         if ($pedidoCompra === null) {
             http_response_code(404);
