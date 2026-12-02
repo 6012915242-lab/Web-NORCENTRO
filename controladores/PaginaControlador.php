@@ -83,6 +83,9 @@ final class PaginaControlador
 
         if ($pagina === 'dashboard') {
             $datos['resumen'] = $this->panelDAO->resumen();
+            if (in_array('motos.gestionar', $permisosUsuario, true)) {
+                $datos['analitica'] = $this->panelDAO->analitica((int) ($consulta['meses'] ?? 6));
+            }
         }
 
         if ($pagina === 'motos') {

@@ -10,10 +10,12 @@ use App\Configuracion\Herramientas;
   <meta name="description" content="Sistema web Norcentro para motocicletas, clientes, ventas, créditos y ofertas.">
   <title><?= Herramientas::escaparHtml($titulo)?></title>
   <link rel="stylesheet" href="css/styles.css">
+  <?php if ($pagina === 'catalogo'): ?><link rel="stylesheet" href="css/smart-match.css"><?php endif; ?>
   <link rel="stylesheet" href="css/asistente.css">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
   <link rel="stylesheet" href="css/listing.css?v=20261201-tarjetas">
   <link rel="stylesheet" href="css/responsive.css?v=20261105-inventario">
+  <?php if ($pagina === 'dashboard' && isset($analitica)): ?><link rel="stylesheet" href="css/dashboard-smart.css?v=1"><?php endif; ?>
 </head>
 <body class="page-<?= Herramientas::escaparHtml($pagina)?><?= $mensajeError ? ' page-error' : ''?>">
 <?php
@@ -85,14 +87,17 @@ $paginasSinPanelLateral = [
     'acceso_denegado',
 ];
 if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
-<div class="app-shell">
+<div class="app-shell<?= $pagina === 'dashboard' && isset($analitica) ? ' smart-shell' : '' ?>">
   <aside class="sidebar">
+    <?php if ($pagina === 'dashboard' && isset($analitica)): ?>
+      <div class="smart-brand">NORCENTRO <b>SMART</b></div>
+    <?php endif; ?>
     <div class="side-label">Área privada · <?= Herramientas::escaparHtml($usuarioActual['rol']) ?></div>
     <a href="index.php?page=dashboard" class="<?= $pagina === 'dashboard' ? 'active' : '' ?>">
       <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
         <rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
         <rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/>
-      </svg></span><span>Mi panel</span>
+      </svg></span><span><?= isset($analitica) ? 'Dashboard inteligente' : 'Mi panel' ?></span>
     </a>
     <?php if ($usuarioPuede('motos.gestionar')): ?>
       <a href="index.php?page=motos" class="<?= $pagina === 'motos' ? 'active' : '' ?>">
@@ -142,6 +147,13 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
         </svg></span><span>Gestionar ofertas</span>
       </a>
     <?php endif; ?>
+    <?php if ($pagina === 'dashboard' && isset($analitica)): ?>
+      <div class="smart-side-section">Inteligencia empresarial</div>
+      <a href="#rendimiento"><span class="side-icon">↗</span> Análisis comercial</a>
+      <a href="#inventario-smart"><span class="side-icon">▣</span> Estado del inventario</a>
+      <a href="#alertas-smart"><span class="side-icon">!</span> Centro de alertas</a>
+      <a href="#ranking-smart"><span class="side-icon">≡</span> Ranking de ventas</a>
+    <?php endif; ?>
     <div class="side-foot"><?= $usuarioPuede('motos.gestionar')?'Administración completa':'Atención y ventas'?> · NORCENTRO</div>
   </aside>
   <main class="workspace">
@@ -164,6 +176,7 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 <script src="js/cart.js?v=20260929-credit-review" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
   <script src="js/busqueda-catalogo.js?v=20261201-tarjetas" defer></script>
+  <script src="js/smart-match.js" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'compra'): ?>
   <script src="js/order-status.js?v=20260927-mp" defer></script>

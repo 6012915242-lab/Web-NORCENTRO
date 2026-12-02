@@ -1,5 +1,6 @@
 <?php
 $esAdministrador = $usuarioPuede('motos.gestionar');
+if ($esAdministrador && isset($analitica)) { require __DIR__.'/dashboard-smart.php'; return; }
 $solicitudesPendientes = (int) ($solicitudesCreditoPendientes ?? 0);
 ?>
 

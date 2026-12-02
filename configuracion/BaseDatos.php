@@ -17,10 +17,10 @@ final class BaseDatos
     public static function conectar(): PDO
     {
         $servidor = getenv('NORCENTRO_DB_HOST') ?: '127.0.0.1';
-        $puerto = getenv('NORCENTRO_DB_PORT') ?: '4404';
+        $puerto = getenv('NORCENTRO_DB_PORT') ?: '3017';
         $nombreBaseDatos = getenv('NORCENTRO_DB_NAME') ?: 'norcentro_web';
-        $usuarioBaseDatos = getenv('NORCENTRO_DB_USER') ?: 'root';
-        $claveBaseDatos = getenv('NORCENTRO_DB_PASS') !== false ? (string) getenv('NORCENTRO_DB_PASS') : '';
+        $usuarioBaseDatos = getenv('NORCENTRO_DB_USER') ?: 'Jhoel';
+        $claveBaseDatos = getenv('NORCENTRO_DB_PASS') !== false ? (string) getenv('NORCENTRO_DB_PASS') : 'Nael#72245248';
 
         $dsn = sprintf(
             'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
