@@ -11,6 +11,7 @@ use App\Configuracion\Herramientas;
   <title><?= Herramientas::escaparHtml($titulo)?></title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/asistente.css">
+  <link rel="stylesheet" href="css/mejoras-compra.css?v=1">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
   <link rel="stylesheet" href="css/listing.css?v=20261201-tarjetas">
   <link rel="stylesheet" href="css/responsive.css?v=20261105-inventario">
@@ -178,6 +179,9 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 <script src="js/cart.js?v=20260929-credit-review" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
   <script src="js/busqueda-catalogo.js?v=20261201-tarjetas" defer></script>
+<?php endif; ?>
+<?php if ($pagina === 'ofertas'): ?>
+  <script src="js/busqueda-ofertas.js?v=1" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'compra'): ?>
   <script src="js/order-status.js?v=20260927-mp" defer></script>

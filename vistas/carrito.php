@@ -14,6 +14,7 @@ use App\Configuracion\Herramientas;
         <div class="cart-empty" data-cart-empty>
             Tu carrito está vacío. Agrega una moto del catálogo para empezar.
         </div>
+        <p class="cart-summary-note">Revisa el modelo, color y cantidad antes de continuar. El precio y la disponibilidad se confirman al registrar el pedido.</p>
         <div class="cart-total">
             <span>Total referencial</span>
             <strong data-cart-total>S/ 0.00</strong>

@@ -44,6 +44,12 @@ final class AsistenteServicio
         if ($this->contiene($texto, ['credito', 'crédito', 'cuotas', 'financiamiento'])) {
             return 'Puedes solicitar una compra a crédito desde la ficha de una moto. El equipo revisará tu solicitud y confirmará las condiciones.';
         }
+        if ($this->contiene($texto, ['envío', 'envio', 'entrega', 'delivery', 'despacho'])) {
+            return 'Para conocer las opciones de entrega y su costo, consulta con el equipo de Norcentro por WhatsApp antes de realizar tu compra.';
+        }
+        if ($this->contiene($texto, ['garantía', 'garantia', 'servicio técnico', 'servicio tecnico', 'mantenimiento'])) {
+            return 'Las condiciones de garantía y servicio pueden variar según el modelo. Un asesor de Norcentro puede confirmarte los detalles por WhatsApp.';
+        }
         if ($this->contiene($texto, ['pago', 'pagar', 'contado', 'mercado pago'])) {
             return 'En la ficha puedes agregar la moto al carrito y continuar con la compra al contado. La disponibilidad del pago se confirma al procesar el pedido.';
         }

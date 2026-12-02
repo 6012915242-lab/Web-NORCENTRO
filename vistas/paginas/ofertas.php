@@ -15,15 +15,24 @@ use App\Configuracion\Herramientas;
         </div>
     </div>
 
+    <?php if (!empty($ofertas)): ?>
+        <div class="offers-search">
+            <label for="buscar-oferta">Buscar ofertas por marca o modelo</label>
+            <input id="buscar-oferta" type="search" maxlength="100" placeholder="Por ejemplo, Yamaha o Pulsar" autocomplete="off">
+            <p id="estado-ofertas" role="status" aria-live="polite"></p>
+        </div>
+    <?php endif; ?>
+
     <div class="offers-toolbar">
         <span>
-            <strong><?= count($ofertas) ?></strong>
-            <?= count($ofertas) === 1 ? 'modelo en oferta' : 'modelos en oferta' ?>
+            <strong id="total-ofertas"><?= count($ofertas) ?></strong>
+            <span id="etiqueta-ofertas"><?= count($ofertas) === 1 ? 'modelo en oferta' : 'modelos en oferta' ?></span>
         </span>
         <span>Promociones vigentes</span>
     </div>
 
     <?php if (!empty($ofertas)): ?>
+        <p id="ofertas-sin-resultados" class="offers-empty-search" hidden>No encontramos ofertas para esa búsqueda.</p>
         <div class="offer-product-grid">
             <?php foreach ($ofertas as $ofertaLista): ?>
                 <?php
@@ -31,7 +40,7 @@ use App\Configuracion\Herramientas;
                     (1 - (float) $ofertaLista['precio_oferta'] / (float) $ofertaLista['precio_normal']) * 100
                 );
                 ?>
-                <article class="offer-product-card">
+                <article class="offer-product-card" data-busqueda="<?= Herramientas::escaparHtml($ofertaLista['marca'] . ' ' . $ofertaLista['modelo']) ?>">
                     <a class="offer-product-photo" href="index.php?page=moto&amp;id=<?= (int) $ofertaLista['moto_id'] ?>">
                         <img src="<?= Herramientas::escaparHtml(Herramientas::rutaImagen($ofertaLista['imagen'])) ?>"
                              alt="<?= Herramientas::escaparHtml($ofertaLista['marca'] . ' ' . $ofertaLista['modelo']) ?>">
