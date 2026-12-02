@@ -21,7 +21,7 @@ use App\Configuracion\Herramientas;
         <input id="busqueda-rapida" type="search" maxlength="100" autocomplete="off"
                placeholder="Por ejemplo, Pulsar o Yamaha">
         <p id="estado-busqueda" role="status" aria-live="polite"></p>
-        <ul id="resultados-busqueda" hidden></ul>
+
     </section>
 
     <form class="catalog-filters" method="get" action="index.php">
@@ -74,6 +74,9 @@ use App\Configuracion\Herramientas;
         <?= count($catalogo) ?> <?= count($catalogo) === 1 ? 'modelo encontrado' : 'modelos encontrados' ?>
     </p>
     <div class="product-grid">
+        <div id="catalogo-sin-resultados" class="empty-state panel" hidden>
+            <p>No encontramos motos para esta búsqueda con los filtros seleccionados.</p>
+        </div>
         <?php foreach ($catalogo as $moto): ?>
             <?php
             $coloresMoto = $variantesColorCatalogo[(int) $moto['id']] ?? [];
@@ -81,7 +84,7 @@ use App\Configuracion\Herramientas;
             $ofertaEnTarjeta = $ofertasPorMoto[(int) $moto['id']] ?? null;
             $precioTarjeta = (float) ($ofertaEnTarjeta['precio_oferta'] ?? $moto['precio']);
             ?>
-            <article class="product-card">
+            <article class="product-card" data-moto-id="<?= (int) $moto['id'] ?>">
                 <a class="product-image" href="index.php?page=moto&amp;id=<?= (int) $moto['id'] ?>">
                     <img src="<?= Herramientas::escaparHtml(Herramientas::rutaImagen($moto['imagen'])) ?>"
                          alt="<?= Herramientas::escaparHtml($moto['marca'] . ' ' . $moto['modelo']) ?>">

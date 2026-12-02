@@ -534,37 +534,58 @@
   }
 }
 .catalog-search {
-  margin: 1.25rem 0;
-  padding: 1.25rem;
-  border: 1px solid #d9dee6;
-  border-radius: 12px;
+  margin: 1rem 0 1.35rem;
+  padding: 1rem 1.2rem;
   background: #fff;
+  border: 1px solid #e1e5eb;
+  border-radius: 12px;
 }
 
 .catalog-search h2 {
-  margin: 0 0 .5rem;
-  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+  color: #202631;
+  font-size: 1rem;
 }
 
 .catalog-search label {
   display: block;
-  margin-bottom: .4rem;
+  margin-bottom: 0.5rem;
+  color: #687386;
+  font-size: 0.875rem;
 }
 
 .catalog-search input {
   width: 100%;
   max-width: 34rem;
-  padding: .7rem .8rem;
-  border: 1px solid #c9d1dc;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #cfd6e0;
   border-radius: 8px;
   font: inherit;
 }
 
-.catalog-search ul {
-  padding-left: 1.25rem;
-  line-height: 1.8;
+.catalog-search input:focus-visible {
+  outline: 2px solid #e4002b;
+  outline-offset: 2px;
 }
 
-.catalog-search a {
-  font-weight: 700;
+#estado-busqueda {
+  margin: 0.55rem 0 0;
+  color: #687386;
+  font-size: 0.85rem;
+}
+
+#estado-busqueda:empty {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .catalog-search {
+    padding: 0.9rem;
+  }
+
+}
+.product-card[hidden],
+#catalogo-sin-resultados[hidden] {
+  display: none;
 }
