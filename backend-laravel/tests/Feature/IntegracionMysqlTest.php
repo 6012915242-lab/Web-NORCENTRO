@@ -7,6 +7,7 @@ use App\AccesoDatos\VentaDAO;
 use App\AccesoDatos\MotoDAO;
 use App\AccesoDatos\PedidoDAO;
 use App\AccesoDatos\OfertaDAO;
+use App\Models\Usuario;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -45,6 +46,7 @@ class IntegracionMysqlTest extends TestCase
             'CREATE TEMPORARY TABLE creditos (id INT AUTO_INCREMENT PRIMARY KEY, venta_id INT, inicial DECIMAL(10,2), monto_financiado DECIMAL(10,2), numero_cuotas INT, saldo DECIMAL(10,2), estado VARCHAR(20), porcentaje_recargo DECIMAL(5,2), importe_recargo DECIMAL(10,2))',
             'CREATE TEMPORARY TABLE cuotas (id INT AUTO_INCREMENT PRIMARY KEY, credito_id INT, numero INT, fecha_vencimiento DATE, monto DECIMAL(10,2), pagado DECIMAL(10,2) DEFAULT 0, estado VARCHAR(20))',
             'CREATE TEMPORARY TABLE pagos (id INT AUTO_INCREMENT PRIMARY KEY, credito_id INT, cuota_id INT NULL, monto DECIMAL(10,2), fecha DATE, concepto VARCHAR(40))',
+            'CREATE TEMPORARY TABLE consultas_guardadas (id INT AUTO_INCREMENT PRIMARY KEY, usuario_id INT NOT NULL, termino VARCHAR(100) NOT NULL, creado_en DATETIME NOT NULL)',
         ];
 
         foreach ($tablas as $tabla) {
@@ -70,6 +72,24 @@ class IntegracionMysqlTest extends TestCase
         $conexion->exec("INSERT INTO unidades_moto (id, moto_id, estado) VALUES (1, 1, 'Disponible')");
         $conexion->exec("SET SESSION sql_mode = 'STRICT_ALL_TABLES'");
 
+    }
+
+    public function test_consultas_guardadas_en_mysql_solo_pertenecen_al_usuario(): void
+    {
+        $propietario = (new Usuario())->forceFill(['id' => 1, 'estado' => 'Activo']);
+        $otroUsuario = (new Usuario())->forceFill(['id' => 2, 'estado' => 'Activo']);
+
+        $this->actingAs($propietario)
+            ->postJson('/api/consultas-guardadas', ['termino' => 'Pulsar', 'usuario_id' => 2])
+            ->assertCreated();
+        $id = (int) DB::table('consultas_guardadas')->value('id');
+        $this->assertSame(1, (int) DB::table('consultas_guardadas')->value('usuario_id'));
+
+        $this->actingAs($otroUsuario)->getJson('/api/consultas-guardadas/'.$id)->assertNotFound();
+        $this->deleteJson('/api/consultas-guardadas/'.$id)->assertNotFound();
+        $this->assertSame(1, DB::table('consultas_guardadas')->count());
+        $this->actingAs($propietario)->deleteJson('/api/consultas-guardadas/'.$id)->assertOk();
+        $this->assertSame(0, DB::table('consultas_guardadas')->count());
     }
 
     public function test_pedido_de_dos_colores_reserva_unidades_distintas(): void

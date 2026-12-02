@@ -17,6 +17,11 @@
   let busquedaActual;
   let versionBusqueda = 0;
 
+  async function solicitarApi(ruta, alternativa, opciones) {
+    const respuesta = await fetch(ruta, opciones);
+    return respuesta.status === 404 ? fetch(alternativa, opciones) : respuesta;
+  }
+
   function limpiarSugerencias() {
     clearTimeout(temporizadorBusqueda);
     busquedaActual?.abort();
@@ -33,7 +38,7 @@
 
     try {
       const parametros = new URLSearchParams({ buscar: termino });
-      const respuesta = await fetch(`api/catalogo.php?${parametros}`, {
+      const respuesta = await solicitarApi(`api/catalogo?${parametros}`, `api/catalogo.php?${parametros}`, {
         headers: { Accept: "application/json" },
         signal: controlador.signal,
       });
@@ -103,7 +108,7 @@
     estado.textContent = "Escribiendo...";
 
     try {
-      const respuesta = await fetch("api/asistente.php", {
+      const respuesta = await solicitarApi("api/asistente", "api/asistente.php", {
         method: "POST",
         headers: {
           Accept: "application/json",

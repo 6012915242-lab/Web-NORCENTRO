@@ -173,7 +173,7 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 </footer>
 <?php if (in_array($pagina, ['inicio', 'catalogo', 'ofertas', 'contacto', 'moto'], true)): ?>
   <?php require __DIR__ . '/asistente.php'; ?>
-  <script src="js/asistente.js?v=20261201-sugerencias2" defer></script>
+  <script src="js/asistente.js?v=20261201-api-recursos" defer></script>
 <?php endif; ?>
 <script src="js/app.js?v=20261103-recargo-credito" defer></script>
 <script src="js/cart.js?v=20261202-json" defer></script>

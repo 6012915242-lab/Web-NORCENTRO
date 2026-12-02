@@ -1,0 +1,7 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Rutas de recursos públicas; los scripts conservan las validaciones existentes.
+    RewriteRule ^catalogo/?$ catalogo.php [END,QSA]
+    RewriteRule ^asistente/?$ asistente.php [END,QSA]
+</IfModule>
