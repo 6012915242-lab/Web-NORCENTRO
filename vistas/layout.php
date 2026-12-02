@@ -15,7 +15,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/listing.css?v=20261201-tarjetas">
   <link rel="stylesheet" href="css/responsive.css?v=20261105-inventario">
   <?php if ($pagina === 'catalogo'): ?>
-    <link rel="stylesheet" href="css/catalogo-moderno.css?v=1">
+    <link rel="stylesheet" href="css/catalogo-moderno.css?v=2">
   <?php endif; ?>
   <?php if ($pagina === 'dashboard' && isset($analitica)): ?><link rel="stylesheet" href="css/dashboard-smart.css?v=1"><?php endif; ?>
 </head>
