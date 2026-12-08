@@ -663,3 +663,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Los indicadores llevan directamente al módulo correspondiente. */
+.smart-kpi-link {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.smart-kpi-link:hover,
+.smart-kpi-link:focus-visible {
+  border-color: #e00024;
+  box-shadow: 0 8px 22px rgba(30, 35, 45, .12);
+  transform: translateY(-2px);
+}
+.smart-kpi-link:focus-visible {
+  outline: 3px solid #e00024;
+  outline-offset: 3px;
+}
