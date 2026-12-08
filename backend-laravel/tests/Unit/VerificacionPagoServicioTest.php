@@ -30,6 +30,16 @@ class VerificacionPagoServicioTest extends TestCase
         $orden['status_detail'] = 'accredited';
         $orden['total_paid_amount'] = '99.00';
         $this->assertNull($servicio->estado($orden, $pedido));
+        $orden['total_paid_amount'] = '99.999';
+        $this->assertNull($servicio->estado($orden, $pedido));
+    }
+
+    public function test_rechaza_un_total_con_mas_de_dos_decimales(): void
+    {
+        $orden = $this->orden();
+        $orden['total_amount'] = '100.001';
+        $this->expectException(\DomainException::class);
+        (new VerificacionPagoServicio)->estado($orden, ['id' => 7, 'total' => 100]);
     }
 
     public function test_rechaza_una_moneda_distinta(): void

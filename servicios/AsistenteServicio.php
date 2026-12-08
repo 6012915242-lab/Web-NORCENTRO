@@ -22,11 +22,24 @@ final class AsistenteServicio
             $ofertas = (new OfertasCatalogoServicio)->agruparPorMoto($this->ofertas->activas());
             $catalogo = array_map(static function (array $moto) use ($ofertas): array {
                 $oferta = $ofertas[(int)$moto['id']] ?? null;
-                return ['marca'=>$moto['marca'], 'modelo'=>$moto['modelo'], 'precio_soles'=>(float)$moto['precio'], 'precio_oferta_soles'=>$oferta ? (float)$oferta['precio_oferta'] : null, 'oferta_hasta'=>$oferta['fecha_fin'] ?? null, 'disponibles'=>(int)$moto['disponibles'], 'cilindrada_cc'=>(int)$moto['cilindrada'], 'anio'=>$moto['anio'] ?? null, 'descripcion'=>mb_substr((string)($moto['descripcion'] ?? ''),0,1200)];
+                return [
+                    'marca' => $moto['marca'],
+                    'modelo' => $moto['modelo'],
+                    'precio_soles' => (float) $moto['precio'],
+                    'precio_oferta_soles' => $oferta ? (float) $oferta['precio_oferta'] : null,
+                    'oferta_hasta' => $oferta['fecha_fin'] ?? null,
+                    'disponibles' => (int) $moto['disponibles'],
+                    'cilindrada_cc' => (int) $moto['cilindrada'],
+                    'anio' => $moto['anio'] ?? null,
+                    'descripcion' => mb_substr((string) ($moto['descripcion'] ?? ''), 0, 1200),
+                ];
             }, $this->motos->listar());
             return ['respuesta'=>(new GeminiServicio())->responder($mensaje,$catalogo,$historial), 'modo'=>'gemini'];
         } catch (\Throwable $error) {
-            error_log('Asistente Gemini: '.get_class($error).' '.($error instanceof \RuntimeException && preg_match('/^Gemini HTTP \d+$/',$error->getMessage()) ? $error->getMessage() : 'modo respaldo'));
+            $detalle = $error instanceof \RuntimeException && preg_match('/^Gemini HTTP \d+$/', $error->getMessage())
+                ? $error->getMessage()
+                : 'modo respaldo';
+            error_log('Asistente Gemini: '.get_class($error).' '.$detalle);
             return ['respuesta'=>$this->responder($mensaje), 'modo'=>'local'];
         }
     }

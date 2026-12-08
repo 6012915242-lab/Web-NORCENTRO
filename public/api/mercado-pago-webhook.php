@@ -30,7 +30,8 @@ try {
         ApiMiddleware::error(503, 'Falta configurar la firma secreta del webhook.');
     }
     $idEntrada = $_GET['data.id'] ?? $_GET['data_id'] ?? '';
-    $idDato = is_string($idEntrada) ? strtolower($idEntrada) : '';
+    $idOrden = is_string($idEntrada) ? $idEntrada : '';
+    $idDato = strtolower($idOrden);
     $idSolicitud = (string) ($_SERVER['HTTP_X_REQUEST_ID'] ?? '');
     $firma = (string) ($_SERVER['HTTP_X_SIGNATURE'] ?? '');
     if ($idDato === '' || $idSolicitud === '' || $firma === '') {
@@ -43,15 +44,15 @@ try {
     if ($tipo !== '' && ! in_array($tipo, ['order', 'orders', 'orders_v2'], true)) {
         ApiMiddleware::responder(200, ['ok' => true, 'ignored' => true]);
     }
-    $ordenRemota = (new PagoMercadoPago)->obtenerOrden($idDato);
+    $ordenRemota = (new PagoMercadoPago)->obtenerOrden($idOrden);
     $pedidoDAO = new PedidoDAO(BaseDatos::conectar());
-    $pedido = $pedidoDAO->obtenerPorMercadoPago($idDato);
+    $pedido = $pedidoDAO->obtenerPorMercadoPago($idOrden);
     if (! $pedido) {
         ApiMiddleware::error(404, 'La notificación no coincide con un pedido registrado.');
     }
     $estado = (new VerificacionPagoServicio)->estado($ordenRemota, $pedido);
     if ($estado !== null) {
-        $pedidoDAO->actualizarEstadoPago((int) $pedido['id'], $idDato, $estado);
+        $pedidoDAO->actualizarEstadoPago((int) $pedido['id'], $idOrden, $estado);
     }
     ApiMiddleware::responder(200, ['ok' => true]);
 } catch (Throwable $error) {
