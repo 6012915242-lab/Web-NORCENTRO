@@ -14,6 +14,35 @@
       <p class="asistente-mensaje bot">¡Hola! Pregúntame por motos, precios, crédito, horarios o contacto.</p>
     </div>
     <p class="asistente-estado" role="status" aria-live="polite"></p>
+    <div class="asistente-preguntas-rapidas"
+     aria-label="Consultas frecuentes">
+
+    <button type="button"
+        data-pregunta="¿Qué motocicletas tienen disponibles?">
+        🏍️ Ver motocicletas
+    </button>
+
+    <button type="button"
+        data-pregunta="¿Cuáles son los precios de las motocicletas?">
+        💰 Consultar precios
+    </button>
+
+    <button type="button"
+        data-pregunta="¿Cómo funciona el financiamiento?">
+        💳 Financiamiento
+    </button>
+
+    <button type="button"
+        data-pregunta="¿Qué ofertas tienen actualmente?">
+        🔥 Ofertas
+    </button>
+
+    <button type="button"
+        data-pregunta="¿Dónde está ubicada la tienda?">
+        📍 Ubicación
+    </button>
+
+</div>
     <form class="asistente-formulario">
       <?= Herramientas::campoCsrf() ?>
       <label class="asistente-etiqueta" for="asistente-texto">Tu mensaje</label>

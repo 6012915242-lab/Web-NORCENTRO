@@ -169,5 +169,34 @@
   }
 }
 
+.asistente-preguntas-rapidas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 14px;
+}
+
+.asistente-preguntas-rapidas button {
+    background: #fff5f6;
+    color: #b80020;
+    border: 1px solid #e4bbc2;
+    border-radius: 20px;
+    padding: 7px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.asistente-preguntas-rapidas button:hover {
+    background: #e60023;
+    color: white;
+    border-color: #e60023;
+}
+
+.asistente-preguntas-rapidas button:focus-visible {
+    outline: 2px solid #c90020;
+    outline-offset: 2px;
+}
+
 .asistente-reiniciar { margin: 0 1rem .5rem; padding: .4rem; background: transparent; border: 1px solid #ccc; border-radius: .5rem; cursor: pointer; }
 .asistente-mensaje { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -17,6 +17,19 @@
   let busquedaActual;
   let versionBusqueda = 0;
 
+  asistente.querySelectorAll("[data-pregunta]")
+  .forEach((boton) => {
+    boton.addEventListener("click", () => {
+
+      if (botonEnviar.disabled) return;
+
+      campo.value = boton.dataset.pregunta;
+
+      formulario.requestSubmit();
+
+    });
+  });
+
   async function solicitarApi(ruta, alternativa, opciones) {
     const respuesta = await fetch(ruta, opciones);
     return respuesta.status === 404 ? fetch(alternativa, opciones) : respuesta;
