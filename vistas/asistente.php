@@ -50,7 +50,7 @@
         <input id="asistente-texto" name="mensaje" maxlength="500" placeholder="Escribe tu consulta" autocomplete="off" aria-describedby="asistente-ayuda-busqueda" required>
         <button type="submit">Enviar</button>
       </div>
-      <p id="asistente-ayuda-busqueda" class="asistente-ayuda">Consulta modelos, compara precios o indica tu presupuesto. No compartas datos personales.</p>
+      <p id="asistente-ayuda-busqueda" class="asistente-ayuda">Consulta modelos, compara precios o indica tu presupuesto. Tus mensajes pueden enviarse a Gemini. No compartas datos personales.</p>
       <p class="asistente-estado-busqueda" role="status" aria-live="polite"></p>
       <div class="asistente-sugerencias" aria-label="Modelos sugeridos" aria-live="polite" hidden></div>
     </form>

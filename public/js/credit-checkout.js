@@ -27,7 +27,12 @@
     try {
       const value = JSON.parse(localStorage.getItem(storageKey) || "[]");
       return Array.isArray(value)
-        ? value.filter((item) => Number(item.id) > 0 && Number(item.quantity) > 0)
+        ? value.filter((item) =>
+            item && typeof item === "object" &&
+            Number.isInteger(Number(item.id)) && Number(item.id) > 0 &&
+            Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0 &&
+            Number(item.quantity) <= 20 && Number.isFinite(Number(item.price)) && Number(item.price) >= 0,
+          )
         : [];
     } catch {
       return [];

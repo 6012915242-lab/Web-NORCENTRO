@@ -8,6 +8,7 @@
 !/storage/sessions/.gitkeep
 /public/img/motos/uploads/*
 !/public/img/motos/uploads/.keep
+!/public/img/motos/uploads/.htaccess
 *.log
 
 # Backend Laravel: dependencias y archivos generados

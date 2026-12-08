@@ -23,7 +23,7 @@
         try {
           const value = JSON.parse(localStorage.getItem(key) || "[]");
           if (Array.isArray(value)) {
-            cart = value;
+            cart = value.filter((entry) => entry && typeof entry === "object");
           }
         } catch {}
         const id = Number(button.dataset.id);
@@ -66,7 +66,14 @@
   const readCart = () => {
     try {
       const value = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      return Array.isArray(value) ? value : [];
+      return Array.isArray(value)
+        ? value.filter((item) =>
+            item && typeof item === "object" &&
+            Number.isInteger(Number(item.id)) && Number(item.id) > 0 &&
+            Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0 &&
+            Number(item.quantity) <= 20 && Number.isFinite(Number(item.price)) && Number(item.price) >= 0,
+          )
+        : [];
     } catch {
       return [];
     }

@@ -12,9 +12,12 @@ require_once dirname(__DIR__, 2).'/autoload.php';
 use App\AccesoDatos\PedidoDAO;
 use App\Configuracion\BaseDatos;
 use App\Middlewares\ApiMiddleware;
+use App\Middlewares\SeguridadMiddleware;
 use App\Servicios\PagoMercadoPago;
 
 header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+SeguridadMiddleware::enviarCabecerasSeguridad();
 
 ApiMiddleware::exigirMetodo(['POST']);
 

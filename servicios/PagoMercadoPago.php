@@ -136,7 +136,7 @@ final class PagoMercadoPago
 
         $datosDecodificados = json_decode($valorOriginal, true);
         if ($estado < 200 || $estado >= 300 || ! is_array($datosDecodificados)) {
-            error_log('MP RESPUESTA HTTP '.$estado.': '.substr($valorOriginal, 0, 4000));
+            error_log('Mercado Pago rechazó la solicitud. HTTP '.$estado);
             $motivo = is_array($datosDecodificados)
                 ? (string) ($datosDecodificados['message'] ?? $datosDecodificados['error'] ?? 'respuesta no válida')
                 : 'respuesta no válida';
