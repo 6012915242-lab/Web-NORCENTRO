@@ -31,3 +31,12 @@ Thumbs.db
 
 # Archivos temporales de diagnóstico
 /public/diagnostico.php
+
+/configuracion/gemini.ini
+
+/configuracion/database.ini
+
+/configuracion/gemini.ini
+/configuracion/database.ini
+.env
+/test_gemini.php

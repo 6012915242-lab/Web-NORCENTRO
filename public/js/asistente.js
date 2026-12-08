@@ -89,6 +89,18 @@
   abrir.addEventListener("click", () => cambiarPanel(panel.hidden));
   cerrar.addEventListener("click", () => cambiarPanel(false));
 
+  asistente.querySelector(".asistente-reiniciar")?.addEventListener("click", async () => {
+    if (botonEnviar.disabled) return;
+    botonEnviar.disabled = true;
+    try {
+      const r = await solicitarApi("api/asistente", "api/asistente.php", {method:"POST", headers:{"Content-Type":"application/json", "X-CSRF-TOKEN":token}, body:JSON.stringify({mensaje:"Reiniciar",accion:"reiniciar"})});
+      if (!r.ok) throw new Error("No se pudo reiniciar.");
+      mensajes.replaceChildren();
+      mostrarMensaje("¡Hola! ¿Qué motocicleta buscas?", "bot");
+      estado.textContent = "";
+    } catch (e) { estado.textContent = e.message; }
+    finally { botonEnviar.disabled = false; }
+  });
   campo.addEventListener("input", () => {
     limpiarSugerencias();
     const termino = campo.value.trim();
@@ -109,7 +121,7 @@
 
     botonEnviar.disabled = true;
     campo.disabled = true;
-    estado.textContent = "Consultando...";
+    estado.textContent = "Preparando tu respuesta...";
 
     let limitado = false;
 
@@ -178,7 +190,7 @@
       mostrarMensaje(datos.respuesta, "bot");
 
       campo.value = "";
-      estado.textContent = "";
+      estado.textContent = datos.modo === "local" ? "Modo de atención básica" : "Respuesta con IA";
 
     } catch (error) {
       estado.textContent =

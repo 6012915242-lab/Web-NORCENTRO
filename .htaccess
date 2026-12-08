@@ -14,3 +14,7 @@
     # Laravel solo debe servir archivos desde su carpeta public.
     RewriteRule ^backend-laravel/(?!public(?:/|$)) - [F,NC,L]
 </IfModule>
+
+<Files "gemini.ini">
+    Require all denied
+</Files>

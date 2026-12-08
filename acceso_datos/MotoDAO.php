@@ -21,7 +21,7 @@ final class MotoDAO extends ModeloBaseORM
         SELECT m.*, ma.nombre AS marca,
             (SELECT COUNT(*) FROM unidades_moto u
                 WHERE u.moto_id = m.id
-                AND u.estado IN ('Disponible', 'Reservada')
+                AND u.estado = 'Disponible'
             ) AS disponibles
         FROM motos m
         JOIN marcas ma ON ma.id = m.marca_id

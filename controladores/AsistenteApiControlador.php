@@ -14,8 +14,14 @@ final class AsistenteApiControlador
 
     public function responder(string $mensaje): never
     {
-        ApiMiddleware::responder(200, [
-            'respuesta' => $this->asistente->responder($mensaje),
-        ]);
+        $historial = $_SESSION['asistente_historial'] ?? [];
+        $resultado = $this->asistente->responderInteligente($mensaje, $historial);
+        if ($resultado['modo'] === 'gemini') {
+            $historial[] = ['role'=>'user','parts'=>[['text'=>$mensaje]]];
+            $historial[] = ['role'=>'model','parts'=>[['text'=>$resultado['respuesta']]]];
+            $_SESSION['asistente_historial'] = array_slice($historial,-8);
+        }
+        session_write_close();
+        ApiMiddleware::responder(200, $resultado);
     }
 }

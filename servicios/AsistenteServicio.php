@@ -12,6 +12,25 @@ final class AsistenteServicio
 {
     public function __construct(private MotoDAO $motos, private OfertaDAO $ofertas) {}
 
+    public function responderInteligente(string $mensaje, array $historial): array
+    {
+        // No enviar identificadores personales evidentes al proveedor externo.
+        if (preg_match('/\b\d{8,}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i', $mensaje)) {
+            return ['respuesta'=>'Por seguridad, no compartas DNI, teléfonos, correos ni datos bancarios aquí. Puedes consultar por modelos y precios sin datos personales.', 'modo'=>'local'];
+        }
+        try {
+            $ofertas = (new OfertasCatalogoServicio)->agruparPorMoto($this->ofertas->activas());
+            $catalogo = array_map(static function (array $moto) use ($ofertas): array {
+                $oferta = $ofertas[(int)$moto['id']] ?? null;
+                return ['marca'=>$moto['marca'], 'modelo'=>$moto['modelo'], 'precio_soles'=>(float)$moto['precio'], 'precio_oferta_soles'=>$oferta ? (float)$oferta['precio_oferta'] : null, 'oferta_hasta'=>$oferta['fecha_fin'] ?? null, 'disponibles'=>(int)$moto['disponibles'], 'cilindrada_cc'=>(int)$moto['cilindrada'], 'anio'=>$moto['anio'] ?? null, 'descripcion'=>mb_substr((string)($moto['descripcion'] ?? ''),0,1200)];
+            }, $this->motos->listar());
+            return ['respuesta'=>(new GeminiServicio())->responder($mensaje,$catalogo,$historial), 'modo'=>'gemini'];
+        } catch (\Throwable $error) {
+            error_log('Asistente Gemini: '.get_class($error).' '.($error instanceof \RuntimeException && preg_match('/^Gemini HTTP \d+$/',$error->getMessage()) ? $error->getMessage() : 'modo respaldo'));
+            return ['respuesta'=>$this->responder($mensaje), 'modo'=>'local'];
+        }
+    }
+
     public function responder(string $mensaje): string
     {
         $texto = mb_strtolower(trim($mensaje), 'UTF-8');

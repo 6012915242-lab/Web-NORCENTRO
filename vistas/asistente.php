@@ -7,7 +7,7 @@
   </button>
   <section id="asistente-panel" class="asistente-panel" aria-label="Chat de ayuda" hidden>
     <header class="asistente-cabecera">
-      <div><strong>Asistente Norcentro</strong><small>Consultas sobre nuestra tienda</small></div>
+      <div><strong>Asistente Norcentro</strong><small>Asesor virtual de motocicletas</small></div>
       <button type="button" class="asistente-cerrar" aria-label="Cerrar chat">×</button>
     </header>
     <div class="asistente-mensajes" role="log" aria-live="polite">
@@ -21,10 +21,11 @@
         <input id="asistente-texto" name="mensaje" maxlength="500" placeholder="Escribe tu consulta" autocomplete="off" aria-describedby="asistente-ayuda-busqueda" required>
         <button type="submit">Enviar</button>
       </div>
-      <p id="asistente-ayuda-busqueda" class="asistente-ayuda">Escribe un modelo para ver sugerencias.</p>
+      <p id="asistente-ayuda-busqueda" class="asistente-ayuda">Consulta modelos, compara precios o indica tu presupuesto. No compartas datos personales.</p>
       <p class="asistente-estado-busqueda" role="status" aria-live="polite"></p>
       <div class="asistente-sugerencias" aria-label="Modelos sugeridos" aria-live="polite" hidden></div>
     </form>
+    <button type="button" class="asistente-reiniciar">Reiniciar conversación</button>
     <a class="asistente-contacto" href="https://wa.me/51900286035" target="_blank" rel="noopener">Hablar por WhatsApp ↗</a>
   </section>
 </aside>

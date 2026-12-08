@@ -168,3 +168,6 @@
     width: calc(100vw - 24px);
   }
 }
+
+.asistente-reiniciar { margin: 0 1rem .5rem; padding: .4rem; background: transparent; border: 1px solid #ccc; border-radius: .5rem; cursor: pointer; }
+.asistente-mensaje { white-space: pre-wrap; overflow-wrap: anywhere; }

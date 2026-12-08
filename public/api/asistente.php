@@ -36,7 +36,12 @@ try {
 }
 
 ApiMiddleware::limitarPeticiones('asistente', 20, 60);
-session_write_close();
+// Mantener el bloqueo de sesión durante la consulta evita carreras en el historial.
+if (($datos['accion'] ?? '') === 'reiniciar') {
+    unset($_SESSION['asistente_historial']);
+    session_write_close();
+    ApiMiddleware::responder(200, ['respuesta'=>'Conversación reiniciada.', 'modo'=>'local']);
+}
 
 try {
     $conexion = BaseDatos::conectar();
