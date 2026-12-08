@@ -230,5 +230,52 @@
     }
 }
 
+.asistente-panel:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    width: min(400px, calc(100vw - 44px));
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+}
+
+.asistente-mensajes {
+    flex: 1 1 260px;
+    min-height: 100px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d90023 #f5f6f8;
+}
+
+.asistente-cabecera,
+.asistente-formulario,
+.asistente-preguntas-rapidas {
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .asistente {
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .asistente-panel:not([hidden]) {
+        width: calc(100vw - 20px);
+        max-height: calc(100dvh - 85px);
+        bottom: 55px;
+    }
+
+    .asistente-mensajes {
+        flex-basis: 220px;
+    }
+
+    .asistente-entrada input {
+        font-size: 16px;
+    }
+
+    .asistente-preguntas-rapidas button {
+        font-size: 10px;
+    }
+}
+
 .asistente-reiniciar { margin: 0 1rem .5rem; padding: .4rem; background: transparent; border: 1px solid #ccc; border-radius: .5rem; cursor: pointer; }
 .asistente-mensaje { white-space: pre-wrap; overflow-wrap: anywhere; }
