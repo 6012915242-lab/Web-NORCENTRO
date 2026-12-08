@@ -18,7 +18,7 @@ use App\Configuracion\Herramientas;
   <?php if ($pagina === 'catalogo'): ?>
     <link rel="stylesheet" href="css/catalogo-moderno.css?v=2">
   <?php endif; ?>
-  <?php if ($pagina === 'dashboard' && isset($analitica)): ?><link rel="stylesheet" href="css/dashboard-smart.css?v=1"><?php endif; ?>
+  <?php if ($pagina === 'dashboard' && isset($analitica)): ?><link rel="stylesheet" href="css/dashboard-smart.css?v=3"><?php endif; ?>
 </head>
 <body class="page-<?= Herramientas::escaparHtml($pagina)?><?= $mensajeError ? ' page-error' : ''?>">
 <?php
