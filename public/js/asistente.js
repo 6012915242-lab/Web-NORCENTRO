@@ -135,6 +135,7 @@
     botonEnviar.disabled = true;
     campo.disabled = true;
     estado.textContent = "Preparando tu respuesta...";
+    estado.classList.add("asistente-escribiendo");
 
     let limitado = false;
 
@@ -210,6 +211,8 @@
         error.message || "No se pudo conectar con el asistente.";
 
     } finally {
+      estado.classList.remove("asistente-escribiendo");
+
       if (!limitado) {
         botonEnviar.disabled = false;
         campo.disabled = false;
