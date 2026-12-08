@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Servicios;
 
+use App\Configuracion\MercadoPagoConfiguracion;
+
 /** Gestiona las solicitudes de pago a la API de Mercado Pago. */
 final class PagoMercadoPago
 {
@@ -11,14 +13,11 @@ final class PagoMercadoPago
 
     public function __construct(?string $tokenAcceso = null)
     {
-        $this->tokenAcceso = trim($tokenAcceso ?? (getenv('MP_ACCESS_TOKEN') ?: ''));
+        $this->tokenAcceso = trim($tokenAcceso ?? MercadoPagoConfiguracion::obtener('MP_ACCESS_TOKEN'));
         if ($this->tokenAcceso === '') {
             throw new \RuntimeException('Falta configurar MP_ACCESS_TOKEN en el servidor.');
         }
 
-        if (! function_exists('curl_init')) {
-            throw new \RuntimeException('PHP necesita la extensión cURL para conectar con Mercado Pago.');
-        }
     }
 
     public function crearOrden(array $pedido): array
@@ -43,7 +42,7 @@ final class PagoMercadoPago
             'items' => $elementos,
         ];
 
-        $base = trim(getenv('NORCENTRO_PUBLIC_URL') ?: '');
+        $base = MercadoPagoConfiguracion::obtener('NORCENTRO_PUBLIC_URL');
         if ($base !== '' && str_starts_with($base, 'https://')) {
             $retorno = rtrim($base, '/').'/index.php?page=compra&request_id='.rawurlencode($pedido['request_id']);
             $datosSolicitud['config'] = [
@@ -107,28 +106,53 @@ final class PagoMercadoPago
             $encabezados[] = 'X-Idempotency-Key: '.$claveIdempotencia;
         }
 
-        $curl = curl_init($url);
-        curl_setopt_array($curl, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_CUSTOMREQUEST => $metodo,
-            CURLOPT_HTTPHEADER => $encabezados,
-            CURLOPT_CONNECTTIMEOUT => 8,
-            CURLOPT_TIMEOUT => 20,
-            CURLOPT_SSL_VERIFYPEER => true,
-            CURLOPT_SSL_VERIFYHOST => 2,
-        ]);
+        $certificados = dirname(__DIR__).'/configuracion/cacert.pem';
+        if (! function_exists('curl_init')) {
+            $opciones = [
+                'http' => [
+                    'method' => $metodo,
+                    'header' => implode("\r\n", $encabezados)."\r\n",
+                    'content' => $datosSolicitud === null ? '' : json_encode($datosSolicitud, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+                    'timeout' => 20,
+                    'ignore_errors' => true,
+                    'follow_location' => 0,
+                ],
+                'ssl' => ['verify_peer' => true, 'verify_peer_name' => true],
+            ];
+            if (is_readable($certificados)) {
+                $opciones['ssl']['cafile'] = $certificados;
+            }
+            $valorOriginal = @file_get_contents($url, false, stream_context_create($opciones));
+            preg_match('/\s(\d{3})\s/', $http_response_header[0] ?? '', $coincidencias);
+            $estado = (int) ($coincidencias[1] ?? 0);
+            $error = 'Error de conexión HTTPS';
+        } else {
+            $curl = curl_init($url);
+            curl_setopt_array($curl, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CUSTOMREQUEST => $metodo,
+                CURLOPT_HTTPHEADER => $encabezados,
+                CURLOPT_CONNECTTIMEOUT => 8,
+                CURLOPT_TIMEOUT => 20,
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_SSL_VERIFYHOST => 2,
+            ]);
+            if (is_readable($certificados)) {
+                curl_setopt($curl, CURLOPT_CAINFO, $certificados);
+            }
 
-        if ($datosSolicitud !== null) {
-            curl_setopt(
-                $curl,
-                CURLOPT_POSTFIELDS,
-                json_encode($datosSolicitud, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)
-            );
+            if ($datosSolicitud !== null) {
+                curl_setopt(
+                    $curl,
+                    CURLOPT_POSTFIELDS,
+                    json_encode($datosSolicitud, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)
+                );
+            }
+            $valorOriginal = curl_exec($curl);
+            $estado = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+            $error = curl_error($curl);
+            curl_close($curl);
         }
-        $valorOriginal = curl_exec($curl);
-        $estado = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-        $error = curl_error($curl);
-        curl_close($curl);
 
         if ($valorOriginal === false) {
             throw new \RuntimeException('No se pudo conectar con Mercado Pago: '.$error);

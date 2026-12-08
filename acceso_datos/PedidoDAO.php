@@ -390,10 +390,14 @@ final class PedidoDAO extends ModeloBaseORM
 
                     return;
                 }
+                if ($pedido['estado'] !== 'Pendiente de pago') {
+                    throw new \DomainException('El pedido no está pendiente; se requiere revisión manual del pago.');
+                }
                 $consulta = $this->conexion->prepare('
-                    SELECT pi.id item_id, pi.cantidad, pi.precio_unitario, pi.subtotal, pu.unidad_id
+                    SELECT pi.id item_id, pi.cantidad, pi.precio_unitario, pi.subtotal, pu.unidad_id, u.estado unidad_estado
                     FROM pedido_items pi
                     LEFT JOIN pedido_unidades pu ON pu.pedido_item_id = pi.id
+                    LEFT JOIN unidades_moto u ON u.id = pu.unidad_id
                     WHERE pi.pedido_id = :id ORDER BY pi.id FOR UPDATE
                 ');
                 $consulta->execute(['id' => $id]);
@@ -408,8 +412,14 @@ final class PedidoDAO extends ModeloBaseORM
                             'unidades' => []];
                     }
                     if ($fila['unidad_id'] !== null) {
+                        if ($fila['unidad_estado'] !== 'Reservada') {
+                            throw new \DomainException('Una unidad ya no está reservada; se requiere revisión manual.');
+                        }
                         $elementos[$idElemento]['unidades'][] = (int) $fila['unidad_id'];
                     }
+                }
+                if ($elementos === []) {
+                    throw new \DomainException('El pedido no tiene artículos; se requiere revisión manual.');
                 }
                 foreach ($elementos as $elemento) {
                     if (count($elemento['unidades']) !== $elemento['cantidad']) {
@@ -469,6 +479,11 @@ final class PedidoDAO extends ModeloBaseORM
                 $consulta->execute(['id' => $id]);
             } elseif (in_array($estado, ['canceled',
                 'expired'], true)) {
+                if ($pedido['estado'] !== 'Pendiente de pago') {
+                    $this->conexion->commit();
+
+                    return;
+                }
                 $this->liberarUnidades($id);
                 $consulta = $this->preparar('UPDATE pedidos SET estado="Cancelado" WHERE id=:id', ['id' => $id]);
             }
@@ -485,9 +500,29 @@ final class PedidoDAO extends ModeloBaseORM
     {
         $vencido = $this->preparar('SELECT id FROM pedidos WHERE estado="Pendiente de pago" AND vence_en<NOW()')->fetchAll(PDO::FETCH_COLUMN);
         foreach ($vencido as $id) {
-            $this->liberarUnidades((int) $id);
+            $transaccionPropia = ! $this->conexion->inTransaction();
+            if ($transaccionPropia) {
+                $this->conexion->beginTransaction();
+            }
+            try {
+                $pedido = $this->preparar(
+                    'SELECT id FROM pedidos WHERE id=:id AND estado="Pendiente de pago" AND vence_en<NOW() FOR UPDATE',
+                    ['id' => (int) $id]
+                )->fetchColumn();
+                if ($pedido !== false) {
+                    $this->liberarUnidades((int) $id);
+                    $this->preparar('UPDATE pedidos SET estado="Cancelado" WHERE id=:id', ['id' => (int) $id]);
+                }
+                if ($transaccionPropia) {
+                    $this->conexion->commit();
+                }
+            } catch (\Throwable $error) {
+                if ($transaccionPropia && $this->conexion->inTransaction()) {
+                    $this->conexion->rollBack();
+                }
+                throw $error;
+            }
         }
-        $this->conexion->exec('UPDATE pedidos SET estado="Cancelado" WHERE estado="Pendiente de pago" AND vence_en<NOW()');
     }
 
     private function liberarUnidades(int $id): void

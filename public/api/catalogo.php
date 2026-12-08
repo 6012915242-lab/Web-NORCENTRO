@@ -18,6 +18,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     ApiMiddleware::responder(405, ['error' => 'Método no permitido.']);
 }
 
+ApiMiddleware::limitarPeticiones('catalogo', 120, 60);
+
 $busqueda = $_GET['buscar'] ?? '';
 if (!is_string($busqueda) || mb_strlen($busqueda) > 100) {
     ApiMiddleware::responder(400, ['error' => 'La búsqueda debe tener como máximo 100 caracteres.']);

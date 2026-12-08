@@ -24,7 +24,14 @@ class AccesoPedidoApiTest extends TestCase
         $pedido = 'd1a7e4ab-0c4b-4e5f-8a9c-123456789abc';
         $codigo = <<<'PHP'
 namespace App\Configuracion {
-    class BaseDatos { public static function conectar() { return null; } }
+    class BaseDatos {
+        public static function conectar() {
+            if (empty($_SESSION['pedidos_autorizados'])) {
+                throw new \RuntimeException('La sesión ajena no debe consultar la base de datos.');
+            }
+            return null;
+        }
+    }
 }
 namespace App\AccesoDatos {
     class PedidoDAO {

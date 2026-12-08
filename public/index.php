@@ -125,7 +125,7 @@ try {
     $mensajeError = 'No se pudo completar la solicitud. Revisa los datos y vuelve a intentarlo.';
     if ($esErrorDeConexion) {
         $baseDatosNoDisponible = true;
-        $mensajeError = 'MySQL no está disponible. Inicia MySQL en XAMPP; si es la primera instalación, ejecuta las migraciones (ver README).';
+        $mensajeError = 'El servicio no está disponible en este momento. Inténtalo nuevamente más tarde.';
     }
 }
 

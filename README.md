@@ -17,9 +17,21 @@ capa de seguridad con **middlewares y RBAC**.
    (También puedes importar en phpMyAdmin los archivos de `migraciones/` en orden: 001, 002, 003 y 004).
 4. Abre `http://localhost:8080/nor_centro/`.
 
-La conexión por defecto es `127.0.0.1:4404`, usuario `root` y sin contraseña
-(`configuracion/BaseDatos.php`). Se puede cambiar con las variables de entorno
+La conexión se configura con `configuracion/database.ini` o con las variables de entorno
 `NORCENTRO_DB_HOST`, `NORCENTRO_DB_PORT`, `NORCENTRO_DB_NAME`, `NORCENTRO_DB_USER` y `NORCENTRO_DB_PASS`.
+
+Para el hosting, configura el directorio público del sitio en `public/`, habilita HTTPS
+y define en el servidor las credenciales de base de datos, Gemini y Mercado Pago.
+Los archivos de configuración privada y `storage/` deben quedar fuera del acceso web.
+Para Laravel, define el entorno de producción, desactiva la depuración y habilita
+cookies seguras únicamente después de configurar HTTPS. Verifica las rutas y realiza
+una compra de prueba antes de aceptar pagos reales.
+
+Mercado Pago lee `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET` y `NORCENTRO_PUBLIC_URL`
+desde las variables del servidor. También admite un archivo INI privado indicado por
+`NORCENTRO_MERCADOPAGO_CONFIG`; en XAMPP se busca por defecto en
+`C:\xampp83\norcentro_config\mercadopago.ini`. Ese archivo debe permanecer fuera
+del directorio público y del repositorio.
 
 **Consulta de DNI (opcional):** crea `configuracion/factiliza.ini` con la línea
 `FACTILIZA_TOKEN = "tu-token"`. Ese archivo no se sube a Git.

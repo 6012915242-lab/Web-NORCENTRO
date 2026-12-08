@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CabecerasSeguridad;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,7 +14,7 @@ $aplicacion = Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Laravel registra aquí sus grupos predeterminados de middleware.
+        $middleware->append(CabecerasSeguridad::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
@@ -21,7 +22,7 @@ $aplicacion = Application::configure(basePath: dirname(__DIR__))
         );
     })->create();
 
-$rutaConfiguracion = getenv('NORCENTRO_LARAVEL_ENV_DIR') ?: dirname(__DIR__, 4) . '/norcentro_config';
+$rutaConfiguracion = getenv('NORCENTRO_LARAVEL_ENV_DIR') ?: dirname(__DIR__, 4).'/norcentro_config';
 $aplicacion->useEnvironmentPath($rutaConfiguracion);
 
 return $aplicacion;

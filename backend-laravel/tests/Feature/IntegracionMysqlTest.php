@@ -111,6 +111,21 @@ class IntegracionMysqlTest extends TestCase
         $this->assertSame(2, DB::table('unidades_moto')->where('estado', 'Reservada')->count());
     }
 
+    public function test_no_revierte_un_pago_por_una_cancelacion_tardia(): void
+    {
+        $datos = $this->datosPedido();
+        $datos['items'] = [['moto_id' => 1, 'color_id' => null, 'cantidad' => 1]];
+        $dao = new PedidoDAO(DB::connection()->getPdo());
+        $pedido = $dao->crear($datos);
+        $dao->guardarMercadoPago($pedido['id'], 'ORDTEST12345', 'https://www.mercadopago.com.pe/');
+        $dao->actualizarEstadoPago($pedido['id'], 'ORDTEST12345', 'processed');
+        $dao->actualizarEstadoPago($pedido['id'], 'ORDTEST12345', 'canceled');
+
+        $this->assertSame('Pagado', DB::table('pedidos')->where('id', $pedido['id'])->value('estado'));
+        $this->assertSame('Vendida', DB::table('unidades_moto')->where('id', 1)->value('estado'));
+        $this->assertSame(1, DB::table('ventas')->count());
+    }
+
     public function test_catalogo_detalle_y_pedido_eligen_la_misma_oferta_mas_economica(): void
     {
         DB::table('ofertas')->insert([
