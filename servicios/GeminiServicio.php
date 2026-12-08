@@ -23,9 +23,24 @@ final class GeminiServicio
         if (is_readable($ca)) $opciones[CURLOPT_CAINFO] = $ca;
         curl_setopt_array($curl,$opciones);
         $raw = curl_exec($curl);
-        $status = curl_getinfo($curl,CURLINFO_HTTP_CODE);
-        curl_close($curl);
-        if ($raw === false || $status !== 200) throw new \RuntimeException('Gemini HTTP '.$status);
+
+$status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+$errorCodigo = curl_errno($curl);
+$errorDetalle = curl_error($curl);
+
+curl_close($curl);
+
+if ($raw === false) {
+    throw new \RuntimeException(
+        'Gemini cURL ' . $errorCodigo . ': ' . $errorDetalle
+    );
+}
+
+if ($status !== 200) {
+    throw new \RuntimeException(
+        'Gemini HTTP ' . $status
+    );
+}
         $data = json_decode($raw,true,512,JSON_THROW_ON_ERROR);
         $texto = '';
         foreach ($data['candidates'][0]['content']['parts'] ?? [] as $parte) {
