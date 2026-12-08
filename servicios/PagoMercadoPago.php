@@ -28,9 +28,7 @@ final class PagoMercadoPago
             $elementos[] = [
                 'title' => $linea['name'].' · '.$linea['color'],
                 'quantity' => (int) $linea['cantidad'],
-                'unit_measure' => 'unit',
                 'unit_price' => number_format((float) $linea['precio'], 2, '.', ''),
-                'total_amount' => number_format((float) $linea['subtotal'], 2, '.', ''),
             ];
         }
 
@@ -138,6 +136,7 @@ final class PagoMercadoPago
 
         $datosDecodificados = json_decode($valorOriginal, true);
         if ($estado < 200 || $estado >= 300 || ! is_array($datosDecodificados)) {
+            error_log('MP RESPUESTA HTTP '.$estado.': '.substr($valorOriginal, 0, 4000));
             $motivo = is_array($datosDecodificados)
                 ? (string) ($datosDecodificados['message'] ?? $datosDecodificados['error'] ?? 'respuesta no válida')
                 : 'respuesta no válida';

@@ -109,11 +109,11 @@ final class PedidoDAO extends ModeloBaseORM
             $consulta = $this->preparar('
                 INSERT INTO pedidos
                     (request_id, nombres, apellidos, dni, telefono, correo, modalidad,
-                     inicial, numero_cuotas, credito_autorizado_en, subtotal, total, estado, vence_en)
+                    inicial, numero_cuotas, credito_autorizado_en, subtotal, total, estado, vence_en)
                 VALUES
                     (:request, :nombres, :apellidos, :dni, :telefono, :correo, :modalidad,
-                     :inicial, :cuotas, IF(:consent = 1, NOW(), NULL), :subtotal, :total, :estado,
-                     IF(:expira = "Pendiente de pago", DATE_ADD(NOW(), INTERVAL 20 MINUTE), NULL))
+                    :inicial, :cuotas, IF(:consent = 1, NOW(), NULL), :subtotal, :total, :estado,
+                    IF(:expira = "Pendiente de pago", DATE_ADD(NOW(), INTERVAL 20 MINUTE), NULL))
             ', ['request' => $datos['request_id'],
                 'nombres' => $datos['nombres'],
                 'apellidos' => $datos['apellidos'],

@@ -97,37 +97,100 @@
     temporizadorBusqueda = setTimeout(() => buscarModelos(termino, version), 350);
   });
 
-  formulario.addEventListener("submit", async (evento) => {
+    formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+
+    if (botonEnviar.disabled) return;
+
     const texto = campo.value.trim();
     if (!texto) return;
+
     limpiarSugerencias();
-    mostrarMensaje(texto, "usuario");
-    campo.value = "";
+
     botonEnviar.disabled = true;
-    estado.textContent = "Escribiendo...";
+    campo.disabled = true;
+    estado.textContent = "Consultando...";
+
+    let limitado = false;
 
     try {
-      const respuesta = await solicitarApi("api/asistente", "api/asistente.php", {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          "X-CSRF-TOKEN": token,
-        },
-        body: JSON.stringify({ mensaje: texto }),
-      });
+      const respuesta = await solicitarApi(
+        "api/asistente",
+        "api/asistente.php",
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            "X-CSRF-TOKEN": token,
+          },
+          body: JSON.stringify({ mensaje: texto }),
+        }
+      );
+
+      if (respuesta.status === 429) {
+        limitado = true;
+
+        const segundos = Math.max(
+          1,
+          Number(respuesta.headers.get("Retry-After")) || 60
+        );
+
+        const fin = Date.now() + segundos * 1000;
+
+        function actualizar() {
+          const restante = Math.max(
+            0,
+            Math.ceil((fin - Date.now()) / 1000)
+          );
+
+          estado.textContent =
+            "Demasiadas solicitudes. Espera " +
+            restante + " segundos.";
+
+          botonEnviar.textContent = restante + " s";
+
+          if (restante === 0) {
+            clearInterval(reloj);
+            botonEnviar.disabled = false;
+            campo.disabled = false;
+            botonEnviar.textContent = "Enviar";
+            estado.textContent = "Ya puedes enviar mensajes.";
+
+            if (!panel.hidden) campo.focus();
+          }
+        }
+
+        const reloj = setInterval(actualizar, 1000);
+        actualizar();
+        return;
+      }
+
       const datos = await respuesta.json();
-      if (!respuesta.ok)
-        throw new Error(datos.mensaje || "No se pudo enviar el mensaje.");
+
+      if (!respuesta.ok) {
+        throw new Error(
+          datos.mensaje || "No se pudo enviar el mensaje."
+        );
+      }
+
+      mostrarMensaje(texto, "usuario");
       mostrarMensaje(datos.respuesta, "bot");
+
+      campo.value = "";
       estado.textContent = "";
+
     } catch (error) {
       estado.textContent =
         error.message || "No se pudo conectar con el asistente.";
+
     } finally {
-      botonEnviar.disabled = false;
-      campo.focus();
+      if (!limitado) {
+        botonEnviar.disabled = false;
+        campo.disabled = false;
+        
+        if (!panel.hidden) campo.focus();
+      }
     }
   });
 })();

@@ -35,13 +35,7 @@ try {
     ApiMiddleware::error($error->getCode(), $error->getMessage());
 }
 
-$ahora = time();
-$peticiones = array_values(array_filter($_SESSION['_asistente_peticiones'] ?? [], static fn ($tiempo): bool => $tiempo > $ahora - 60));
-if (count($peticiones) >= 20) {
-    ApiMiddleware::error(429, 'Has enviado muchos mensajes. Espera un momento e inténtalo otra vez.');
-}
-$peticiones[] = $ahora;
-$_SESSION['_asistente_peticiones'] = $peticiones;
+ApiMiddleware::limitarPeticiones('asistente', 20, 60);
 session_write_close();
 
 try {

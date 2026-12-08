@@ -21,6 +21,12 @@ use App\Servicios\ValidacionPedidoServicio;
 ApiMiddleware::iniciar();
 ApiMiddleware::exigirMetodo(['GET', 'POST']);
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    ApiMiddleware::limitarPeticiones('crear_pedido', 5, 60);
+} else {
+    ApiMiddleware::limitarPeticiones('consultar_pedido', 30, 60);
+}
+
 try {
     $conexion = BaseDatos::conectar();
     $pedidos = new PedidoDAO($conexion);

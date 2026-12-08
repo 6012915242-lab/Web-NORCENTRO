@@ -16,27 +16,37 @@ final class MotoDAO extends ModeloBaseORM
     protected const ENTIDAD = Moto::class;
 
     public function listar(string $buscar = ''): array
-    {
-        $consultaSQL = "
-            SELECT m.*, ma.nombre AS marca,
-                   (SELECT COUNT(*) FROM unidades_moto u
-                    WHERE u.moto_id = m.id AND u.estado = 'Disponible') AS disponibles
-            FROM motos m
-            JOIN marcas ma ON ma.id = m.marca_id
-            WHERE m.estado = 'Activo' AND ma.estado = 'Activo'
-        ";
-        $parametros = [];
-        if ($buscar !== '') {
-            $consultaSQL .= ' AND (ma.nombre LIKE :term1 OR m.modelo LIKE :term2)';
-            $terminoBusqueda = '%'.$buscar.'%';
-            $parametros = ['term1' => $terminoBusqueda,
-                'term2' => $terminoBusqueda];
-        }
-        $consultaSQL .= ' ORDER BY ma.nombre,m.modelo';
-        $consulta = $this->preparar($consultaSQL, $parametros);
+{
+    $consultaSQL = "
+        SELECT m.*, ma.nombre AS marca,
+            (SELECT COUNT(*) FROM unidades_moto u
+                WHERE u.moto_id = m.id
+                AND u.estado IN ('Disponible', 'Reservada')
+            ) AS disponibles
+        FROM motos m
+        JOIN marcas ma ON ma.id = m.marca_id
+        WHERE m.estado = 'Activo' AND ma.estado = 'Activo'
+    ";
 
-        return $consulta->fetchAll();
+    $parametros = [];
+
+    if ($buscar !== '') {
+        $consultaSQL .= ' AND (ma.nombre LIKE :term1 OR m.modelo LIKE :term2)';
+
+        $terminoBusqueda = '%' . $buscar . '%';
+
+        $parametros = [
+            'term1' => $terminoBusqueda,
+            'term2' => $terminoBusqueda
+        ];
     }
+
+    $consultaSQL .= ' ORDER BY ma.nombre, m.modelo';
+
+    $consulta = $this->preparar($consultaSQL, $parametros);
+
+    return $consulta->fetchAll();
+}
 
     public function obtener(int $id): ?array
     {
@@ -58,9 +68,9 @@ final class MotoDAO extends ModeloBaseORM
         return $this->hidratarEntidad(
             Moto::class,
             'SELECT m.*, ma.nombre AS marca
-             FROM motos m
-             INNER JOIN marcas ma ON ma.id = m.marca_id
-             WHERE m.id = :id',
+            FROM motos m
+            INNER JOIN marcas ma ON ma.id = m.marca_id
+            WHERE m.id = :id',
             ['id' => $id]
         );
     }
@@ -84,7 +94,7 @@ final class MotoDAO extends ModeloBaseORM
     {
         $consulta = $this->conexion->prepare("
             SELECT m.*, ma.nombre AS marca,
-                   (SELECT COUNT(*) FROM unidades_moto u
+                    (SELECT COUNT(*) FROM unidades_moto u
                     WHERE u.moto_id = m.id AND u.estado = 'Disponible') AS disponibles
             FROM motos m
             JOIN marcas ma ON ma.id = m.marca_id
@@ -127,7 +137,7 @@ final class MotoDAO extends ModeloBaseORM
         $marcadores = implode(', ', array_fill(0, count($identificadores), '?'));
         $consulta = $this->preparar("
             SELECT c.moto_id, c.id AS color_id, c.nombre, c.codigo_hex,
-                   i.ruta, i.texto_alt
+                    i.ruta, i.texto_alt
             FROM moto_colores c
             JOIN moto_color_imagenes i ON i.color_id = c.id
             WHERE c.moto_id IN ($marcadores)
@@ -248,19 +258,19 @@ final class MotoDAO extends ModeloBaseORM
 
             $guardarColor = $this->conexion->prepare(
                 'INSERT INTO moto_colores (moto_id, nombre, codigo_hex, orden)
-                 VALUES (:moto_id, :nombre, :codigo_hex, :orden)
-                 ON DUPLICATE KEY UPDATE
+                VALUES (:moto_id, :nombre, :codigo_hex, :orden)
+                ON DUPLICATE KEY UPDATE
                     id = LAST_INSERT_ID(id),
                     codigo_hex = VALUES(codigo_hex)'
             );
             $consultarOrdenImagen = $this->conexion->prepare(
                 'SELECT COALESCE(MAX(orden), 0)
-                 FROM moto_color_imagenes
-                 WHERE color_id = :color_id'
+                FROM moto_color_imagenes
+                WHERE color_id = :color_id'
             );
             $guardarImagen = $this->conexion->prepare(
                 'INSERT INTO moto_color_imagenes (color_id, ruta, texto_alt, orden)
-                 VALUES (:color_id, :ruta, :texto_alt, :orden)'
+                VALUES (:color_id, :ruta, :texto_alt, :orden)'
             );
 
             foreach ($colores as $color) {
@@ -308,7 +318,7 @@ final class MotoDAO extends ModeloBaseORM
         $limite = max(1, min(100, $limite));
         $consultaSQL = "
             SELECT u.id AS unidad_id, u.codigo_serie, m.id AS moto_id,
-                   m.modelo, m.precio, m.imagen, ma.nombre AS marca
+                    m.modelo, m.precio, m.imagen, ma.nombre AS marca
             FROM unidades_moto u
             JOIN motos m ON m.id = u.moto_id
             JOIN marcas ma ON ma.id = m.marca_id
@@ -369,8 +379,8 @@ final class MotoDAO extends ModeloBaseORM
                     : ' FOR UPDATE';
                 $consulta = $this->preparar(
                     'SELECT m.id FROM motos m
-                     JOIN marcas ma ON ma.id = m.marca_id
-                     WHERE m.id = :id AND m.estado = :estado AND ma.estado = :estado_marca'.$bloqueo,
+                    JOIN marcas ma ON ma.id = m.marca_id
+                    WHERE m.id = :id AND m.estado = :estado AND ma.estado = :estado_marca'.$bloqueo,
                     [
                         'id' => $idMoto,
                         'estado' => 'Activo',
@@ -384,7 +394,7 @@ final class MotoDAO extends ModeloBaseORM
 
                 $this->ejecutar(
                     'INSERT INTO unidades_moto (moto_id, codigo_serie, estado)
-                     VALUES (:moto, :serie, :estado)',
+                    VALUES (:moto, :serie, :estado)',
                     [
                         'moto' => $idMoto,
                         'serie' => $codigoSerie,

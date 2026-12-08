@@ -16,6 +16,8 @@ use App\Servicios\PagoMercadoPago;
 
 header('Content-Type: application/json; charset=utf-8');
 
+ApiMiddleware::exigirMetodo(['POST']);
+
 try {
     $claveSecreta = trim(getenv('MP_WEBHOOK_SECRET') ?: '');
     if ($claveSecreta === '') {

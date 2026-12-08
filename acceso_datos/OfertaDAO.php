@@ -10,7 +10,7 @@ use PDO;
 
 /** Consulta y actualiza las promociones del catálogo. */
 final class OfertaDAO extends ModeloBaseORM
-{
+{   
     protected const TABLA = 'ofertas';
     protected const ENTIDAD = Oferta::class;
 
