@@ -13,10 +13,10 @@ use App\Http\Middleware\ExigirSesionApi;
 use App\Http\Middleware\VerificarPermiso;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/motos', [CatalogoController::class, 'index'])->name('api.motos.index');
-Route::get('/motos/{id}', [CatalogoController::class, 'show'])->whereNumber('id')->name('api.motos.show');
+Route::get('/motos', [CatalogoController::class, 'index'])->middleware('throttle:120,1')->name('api.motos.index');
+Route::get('/motos/{id}', [CatalogoController::class, 'show'])->whereNumber('id')->middleware('throttle:120,1')->name('api.motos.show');
 
-Route::middleware(['web', ExigirSesionApi::class])->group(function (): void {
+Route::middleware(['web', 'throttle:120,1', ExigirSesionApi::class])->group(function (): void {
     Route::get('/consultas-guardadas', [ConsultaGuardadaController::class, 'index']);
     Route::post('/consultas-guardadas', [ConsultaGuardadaController::class, 'store']);
     Route::get('/consultas-guardadas/{id}', [ConsultaGuardadaController::class, 'show'])->whereNumber('id');

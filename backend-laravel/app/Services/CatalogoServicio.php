@@ -33,11 +33,33 @@ class CatalogoServicio
                 });
             })
             ->orderBy('modelo')
-            ->paginate(20);
+            ->paginate(20)
+            ->through(fn (Moto $moto): Moto => $this->limitarDatosPublicos($moto));
     }
 
     public function obtener(int $id): Moto
     {
-        return $this->consultaPublica()->findOrFail($id);
+        return $this->limitarDatosPublicos($this->consultaPublica()->findOrFail($id));
+    }
+
+    /** Solo expone campos necesarios para el catálogo, aunque se agreguen columnas internas. */
+    private function limitarDatosPublicos(Moto $moto): Moto
+    {
+        $moto->setVisible([
+            'id', 'modelo', 'cilindrada', 'color', 'precio', 'descripcion', 'anio',
+            'imagen', 'disponibles', 'marca', 'colores', 'imagenes',
+        ]);
+        $moto->marca?->setVisible(['id', 'nombre']);
+        foreach ($moto->colores as $color) {
+            $color->setVisible(['id', 'nombre', 'codigo_hex', 'imagenes']);
+            foreach ($color->imagenes as $imagen) {
+                $imagen->setVisible(['id', 'ruta', 'texto_alt', 'orden']);
+            }
+        }
+        foreach ($moto->imagenes as $imagen) {
+            $imagen->setVisible(['id', 'ruta', 'texto_alt', 'orden', 'es_principal']);
+        }
+
+        return $moto;
     }
 }

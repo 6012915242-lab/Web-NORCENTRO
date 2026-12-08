@@ -40,6 +40,7 @@ namespace App\Middlewares {
     class ApiMiddleware {
         public static function iniciar(): void {}
         public static function exigirMetodo(array $metodos): void {}
+        public static function limitarPeticiones(string $clave, int $maximo, int $ventana): void {}
         public static function error(int $estado, string $mensaje): never {
             self::responder($estado, ['ok' => false, 'mensaje' => $mensaje]);
         }

@@ -27,6 +27,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ApiMiddleware::limitarPeticiones('consultar_pedido', 30, 60);
 }
 
+$datosRecibidos = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $tipoContenido = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '', 2)[0]));
+    if ($tipoContenido !== 'application/json') {
+        ApiMiddleware::error(415, 'La solicitud debe usar application/json.');
+    }
+    $cuerpo = file_get_contents('php://input', false, null, 0, 32769);
+    if ($cuerpo === false || strlen($cuerpo) > 32768) {
+        ApiMiddleware::error(413, 'La solicitud supera el tamaño permitido.');
+    }
+    $datosRecibidos = json_decode($cuerpo, true);
+    if (! is_array($datosRecibidos)) {
+        ApiMiddleware::error(400, 'Solicitud JSON no válida.');
+    }
+    ApiMiddleware::validarCsrf(
+        $_SERVER['HTTP_X_CSRF_TOKEN'] ?? $datosRecibidos['csrf'] ?? null,
+        'La sesión venció. Recarga la página e inténtalo otra vez.'
+    );
+}
+
 try {
     $conexion = BaseDatos::conectar();
     $pedidos = new PedidoDAO($conexion);
@@ -72,17 +92,6 @@ try {
             'estado' => $pedido['estado'],
         ]);
     }
-    $datosRecibidos = json_decode((string) file_get_contents('php://input'), true);
-    if (! is_array($datosRecibidos)) {
-        ApiMiddleware::responder(400, [
-            'ok' => false,
-            'mensaje' => 'Solicitud JSON no válida.',
-        ]);
-    }
-    ApiMiddleware::validarCsrf(
-        $_SERVER['HTTP_X_CSRF_TOKEN'] ?? $datosRecibidos['csrf'] ?? null,
-        'La sesión venció. Recarga la página e inténtalo otra vez.'
-    );
     $datosPedido = (new ValidacionPedidoServicio)->validar($datosRecibidos);
     $modalidad = $datosPedido['modalidad'];
     $idSolicitud = $datosPedido['request_id'];

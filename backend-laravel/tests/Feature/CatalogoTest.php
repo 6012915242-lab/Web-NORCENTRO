@@ -80,6 +80,23 @@ class CatalogoTest extends TestCase
         $this->getJson('/api/motos/2')->assertNotFound();
     }
 
+    public function test_catalogo_publico_no_expone_columnas_internas(): void
+    {
+        DB::statement('ALTER TABLE motos ADD COLUMN dato_interno TEXT');
+        DB::statement('ALTER TABLE moto_colores ADD COLUMN dato_interno TEXT');
+        DB::table('motos')->where('id', 1)->update(['dato_interno' => 'privado']);
+        DB::table('moto_colores')->where('id', 1)->update(['dato_interno' => 'privado']);
+
+        $this->getJson('/api/motos')
+            ->assertOk()
+            ->assertJsonMissingPath('data.0.dato_interno')
+            ->assertJsonMissingPath('data.0.colores.0.dato_interno')
+            ->assertJsonPath('data.0.modelo', 'Pulsar');
+        $this->getJson('/api/motos/1')
+            ->assertOk()
+            ->assertJsonMissingPath('data.dato_interno');
+    }
+
     public function test_filtra_por_modelo(): void
     {
         $this->getJson('/api/motos?buscar=otra')->assertOk()->assertJsonCount(0, 'data');
