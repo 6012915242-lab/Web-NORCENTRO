@@ -33,6 +33,7 @@ Thumbs.db
 /public/diagnostico.php
 
 /configuracion/gemini.ini
+/configuracion/gemini_compartido.ini
 
 /configuracion/database.ini
 

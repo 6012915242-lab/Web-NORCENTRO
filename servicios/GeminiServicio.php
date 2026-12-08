@@ -8,6 +8,10 @@ final class GeminiServicio
     {
         $archivo = getenv('NORCENTRO_GEMINI_CONFIG') ?: dirname(__DIR__).'/configuracion/gemini.ini';
         $config = is_readable($archivo) ? parse_ini_file($archivo, false, INI_SCANNER_RAW) : [];
+        if (empty($config['API_KEY'])) {
+            $compartido = dirname(__DIR__).'/configuracion/gemini_compartido.ini';
+            $config = is_readable($compartido) ? parse_ini_file($compartido, false, INI_SCANNER_RAW) : [];
+        }
         $clave = getenv('GEMINI_API_KEY') ?: ($config['API_KEY'] ?? '');
         $modelo = getenv('GEMINI_MODEL') ?: ($config['MODEL'] ?? 'gemini-3.8-flash');
         if (!$clave || !preg_match('/^[a-zA-Z0-9._-]+$/', $modelo)) {
