@@ -151,6 +151,127 @@
 .offer-admin {
   margin-top: 42px;
 }
+.comprobante-venta {
+  margin-bottom: 20px;
+  max-width: 800px;
+  border-top: 4px solid #df0025;
+}
+.comprobante-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.comprobante-marca img {
+  display: block;
+  width: 185px;
+  max-width: 100%;
+  height: auto;
+}
+.comprobante-marca span,
+.comprobante-numero span,
+.comprobante-datos span,
+.comprobante-detalle > span {
+  display: block;
+  color: #677181;
+  font-size: 12px;
+}
+.comprobante-numero {
+  text-align: right;
+}
+.comprobante-numero h2 {
+  margin: 4px 0;
+  font-size: 20px;
+}
+.comprobante-numero strong {
+  color: #c90025;
+}
+.comprobante-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  padding: 16px 0;
+}
+.comprobante-responsable {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px solid #eef0f3;
+}
+.comprobante-detalle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  background: #f8f9fb;
+}
+.comprobante-detalle small {
+  display: block;
+  margin-top: 4px;
+  color: #677181;
+}
+.comprobante-totales {
+  margin: 16px 0 16px auto;
+  max-width: 300px;
+}
+.comprobante-totales p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.comprobante-total {
+  padding-top: 10px;
+  border-top: 1px solid #e4e7ec;
+  font-size: 18px;
+}
+.comprobante-total strong {
+  color: #c90025;
+}
+.comprobante-nota {
+  margin: 18px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f8f9fb;
+  font-size: 13px;
+}
+.comprobante-nota small {
+  display: block;
+  color: #677181;
+}
+.comprobante-venta p {
+  margin: 8px 0;
+}
+@media (max-width: 480px) {
+  .comprobante-numero {
+    text-align: left;
+  }
+  .comprobante-datos {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  body:has(.comprobante-venta) * {
+    visibility: hidden;
+  }
+  body:has(.comprobante-venta) .comprobante-venta,
+  body:has(.comprobante-venta) .comprobante-venta * {
+    visibility: visible;
+  }
+  body:has(.comprobante-venta) .comprobante-venta {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+  body:has(.comprobante-venta) .comprobante-imprimir {
+    display: none;
+  }
+}
 .credit-search-heading h2 {
   margin: 4px 0;
 }

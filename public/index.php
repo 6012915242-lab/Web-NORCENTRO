@@ -127,7 +127,11 @@ try {
         $baseDatosNoDisponible = true;
         $mensajeError = 'El servicio no está disponible en este momento. Inténtalo nuevamente más tarde.';
         // Solo en la PC local se muestra la causa real para poder corregirla.
-        if (in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+        // Doble condición: en un hosting con proxy REMOTE_ADDR también puede ser 127.0.0.1,
+        // pero el dominio (HTTP_HOST) ya no es localhost, así que el detalle no se muestra.
+        $esPcLocal = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)
+            && preg_match('/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', (string) ($_SERVER['HTTP_HOST'] ?? '')) === 1;
+        if ($esPcLocal) {
             $mensajeError .= ' Detalle (solo visible en localhost): ' . $error->getMessage();
         }
     }

@@ -5,6 +5,7 @@
 
 # Archivos generados durante la ejecución
 /storage/sessions/*
+/storage/rate-limit/
 !/storage/sessions/.gitkeep
 /public/img/motos/uploads/*
 !/public/img/motos/uploads/.keep
@@ -42,4 +43,3 @@ Thumbs.db
 /configuracion/database.ini
 .env
 /test_gemini.php
-/storage/limites/*

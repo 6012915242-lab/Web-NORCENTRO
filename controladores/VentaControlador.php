@@ -38,7 +38,7 @@ final class VentaControlador
             }
 
             Herramientas::mostrarAviso('success', 'Venta '.$idVenta.' confirmada. La unidad pasó a estado Vendida.');
-            Herramientas::redirigir('ventas');
+            Herramientas::redirigir('ventas', ['comprobante' => $idVenta]);
         } catch (DomainException $error) {
             Herramientas::mostrarAviso('error', $error->getMessage());
             Herramientas::redirigir('ventas', ($clienteId && $clienteId > 0) ? ['cliente_id' => $clienteId] : []);

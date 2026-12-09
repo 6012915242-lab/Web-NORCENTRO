@@ -23,6 +23,8 @@ La conexión se configura con `configuracion/database.ini` o con las variables d
 Para el hosting, configura el directorio público del sitio en `public/`, habilita HTTPS
 y define en el servidor las credenciales de base de datos, Gemini y Mercado Pago.
 Los archivos de configuración privada y `storage/` deben quedar fuera del acceso web.
+No uses la raíz completa del repositorio como directorio público. Comprueba en el hosting
+que `configuracion/`, `storage/`, `.env` y `.git/` no puedan abrirse desde el navegador.
 Para Laravel, define el entorno de producción, desactiva la depuración y habilita
 cookies seguras únicamente después de configurar HTTPS. Verifica las rutas y realiza
 una compra de prueba antes de aceptar pagos reales.
@@ -32,6 +34,12 @@ desde las variables del servidor. También admite un archivo INI privado indicad
 `NORCENTRO_MERCADOPAGO_CONFIG`; en XAMPP se busca por defecto en
 `C:\xampp83\norcentro_config\mercadopago.ini`. Ese archivo debe permanecer fuera
 del directorio público y del repositorio.
+Configura en Mercado Pago la URL HTTPS del webhook con la ruta `api/mercado-pago-webhook.php`
+respecto a la raíz pública del sitio, y prueba primero con cuentas y tarjetas de prueba.
+La protección por IP usa `REMOTE_ADDR` y archivos en `storage/rate-limit/`: necesita
+escritura en esa carpeta y almacenamiento compartido si se usan varios servidores.
+Si hay un proxy, configura la IP real únicamente en proxies confiables y prueba los límites.
+Los archivos de ese directorio requieren una política de limpieza periódica en el servidor.
 
 **Consulta de DNI (opcional):** crea `configuracion/factiliza.ini` con la línea
 `FACTILIZA_TOKEN = "tu-token"`. Ese archivo no se sube a Git.

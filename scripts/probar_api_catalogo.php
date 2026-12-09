@@ -12,7 +12,7 @@ function solicitar(string $url, string $metodo = 'GET'): array
             'method' => $metodo,
             'ignore_errors' => true,
             'timeout' => 10,
-            'header' => "Accept: application/json\r\n",
+            'header' => "Accept: application/json\r\nX-Requested-With: XMLHttpRequest\r\n",
         ],
     ]);
     $cuerpo = @file_get_contents($url, false, $contexto);
