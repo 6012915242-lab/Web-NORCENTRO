@@ -2023,6 +2023,40 @@ body.page-inicio .footer {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Pantalla pequeña: conserva jerarquía visual y controles táctiles amplios. */
+@media (min-width: 481px) and (max-width: 767px) {
+  .container,
+  .container.public-page {
+    width: calc(100% - 32px);
+  }
+  .workspace {
+    padding: 21px 16px;
+  }
+  .page-head-actions,
+  .page-head-actions .button,
+  .form-actions .button {
+    width: 100%;
+  }
+  .stats-grid,
+  .quick-links,
+  .product-grid,
+  .offer-grid,
+  .offer-product-grid,
+  .catalog-page .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-page .catalog-layout,
+  .contact-layout,
+  .product-detail,
+  .credit-purchase-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .table-wrap {
+    overscroll-behavior-inline: contain;
+    scrollbar-gutter: stable;
+  }
+}
 .credit-request-success {
   max-width: 660px;
   margin: 8px auto;
