@@ -126,6 +126,10 @@ try {
     if ($esErrorDeConexion) {
         $baseDatosNoDisponible = true;
         $mensajeError = 'El servicio no está disponible en este momento. Inténtalo nuevamente más tarde.';
+        // Solo en la PC local se muestra la causa real para poder corregirla.
+        if (in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+            $mensajeError .= ' Detalle (solo visible en localhost): ' . $error->getMessage();
+        }
     }
 }
 
