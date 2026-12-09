@@ -52,7 +52,7 @@
     try {
       const parametros = new URLSearchParams({ buscar: termino });
       const respuesta = await solicitarApi(`api/catalogo?${parametros}`, `api/catalogo.php?${parametros}`, {
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" },
         signal: controlador.signal,
       });
       if (!respuesta.ok) throw new Error("No se pudieron consultar los modelos.");
@@ -111,6 +111,7 @@
         headers: {
           "Content-Type": "application/json",
           "X-CSRF-TOKEN": token,
+          "X-Requested-With": "XMLHttpRequest",
         },
         body: JSON.stringify({ mensaje: "Reiniciar", accion: "reiniciar" }),
       });
@@ -156,6 +157,7 @@
             Accept: "application/json",
             "Content-Type": "application/json",
             "X-CSRF-TOKEN": token,
+            "X-Requested-With": "XMLHttpRequest",
           },
           body: JSON.stringify({ mensaje: texto }),
         }

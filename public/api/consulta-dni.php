@@ -19,6 +19,7 @@ use App\Middlewares\SeguridadMiddleware;
 
 ApiMiddleware::iniciar();
 ApiMiddleware::exigirMetodo(['POST']);
+ApiMiddleware::exigirPeticionDelSitio();
 ApiMiddleware::validarCsrf($_POST['_csrf'] ?? null, 'La sesión del formulario venció. Recarga la página.');
 
 try {

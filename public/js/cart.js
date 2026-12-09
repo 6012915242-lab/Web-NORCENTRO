@@ -260,7 +260,11 @@
     try {
       const response = await fetch(checkout.dataset.endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-CSRF-Token": String(payload.csrf) },
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": String(payload.csrf),
+          "X-Requested-With": "XMLHttpRequest",
+        },
         body: JSON.stringify(payload),
         credentials: "same-origin",
       });

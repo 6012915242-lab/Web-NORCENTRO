@@ -17,7 +17,11 @@
     try {
       const response = await fetch(
         `api/pedidos.php?request_id=${encodeURIComponent(page.dataset.requestId)}`,
-        { headers: { Accept: "application/json" }, credentials: "same-origin", cache: "no-store" },
+        {
+          headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" },
+          credentials: "same-origin",
+          cache: "no-store",
+        },
       );
       const data = await response.json();
       if (!response.ok || !data.ok) {
@@ -31,6 +35,8 @@
       /* se conserva el estado inicial y se puede actualizar la página */
     }
   };
-  refresh();
-  window.setTimeout(refresh, 4500);
+  refresh().catch(() => {});
+  window.setTimeout(() => {
+    refresh().catch(() => {});
+  }, 4500);
 })();

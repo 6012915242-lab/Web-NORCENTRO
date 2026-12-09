@@ -80,7 +80,7 @@ use App\Configuracion\Herramientas;
                         <img id="product-main-image"
                              src="<?= Herramientas::escaparHtml(Herramientas::rutaImagen($fotoVistaActiva['ruta'])) ?>"
                              alt="<?= Herramientas::escaparHtml($etiquetaVistaActiva) ?>"
-                             tabindex="0" aria-describedby="gallery-caption">
+                             aria-describedby="gallery-caption">
                         <?php if (count($imagenesMoto) > 1): ?>
                             <button class="detail-gallery-arrow detail-gallery-prev" type="button"
                                     data-gallery-prev aria-label="Ver foto anterior">

@@ -22,6 +22,7 @@ use App\Servicios\VerificacionPagoServicio;
 
 ApiMiddleware::iniciar();
 ApiMiddleware::exigirMetodo(['GET', 'POST']);
+ApiMiddleware::exigirPeticionDelSitio();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ApiMiddleware::limitarPeticiones('crear_pedido', 5, 60);

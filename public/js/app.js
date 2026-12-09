@@ -374,7 +374,10 @@
   };
   galleryPrev?.addEventListener("click", () => stepPhoto(-1));
   galleryNext?.addEventListener("click", () => stepPhoto(1));
-  mainPhoto?.addEventListener("keydown", (event) => {
+  // Las flechas del teclado cambian de foto cuando el foco está en un control de la galería
+  // (miniaturas o botones anterior/siguiente), que ya son elementos interactivos.
+  const galleryArea = mainPhoto?.closest(".detail-gallery") ?? mainPhoto?.parentElement;
+  galleryArea?.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") {
       stepPhoto(-1);
     }

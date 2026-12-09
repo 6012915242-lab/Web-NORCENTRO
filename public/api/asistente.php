@@ -14,6 +14,7 @@ require_once dirname(__DIR__, 2).'/autoload.php';
 
 ApiMiddleware::iniciar();
 ApiMiddleware::exigirMetodo(['POST']);
+ApiMiddleware::exigirPeticionDelSitio();
 $tipoContenido = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '', 2)[0]));
 if ($tipoContenido !== 'application/json') {
     ApiMiddleware::error(415, 'La solicitud debe usar application/json.');

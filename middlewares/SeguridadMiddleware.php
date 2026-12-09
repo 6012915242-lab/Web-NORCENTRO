@@ -20,11 +20,11 @@ final class SeguridadMiddleware
         if (session_status() !== PHP_SESSION_ACTIVE) {
             ini_set('session.use_strict_mode', '1');
             ini_set('session.use_only_cookies', '1');
-            session_set_cookie_params([
-                'httponly' => true,
-                'secure' => ! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-                'samesite' => 'Lax',
-            ]);
+            // Cookie de sesión: HttpOnly y SameSite siempre; Secure cuando la conexión es HTTPS
+            // (en producción). En XAMPP sin HTTPS el navegador no la enviaría si fuera Secure.
+            ini_set('session.cookie_httponly', '1');
+            ini_set('session.cookie_samesite', 'Lax');
+            ini_set('session.cookie_secure', self::esConexionHttps() ? '1' : '0');
             session_start();
         }
 
@@ -44,10 +44,19 @@ final class SeguridadMiddleware
         header('Referrer-Policy: strict-origin-when-cross-origin');
         header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
         header("Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
-        if (! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
+        if (self::esConexionHttps()) {
             header('Strict-Transport-Security: max-age=31536000');
         }
         header_remove('X-Powered-By');
+    }
+
+    /** Indica si la petición llegó por HTTPS (directo o detrás del proxy del hosting). */
+    public static function esConexionHttps(): bool
+    {
+        $https = strtolower((string) ($_SERVER['HTTPS'] ?? ''));
+        $protocoloProxy = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
+
+        return ($https !== '' && $https !== 'off') || $protocoloProxy === 'https';
     }
 
     public static function sanearArregloEntrada(array $entrada): array
