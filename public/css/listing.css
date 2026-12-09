@@ -808,3 +808,17 @@
 #catalogo-sin-resultados[hidden] {
   display: none;
 }
+
+/* Acciones del encabezado de Ventas (Exportar a Excel y Ver créditos). */
+.page-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 767px) {
+  .page-head-actions {
+    align-self: stretch;
+    flex-direction: column;
+  }
+}

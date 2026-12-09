@@ -28,6 +28,8 @@ use App\Nucleo\DespachadorAcciones;
 use App\Nucleo\MotorVistas;
 use App\Servicios\InicioServicio;
 use App\Servicios\SincronizacionComercialServicio;
+use App\Servicios\ExportadorExcel;
+use App\Servicios\ReporteVentasServicio;
 
 // 1. Seguridad inicial ------------------------------------------------
 $rutaSesion = dirname(__DIR__).'/storage/sessions';
@@ -99,6 +101,11 @@ try {
         AutenticacionMiddleware::protegerRutaPrivada($pagina, $usuarioActual);
     }
     $autorizacionRbac->verificarAccesoPagina($pagina, $usuarioActual);
+    // Reporte de ventas en Excel: misma sesión y permiso RBAC que la página Ventas.
+    if ($pagina === 'ventas' && ($_GET['exportar'] ?? '') === 'excel') {
+        $auditoria->registrar($usuarioActual, 'exportar_ventas', $pagina);
+        (new ReporteVentasServicio($datos->ventas, new ExportadorExcel()))->descargar();
+    }
     $auditoria->registrar($usuarioActual, 'visita', $pagina);
     $permisosActuales = $usuarioActual !== null
         ? $autorizacionRbac->permisosDeUsuario((int) $usuarioActual['id'])

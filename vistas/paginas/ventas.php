@@ -7,7 +7,10 @@ use App\Configuracion\Herramientas;
     <h1>Ventas</h1>
     <p>Busca al cliente, prepara la cotización y registra la operación. El inventario se valida al confirmar.</p>
   </div>
-  <a class="button subtle" href="index.php?page=creditos">Ver créditos y cuotas</a>
+  <div class="page-head-actions">
+    <a class="button subtle" href="index.php?page=ventas&amp;exportar=excel">Exportar ventas a Excel</a>
+    <a class="button subtle" href="index.php?page=creditos">Ver créditos y cuotas</a>
+  </div>
 </div>
 <?php if ($comprobanteVenta !== null): ?>
   <section class="panel comprobante-venta" aria-label="Comprobante interno de venta">
