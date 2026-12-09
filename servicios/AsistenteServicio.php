@@ -81,7 +81,7 @@ final class AsistenteServicio
             return 'Para conocer las opciones de entrega y su costo, consulta con el equipo de Norcentro por WhatsApp antes de realizar tu compra.';
         }
         if ($this->contiene($texto, ['garantía', 'garantia', 'servicio técnico', 'servicio tecnico', 'mantenimiento'])) {
-            return 'Las condiciones de garantía y servicio pueden variar según el modelo. Un asesor de Norcentro puede confirmarte los detalles por WhatsApp.';
+            return 'La garantía de las motocicletas es de 2 años o 36 000 km. Consulta los términos y condiciones con un asesor de Norcentro.';
         }
         if ($this->contiene($texto, ['pago', 'pagar', 'contado', 'mercado pago'])) {
             return 'En la ficha puedes agregar la moto al carrito y continuar con la compra al contado. La disponibilidad del pago se confirma al procesar el pedido.';

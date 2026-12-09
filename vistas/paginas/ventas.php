@@ -52,8 +52,7 @@ use App\Configuracion\Herramientas;
     </div>
     <div class="comprobante-nota">
       <strong>Garantía y atención</strong>
-      <p>Consulta las condiciones correspondientes a este modelo con Norcentro.</p>
-      <small>Comprobante interno. No reemplaza una boleta electrónica tributaria.</small>
+      <p>Garantía de la motocicleta: 2 años o 36 000 km. Consulta los términos y condiciones con Norcentro.</p>
     </div>
     <button type="button" class="button primary comprobante-imprimir" onclick="window.print()">Imprimir comprobante</button>
   </section>

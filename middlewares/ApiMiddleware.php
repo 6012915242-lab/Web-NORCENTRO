@@ -114,6 +114,24 @@ final class ApiMiddleware
         int $maximo = 10,
         int $segundos = 60
     ): void {
+        try {
+            $permitida = LimiteIp::consumir(
+                dirname(__DIR__).'/storage/rate-limit',
+                $clave,
+                (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+                $maximo * 3,
+                $segundos
+            );
+        } catch (\RuntimeException $error) {
+            error_log('Control de solicitudes no disponible: '.get_class($error));
+            self::error(503, 'El servicio no está disponible temporalmente.');
+        }
+
+        if (! $permitida) {
+            header('Retry-After: '.$segundos);
+            self::error(429, 'Demasiadas solicitudes. Intenta nuevamente.');
+        }
+
         $ahora = time();
         $peticiones = $_SESSION['_rate_limit'][$clave] ?? [];
         $peticiones = array_values(array_filter(
