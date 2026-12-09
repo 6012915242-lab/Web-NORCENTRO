@@ -10,7 +10,8 @@ use PDOException;
 /**
  * Crea una única conexión PDO para las consultas de la aplicación.
  * Valores por defecto: XAMPP local (MySQL/MariaDB en el puerto 4404, usuario root sin clave).
- * Se pueden sobrescribir con las variables de entorno NORCENTRO_DB_*.
+ * Cada integrante pone sus datos en configuracion/database.ini (ignorado por git;
+ * copia database.ini.example). También se pueden usar las variables NORCENTRO_DB_*.
  */
 final class BaseDatos
 {
@@ -37,8 +38,17 @@ final class BaseDatos
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
         } catch (PDOException $error) {
+            $codigoMysql = (int) ($error->errorInfo[1] ?? 0);
+            $causa = match ($codigoMysql) {
+                1045 => sprintf('Usuario o contraseña incorrectos para "%s".', $usuarioBaseDatos),
+                1044 => sprintf('El usuario "%s" no tiene permisos sobre la base "%s".', $usuarioBaseDatos, $nombreBaseDatos),
+                1049 => sprintf('La base de datos "%s" no existe.', $nombreBaseDatos),
+                2002, 2006 => sprintf('MySQL no responde en %s:%s.', $servidor, $puerto),
+                default => $error->getMessage(),
+            };
+            error_log('[NORCENTRO] Conexión MySQL fallida: ' . $error->getMessage());
             throw new PDOException(
-                'No se pudo conectar con MySQL. Revisa el servidor, el puerto y los datos de acceso.',
+                'No se pudo conectar con MySQL: ' . $causa . ' Revisa configuracion/database.ini.',
                 (int) $error->getCode(),
                 $error
             );
