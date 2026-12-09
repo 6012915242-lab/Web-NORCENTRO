@@ -13,7 +13,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/asistente.css?v=20261208-movil">
   <link rel="stylesheet" href="css/mejoras-compra.css?v=1">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
-  <link rel="stylesheet" href="css/listing.css?v=20261209-comprobante3">
+  <link rel="stylesheet" href="css/listing.css?v=20261209-reporte-excel">
   <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
   <?php if ($pagina === 'catalogo'): ?>
     <link rel="stylesheet" href="css/catalogo-moderno.css?v=2">
