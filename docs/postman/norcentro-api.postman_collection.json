@@ -1,0 +1,763 @@
+{
+  "info": {
+    "_postman_id": "9b2b07e1-96b1-42de-aad3-0de1a711c1f3",
+    "name": "Norcentro - API REST",
+    "description": "Pruebas de los endpoints JSON de Norcentro (sección 8.7 y 10.4 del informe).\n\n1. Cambia la variable baseUrl si tu XAMPP usa otra ruta o puerto, o pon la URL del hosting.\n2. Ejecuta toda la colección con Run collection: cada petición verifica el código HTTP esperado.\n\nLas APIs solo responden al JavaScript del propio sitio: las peticiones válidas envían X-Requested-With: XMLHttpRequest.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Catálogo (api/catalogo.php)",
+      "item": [
+        {
+          "name": "Búsqueda válida desde el sitio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code === 200, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "pm.test(\"Devuelve la lista de motos en \\\"datos\\\"\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.datos).to.be.an(\"array\");",
+                  "    if (json.datos.length) { pm.expect(json.datos[0]).to.include.keys(\"id\", \"marca\", \"modelo\", \"precio\"); }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              }
+            ],
+            "description": "Simula el fetch del buscador del catálogo: envía X-Requested-With y un término.",
+            "url": {
+              "raw": "{{baseUrl}}/api/catalogo.php?buscar=yamaha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalogo.php"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "yamaha"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Acceso directo sin cabecera del sitio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code === 403, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "description": "Sin X-Requested-With la API no responde: no se puede abrir el endpoint directamente.",
+            "url": {
+              "raw": "{{baseUrl}}/api/catalogo.php?buscar=yamaha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalogo.php"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "yamaha"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Petición desde otro dominio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code === 403, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              },
+              {
+                "key": "Origin",
+                "value": "https://sitio-externo.com"
+              }
+            ],
+            "description": "Un Origin distinto al dominio del sitio se rechaza.",
+            "url": {
+              "raw": "{{baseUrl}}/api/catalogo.php?buscar=yamaha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalogo.php"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "yamaha"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Búsqueda vacía",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code === 400, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              }
+            ],
+            "description": "Sin término de búsqueda no se entrega el catálogo completo.",
+            "url": {
+              "raw": "{{baseUrl}}/api/catalogo.php?buscar=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalogo.php"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Búsqueda demasiado larga (más de 100 caracteres)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code === 400, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              }
+            ],
+            "description": "Validación de longitud del lado del servidor.",
+            "url": {
+              "raw": "{{baseUrl}}/api/catalogo.php?buscar=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalogo.php"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Método no permitido (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 405\", function () {",
+                  "    pm.expect(pm.response.code === 405, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              }
+            ],
+            "description": "Solo se acepta GET; la respuesta incluye la cabecera Allow.",
+            "url": {
+              "raw": "{{baseUrl}}/api/catalogo.php?buscar=yamaha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "catalogo.php"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "yamaha"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pedidos (api/pedidos.php)",
+      "item": [
+        {
+          "name": "Consultar pedido con id inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code === 400, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              }
+            ],
+            "description": "El request_id debe ser un UUID.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos.php?request_id=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos.php"
+              ],
+              "query": [
+                {
+                  "key": "request_id",
+                  "value": "abc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar pedido ajeno o inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 404\", function () {",
+                  "    pm.expect(pm.response.code === 404, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              }
+            ],
+            "description": "Solo se puede consultar un pedido creado en la misma sesión (protección BOLA/IDOR).",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos.php?request_id=00000000-0000-0000-0000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos.php"
+              ],
+              "query": [
+                {
+                  "key": "request_id",
+                  "value": "00000000-0000-0000-0000-000000000000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear pedido sin token CSRF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code === 403, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Sin token CSRF el pedido se rechaza.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos.php",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos.php"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Crear pedido sin cabecera del sitio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code === 403, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Sin X-Requested-With se rechaza antes de procesar.",
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos.php",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos.php"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Otras APIs",
+      "item": [
+        {
+          "name": "Consulta de DNI sin token CSRF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code === 403, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              }
+            ],
+            "description": "Requiere token CSRF, sesión y permiso clientes.gestionar.",
+            "url": {
+              "raw": "{{baseUrl}}/api/consulta-dni.php",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "consulta-dni.php"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Asistente sin token CSRF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 403\", function () {",
+                  "    pm.expect(pm.response.code === 403, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "El asistente exige JSON y token CSRF.",
+            "url": {
+              "raw": "{{baseUrl}}/api/asistente.php",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "asistente.php"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mensaje\":\"Hola\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Asistente con tipo de contenido incorrecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 415\", function () {",
+                  "    pm.expect(pm.response.code === 415, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Requested-With",
+                "value": "XMLHttpRequest"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ],
+            "description": "Solo acepta application/json.",
+            "url": {
+              "raw": "{{baseUrl}}/api/asistente.php",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "asistente.php"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "Hola",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Webhook de Mercado Pago sin firma",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde HTTP 401 o 503\", function () {",
+                  "    pm.expect(pm.response.code === 401 || pm.response.code === 503, \"código recibido: \" + pm.response.code).to.be.true;",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Sin firma válida se rechaza (401). En local sin MP_WEBHOOK_SECRET configurado responde 503.",
+            "url": {
+              "raw": "{{baseUrl}}/api/mercado-pago-webhook.php?data.id=123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercado-pago-webhook.php"
+              ],
+              "query": [
+                {
+                  "key": "data.id",
+                  "value": "123"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/nor_centro/public"
+    }
+  ]
+}
