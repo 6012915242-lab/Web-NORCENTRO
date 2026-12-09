@@ -106,7 +106,14 @@
     if (botonEnviar.disabled) return;
     botonEnviar.disabled = true;
     try {
-      const r = await solicitarApi("api/asistente", "api/asistente.php", {method:"POST", headers:{"Content-Type":"application/json", "X-CSRF-TOKEN":token}, body:JSON.stringify({mensaje:"Reiniciar",accion:"reiniciar"})});
+      const r = await solicitarApi("api/asistente", "api/asistente.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-TOKEN": token,
+        },
+        body: JSON.stringify({ mensaje: "Reiniciar", accion: "reiniciar" }),
+      });
       if (!r.ok) throw new Error("No se pudo reiniciar.");
       mensajes.replaceChildren();
       mostrarMensaje("¡Hola! ¿Qué motocicleta buscas?", "bot");

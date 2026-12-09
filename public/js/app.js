@@ -18,7 +18,12 @@
       const elementos = opciones.filter((opcion) => !opcion.value || opcion.value === seleccionado || coincidencias.includes(opcion));
       selector.replaceChildren(...elementos.map((opcion) => opcion.cloneNode(true)));
       selector.value = seleccionado;
-      mensaje.textContent = termino ? `${coincidencias.length} modelo(s) encontrado(s).${seleccionado && !coincidencias.some((opcion) => opcion.value === seleccionado) ? ' Se conserva el modelo seleccionado.' : ''}` : '';
+      const conservado = seleccionado && !coincidencias.some(
+        (opcion) => opcion.value === seleccionado,
+      );
+      mensaje.textContent = termino
+        ? `${coincidencias.length} modelo(s) encontrado(s).${conservado ? ' Se conserva el modelo seleccionado.' : ''}`
+        : '';
     });
   });
 

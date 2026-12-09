@@ -56,6 +56,6 @@ try {
     }
     ApiMiddleware::responder(200, ['ok' => true]);
 } catch (Throwable $error) {
-    error_log((string) $error);
+    error_log('Error al sincronizar el pago: '.get_class($error));
     ApiMiddleware::error(500, 'No se pudo sincronizar el pago.');
 }

@@ -25,6 +25,7 @@ try {
     $conexion = BaseDatos::conectar();
     $usuario = ApiMiddleware::exigirSesion($conexion, 'Inicia sesión para consultar un DNI.');
     ApiMiddleware::exigirPermiso($conexion, $usuario, 'clientes.gestionar', 'No tienes permiso para consultar clientes.');
+    ApiMiddleware::limitarPeticiones('consulta_dni', 10, 60);
 
     (new AuditoriaMiddleware(new AuditoriaDAO($conexion)))->registrar($usuario, 'consultar_dni', 'clientes');
     $datos = SeguridadMiddleware::sanearArregloEntrada($_POST);
