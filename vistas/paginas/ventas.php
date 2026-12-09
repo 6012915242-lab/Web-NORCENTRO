@@ -9,6 +9,55 @@ use App\Configuracion\Herramientas;
   </div>
   <a class="button subtle" href="index.php?page=creditos">Ver créditos y cuotas</a>
 </div>
+<?php if ($comprobanteVenta !== null): ?>
+  <section class="panel comprobante-venta" aria-label="Comprobante interno de venta">
+    <div class="comprobante-cabecera">
+      <div class="comprobante-marca">
+        <img src="img/brand/norcentro_logo_completo.jpg" alt="Norcentro">
+        <span>El poder en movimiento</span>
+      </div>
+      <div class="comprobante-numero">
+        <span>Venta confirmada</span>
+        <h2>Comprobante interno</h2>
+        <strong>N.º <?= str_pad((string) $comprobanteVenta['id'], 6, '0', STR_PAD_LEFT) ?></strong>
+      </div>
+    </div>
+    <div class="comprobante-datos">
+      <p>
+        <span>Cliente</span>
+        <strong><?= Herramientas::escaparHtml($comprobanteVenta['nombres'].' '.$comprobanteVenta['apellidos']) ?></strong>
+      </p>
+      <p><span>DNI</span><strong><?= Herramientas::escaparHtml($comprobanteVenta['dni']) ?></strong></p>
+      <p><span>Fecha</span><strong><?= Herramientas::escaparHtml(date('d/m/Y', strtotime($comprobanteVenta['fecha']))) ?></strong></p>
+      <p><span>Modalidad</span><strong><?= Herramientas::escaparHtml($comprobanteVenta['modalidad']) ?></strong></p>
+      <p class="comprobante-responsable">
+        <span>Venta registrada por</span>
+        <strong><?= Herramientas::escaparHtml($comprobanteVenta['vendedor']) ?></strong>
+      </p>
+    </div>
+    <div class="comprobante-detalle">
+      <span>Descripción</span><span>Precio</span>
+      <div>
+        <strong><?= Herramientas::escaparHtml($comprobanteVenta['marca'].' '.$comprobanteVenta['modelo']) ?></strong>
+        <small>Serie: <?= Herramientas::escaparHtml($comprobanteVenta['codigo_serie']) ?></small>
+      </div>
+      <strong><?= Herramientas::formatearDinero($comprobanteVenta['precio']) ?></strong>
+    </div>
+    <div class="comprobante-totales">
+      <p><span>Descuento</span><strong>− <?= Herramientas::formatearDinero($comprobanteVenta['descuento']) ?></strong></p>
+      <?php if ((float) $comprobanteVenta['recargo_credito'] > 0): ?>
+        <p><span>Recargo por crédito</span><strong><?= Herramientas::formatearDinero($comprobanteVenta['recargo_credito']) ?></strong></p>
+      <?php endif; ?>
+      <p class="comprobante-total"><span>Total</span><strong><?= Herramientas::formatearDinero((float) $comprobanteVenta['total'] + (float) $comprobanteVenta['recargo_credito']) ?></strong></p>
+    </div>
+    <div class="comprobante-nota">
+      <strong>Garantía y atención</strong>
+      <p>Consulta las condiciones correspondientes a este modelo con Norcentro.</p>
+      <small>Comprobante interno. No reemplaza una boleta electrónica tributaria.</small>
+    </div>
+    <button type="button" class="button primary comprobante-imprimir" onclick="window.print()">Imprimir comprobante</button>
+  </section>
+<?php endif; ?>
 <div class="split-layout sales-layout">
   <section class="panel">
     <div class="panel-head">
@@ -263,10 +312,9 @@ use App\Configuracion\Herramientas;
                 </span>
               </td>
               <td>
+                <a class="text-link" href="index.php?page=ventas&amp;comprobante=<?= (int) $ventaRegistro['id'] ?>">Ver comprobante</a>
                 <?php if ($ventaRegistro['modalidad'] === 'Crédito'): ?>
                   <a class="text-link" href="index.php?page=creditos&amp;venta_id=<?= (int) $ventaRegistro['id'] ?>">Ver cuotas →</a>
-                <?php else: ?>
-                  —
                 <?php endif; ?>
               </td>
             </tr>

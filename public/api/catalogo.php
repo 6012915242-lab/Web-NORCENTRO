@@ -11,12 +11,7 @@ use App\Middlewares\ApiMiddleware;
 require_once dirname(__DIR__, 2) . '/autoload.php';
 
 ApiMiddleware::iniciar();
-header('X-Content-Type-Options: nosniff');
-
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
-    header('Allow: GET');
-    ApiMiddleware::responder(405, ['error' => 'Método no permitido.']);
-}
+ApiMiddleware::exigirMetodo(['GET']);
 
 ApiMiddleware::limitarPeticiones('catalogo', 120, 60);
 
@@ -31,6 +26,6 @@ try {
     $ofertas = new OfertaDAO($conexion);
     (new CatalogoApiControlador($motos, $ofertas))->buscar(trim($busqueda));
 } catch (Throwable $error) {
-    error_log('Error al consultar el catálogo: ' . $error->getMessage());
+    error_log('Error al consultar el catálogo: '.get_class($error));
     ApiMiddleware::responder(503, ['error' => 'No se pudo consultar el catálogo. Inténtalo nuevamente.']);
 }

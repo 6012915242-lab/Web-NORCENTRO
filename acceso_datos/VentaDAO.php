@@ -83,7 +83,7 @@ final class VentaDAO extends ModeloBaseORM
     public function listar(): array
     {
         return $this->preparar('
-            SELECT v.*, c.nombres, c.apellidos, u.codigo_serie, m.modelo,
+            SELECT v.*, c.nombres, c.apellidos, c.dni, u.codigo_serie, m.modelo,
                    ma.nombre marca, us.nombre vendedor,
                    COALESCE((SELECT SUM(cr.importe_recargo) FROM creditos cr
                              WHERE cr.venta_id = v.id), 0) AS recargo_credito

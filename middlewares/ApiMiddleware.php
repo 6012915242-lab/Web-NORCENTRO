@@ -107,6 +107,7 @@ final class ApiMiddleware
             self::error(403, $mensaje);
         }
     }
+
     /** Limita las solicitudes de la sesión durante una ventana de tiempo. */
     public static function limitarPeticiones(
         string $clave,
@@ -121,12 +122,11 @@ final class ApiMiddleware
         ));
 
         if (count($peticiones) >= $maximo) {
-            header('Retry-After: '. $segundos);
+            header('Retry-After: '.$segundos);
             self::error(429, 'Demasiadas solicitudes. Intenta nuevamente.');
         }
 
         $peticiones[] = $ahora;
         $_SESSION['_rate_limit'][$clave] = $peticiones;
     }
-
 }
