@@ -88,15 +88,20 @@ use App\Configuracion\Herramientas;
                     <h2>Registrar una oferta</h2>
                 </div>
             </div>
-            <form method="post" class="form-grid">
+            <form method="post" class="form-grid" data-formulario-oferta>
                 <?= Herramientas::campoCsrf() ?>
                 <input type="hidden" name="action" value="guardar_oferta">
                 <label class="full">
+                    Buscar modelo
+                    <input type="search" data-filtrar-selector="modelo-oferta" placeholder="Ej.: Pulsar o Yamaha" autocomplete="off">
+                    <small>Escribe para filtrar la lista de motocicletas.</small>
+                </label>
+                <label class="full">
                     Motocicleta
-                    <select name="moto_id" required>
+                    <select id="modelo-oferta" name="moto_id" required>
                         <option value="">Seleccionar modelo</option>
                         <?php foreach ($motosOferta as $moto): ?>
-                            <option value="<?= (int) $moto['id'] ?>">
+                            <option value="<?= (int) $moto['id'] ?>" data-precio="<?= Herramientas::escaparHtml($moto['precio']) ?>">
                                 <?= Herramientas::escaparHtml($moto['marca'] . ' ' . $moto['modelo']) ?>
                             </option>
                         <?php endforeach; ?>
@@ -105,6 +110,7 @@ use App\Configuracion\Herramientas;
                 <label>Título<input name="titulo" required placeholder="Promoción especial"></label>
                 <label>Precio normal (S/)<input type="number" min="0.01" step="0.01" name="precio_normal" required></label>
                 <label>Precio de oferta (S/)<input type="number" min="0.01" step="0.01" name="precio_oferta" required></label>
+                <p class="full" data-resumen-oferta role="status" aria-live="polite">Selecciona una moto e ingresa el precio de oferta para ver el descuento.</p>
                 <label>Inicio<input type="date" name="fecha_inicio" required></label>
                 <label>Fin<input type="date" name="fecha_fin" required></label>
                 <label class="full">Descripción<textarea name="descripcion" rows="2" maxlength="255"></textarea></label>

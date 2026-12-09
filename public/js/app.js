@@ -1,5 +1,55 @@
 // Actualiza la selección de venta, la cotización y los controles del panel.
 (() => {
+  document.querySelectorAll('[data-filtrar-selector]').forEach((buscador) => {
+    const selector = document.getElementById(buscador.dataset.filtrarSelector);
+    if (!selector) return;
+
+    const opciones = [...selector.options].map((opcion) => opcion.cloneNode(true));
+    const normalizar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const mensaje = document.createElement('small');
+    mensaje.setAttribute('role', 'status');
+    mensaje.setAttribute('aria-live', 'polite');
+    selector.insertAdjacentElement('afterend', mensaje);
+
+    buscador.addEventListener('input', () => {
+      const termino = normalizar(buscador.value.trim());
+      const seleccionado = selector.value;
+      const coincidencias = opciones.filter((opcion) => opcion.value && normalizar(opcion.textContent).includes(termino));
+      const elementos = opciones.filter((opcion) => !opcion.value || opcion.value === seleccionado || coincidencias.includes(opcion));
+      selector.replaceChildren(...elementos.map((opcion) => opcion.cloneNode(true)));
+      selector.value = seleccionado;
+      mensaje.textContent = termino ? `${coincidencias.length} modelo(s) encontrado(s).${seleccionado && !coincidencias.some((opcion) => opcion.value === seleccionado) ? ' Se conserva el modelo seleccionado.' : ''}` : '';
+    });
+  });
+
+  const formularioOferta = document.querySelector('[data-formulario-oferta]');
+  if (formularioOferta) {
+    const moto = formularioOferta.querySelector('[name="moto_id"]');
+    const precioNormal = formularioOferta.querySelector('[name="precio_normal"]');
+    const precioOferta = formularioOferta.querySelector('[name="precio_oferta"]');
+    const resumen = formularioOferta.querySelector('[data-resumen-oferta]');
+
+    const actualizarDescuento = () => {
+      const normal = Number(precioNormal.value);
+      const oferta = Number(precioOferta.value);
+      if (normal > 0 && oferta > 0 && oferta < normal) {
+        const porcentaje = ((normal - oferta) / normal * 100).toLocaleString('es-PE', { maximumFractionDigits: 2 });
+        resumen.textContent = `Descuento aproximado: ${porcentaje} %.`;
+      } else if (normal > 0 && oferta > 0) {
+        resumen.textContent = 'El precio de oferta debe ser menor que el precio normal.';
+      } else {
+        resumen.textContent = 'Selecciona una moto e ingresa el precio de oferta para ver el descuento.';
+      }
+    };
+
+    moto.addEventListener('change', () => {
+      precioNormal.value = moto.selectedOptions[0]?.dataset.precio || '';
+      actualizarDescuento();
+    });
+    precioNormal.addEventListener('input', actualizarDescuento);
+    precioOferta.addEventListener('input', actualizarDescuento);
+  }
+
   const unit = document.querySelector("#unit-select");
   const preview = document.querySelector("#selected-moto");
   const mode = document.querySelector("#sale-mode");

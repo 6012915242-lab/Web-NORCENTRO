@@ -158,25 +158,34 @@ use App\Configuracion\Herramientas;
     </section>
 <?php endif; ?>
 
-<section class="panel" aria-label="Buscar créditos">
-    <h2>Buscar crédito de un cliente</h2>
-    <form method="get" action="index.php">
+<section class="panel credit-search" aria-label="Buscar créditos">
+    <div class="credit-search-heading">
+        <span class="eyebrow">Consulta rápida</span>
+        <h2>Buscar crédito de un cliente</h2>
+        <p>Encuentra sus créditos por nombre o DNI.</p>
+    </div>
+    <form method="get" action="index.php" class="credit-search-form" role="search">
         <input type="hidden" name="page" value="creditos">
-        <label for="buscar-credito">Nombre, apellido o DNI</label>
-        <input id="buscar-credito" name="buscar_credito" type="search" maxlength="100"
-               value="<?= Herramientas::escaparHtml($busquedaCredito) ?>"
-               placeholder="Escribe el nombre o DNI">
-        <button type="submit" class="button primary">Buscar</button>
-        <a href="index.php?page=creditos">Mostrar todos</a>
+        <label class="credit-search-field" for="buscar-credito">
+            <span>Nombre, apellido o DNI</span>
+            <input id="buscar-credito" name="buscar_credito" type="search" maxlength="100"
+                   value="<?= Herramientas::escaparHtml($busquedaCredito) ?>"
+                   placeholder="Ej.: 12345678 o María Pérez">
+        </label>
+        <div class="credit-search-actions">
+            <button type="submit" class="button primary">Buscar</button>
+            <a class="button subtle" href="index.php?page=creditos">Mostrar todos</a>
+        </div>
     </form>
     <?php if ($busquedaCredito !== ''): ?>
-        <p><?= count($creditos) ?> crédito(s) encontrado(s).</p>
+        <p class="credit-search-result" role="status"><?= count($creditos) ?> <?= count($creditos) === 1 ? 'crédito encontrado' : 'créditos encontrados' ?>.</p>
     <?php endif; ?>
 </section>
 
 <?php if (!$creditos && $busquedaCredito !== ''): ?>
     <div class="empty-state panel">
-        <p>No se encontraron créditos para mostrar.</p>
+        <h3>Sin resultados para esta búsqueda</h3>
+        <p>Revisa el nombre o DNI, o selecciona «Mostrar todos» para ver los créditos.</p>
     </div>
 <?php endif; ?>
 
@@ -263,7 +272,9 @@ use App\Configuracion\Herramientas;
                                         <input type="hidden" name="action" value="registrar_pago_cuota">
                                         <input type="hidden" name="cuota_id" value="<?= (int) $cuota['id'] ?>">
                                         <input type="number" name="monto" min="0.01" step="0.01"
-                                               max="<?= Herramientas::escaparHtml($montoMaximo) ?>" placeholder="Monto" required>
+                                               max="<?= Herramientas::escaparHtml($montoMaximo) ?>" placeholder="S/ monto"
+                                               aria-label="Monto a abonar; pendiente <?= Herramientas::escaparHtml(Herramientas::formatearDinero($montoMaximo)) ?>"
+                                               title="Pendiente: <?= Herramientas::escaparHtml(Herramientas::formatearDinero($montoMaximo)) ?>" required>
                                         <button type="button" class="button small-button subtle" data-fill-payment>
                                             Completar cuota
                                         </button>

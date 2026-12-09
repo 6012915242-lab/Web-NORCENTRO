@@ -14,6 +14,7 @@ use App\Configuracion\Herramientas;
     <div class="panel-head">
       <h2>Nueva venta</h2>
     </div>
+    <p class="form-guide">1. Busca al cliente y selecciona su nombre. 2. Busca y selecciona la unidad. 3. Revisa la cotización antes de registrar la venta.</p>
     <?php if ($idSolicitudCreditoVenta > 0 && $idClienteVentaSeleccionado > 0): ?>
       <div class="notice info credit-sale-notice">
         Solicitud de crédito aprobada. El cliente ya está seleccionado; confirma la unidad,
@@ -40,8 +41,11 @@ use App\Configuracion\Herramientas;
       <small>
         <?= count($listaClientes) === 20
           ? 'Mostrando hasta 20 coincidencias. Afina la búsqueda para encontrar a otra persona.'
-          : 'Los resultados corresponden a clientes activos.' ?>
+          : count($listaClientes) . ' cliente(s) activo(s) encontrado(s). Selecciona uno en la lista inferior.' ?>
       </small>
+      <?php if ($busquedaClientes !== ''): ?>
+        <button class="button subtle small-button" type="submit" name="cliente_q" value="">Mostrar todos los clientes</button>
+      <?php endif; ?>
     </form>
     <form method="get" class="sale-customer-search sale-unit-search" role="search">
       <input type="hidden" name="page" value="ventas">
@@ -64,6 +68,9 @@ use App\Configuracion\Herramientas;
           ? 'Mostrando hasta 30 unidades disponibles; afina la búsqueda si no aparece.'
           : count($listaUnidades) . ' unidad(es) disponible(s) para esta búsqueda.' ?>
       </small>
+      <?php if ($busquedaMoto !== ''): ?>
+        <button class="button subtle small-button" type="submit" name="moto_q" value="">Mostrar todas las motos</button>
+      <?php endif; ?>
     </form>
     <form method="post" class="form-grid" id="sale-form">
       <?= Herramientas::campoCsrf() ?>

@@ -10,11 +10,11 @@ use App\Configuracion\Herramientas;
   <meta name="description" content="Sistema web Norcentro para motocicletas, clientes, ventas, créditos y ofertas.">
   <title><?= Herramientas::escaparHtml($titulo)?></title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/asistente.css?v=20261201-sugerencias2">
+  <link rel="stylesheet" href="css/asistente.css?v=20261208-movil">
   <link rel="stylesheet" href="css/mejoras-compra.css?v=1">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
-  <link rel="stylesheet" href="css/listing.css?v=20261201-tarjetas">
-  <link rel="stylesheet" href="css/responsive.css?v=20261105-inventario">
+  <link rel="stylesheet" href="css/listing.css?v=20261208-cuotas">
+  <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
   <?php if ($pagina === 'catalogo'): ?>
     <link rel="stylesheet" href="css/catalogo-moderno.css?v=2">
   <?php endif; ?>
@@ -175,7 +175,7 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
   <?php require __DIR__ . '/asistente.php'; ?>
   <script src="js/asistente.js?v=20261201-api-recursos" defer></script>
 <?php endif; ?>
-<script src="js/app.js?v=20261103-recargo-credito" defer></script>
+<script src="js/app.js?v=20261208-buscadores" defer></script>
 <script src="js/cart.js?v=20261202-json" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
   <script src="js/busqueda-catalogo.js?v=20261202-json" defer></script>

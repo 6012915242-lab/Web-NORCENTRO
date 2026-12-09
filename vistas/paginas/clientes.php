@@ -38,6 +38,7 @@ $puedeDesactivarCliente = $usuarioPuede('clientes.desactivar');
         DNI
         <input name="dni" maxlength="8" pattern="\d{8}" inputmode="numeric" required
                value="<?= Herramientas::escaparHtml($formularioCliente['dni'] ?? '') ?>">
+        <small>Ingresa los 8 dígitos del DNI.</small>
       </label>
       <div class="form-actions">
         <button type="button" class="button subtle" data-consultar-dni>Buscar DNI</button>
@@ -52,15 +53,15 @@ $puedeDesactivarCliente = $usuarioPuede('clientes.desactivar');
         <input name="apellidos" required value="<?= Herramientas::escaparHtml($formularioCliente['apellidos'] ?? '') ?>">
       </label>
       <label>
-        Teléfono
-        <input name="telefono" value="<?= Herramientas::escaparHtml($formularioCliente['telefono'] ?? '') ?>">
+        Teléfono (opcional)
+        <input type="tel" name="telefono" autocomplete="tel" value="<?= Herramientas::escaparHtml($formularioCliente['telefono'] ?? '') ?>">
       </label>
       <label>
-        Correo
+        Correo (opcional)
         <input type="email" name="correo" value="<?= Herramientas::escaparHtml($formularioCliente['correo'] ?? '') ?>">
       </label>
       <label class="full">
-        Dirección
+        Dirección (opcional)
         <textarea name="direccion" rows="3" maxlength="180"><?= Herramientas::escaparHtml($formularioCliente['direccion'] ?? '') ?></textarea>
       </label>
       <div class="form-actions full">
@@ -79,7 +80,8 @@ $puedeDesactivarCliente = $usuarioPuede('clientes.desactivar');
       <h2>Clientes registrados</h2>
       <form class="search-form" method="get">
         <input type="hidden" name="page" value="clientes">
-        <input name="q" placeholder="DNI o nombre" value="<?= Herramientas::escaparHtml($busquedaClientes) ?>">
+        <label for="buscar-clientes">Buscar cliente</label>
+        <input id="buscar-clientes" type="search" name="q" placeholder="DNI o nombre" value="<?= Herramientas::escaparHtml($busquedaClientes) ?>">
         <button class="button small-button">Buscar</button>
       </form>
     </div>

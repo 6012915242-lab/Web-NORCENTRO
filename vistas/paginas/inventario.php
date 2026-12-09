@@ -25,8 +25,13 @@ use App\Configuracion\Herramientas;
             <input type="hidden" name="action" value="agregar_unidad_inventario">
 
             <label>
+                Buscar modelo
+                <input type="search" data-filtrar-selector="modelo-inventario" placeholder="Ej.: Pulsar o Yamaha" autocomplete="off">
+                <small>Escribe para filtrar la lista de motocicletas.</small>
+            </label>
+            <label>
                 Motocicleta
-                <select name="moto_id" required>
+                <select id="modelo-inventario" name="moto_id" required>
                     <option value="">Seleccionar modelo</option>
                     <?php foreach ($motosInventario as $moto): ?>
                         <option value="<?= (int) $moto['id'] ?>">

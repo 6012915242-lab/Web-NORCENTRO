@@ -923,6 +923,17 @@ body {
     flex-wrap: wrap;
   }
 }
+
+@media (min-width: 768px) {
+  .app-shell > .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
 .inventory-note {
   margin: 12px 0 0;
 }

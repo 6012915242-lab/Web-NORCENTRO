@@ -32,6 +32,8 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
         <input type="hidden" name="action" value="guardar_moto">
         <input type="hidden" name="id" value="<?= (int) ($formularioMoto['id'] ?? 0) ?>">
 
+        <div class="full form-guide"><strong>1. Datos del modelo.</strong> Completa la marca, el modelo, sus características y el precio.</div>
+
         <label>
           Marca
           <select name="marca_id" required>
@@ -104,20 +106,20 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
         </label>
 
         <label class="full upload-principal">
-          Foto principal del catálogo
+          <strong>2. Foto principal del catálogo</strong>
           <input
             type="file"
             name="imagen_principal"
             accept="image/jpeg,image/png,image/webp"
           >
-          <small>Opcional si vas a subir fotografías dentro del primer color. Máximo 5 MB.</small>
+          <small>Esta imagen identifica el modelo en el catálogo. Es opcional si agregas fotos al primer color. Máximo 5 MB.</small>
         </label>
 
         <section class="moto-gallery-admin full" data-color-gallery>
           <header class="moto-gallery-admin-head">
             <div>
               <span class="eyebrow">Galería de colores y ángulos</span>
-              <h3>Fotografías por cada color</h3>
+              <h3>3. Fotografías por cada color</h3>
               <p>Registra frente, laterales, parte posterior y detalles. Puedes subir hasta 10 tomas por color.</p>
             </div>
             <button class="button subtle small-button" type="button" data-add-color>
@@ -204,7 +206,9 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
       <form class="search-form" method="get">
         <input type="hidden" name="page" value="motos">
         <input
+          type="search"
           name="q"
+          aria-label="Buscar motocicletas por marca o modelo"
           placeholder="Buscar marca o modelo"
           value="<?= Herramientas::escaparHtml($busquedaMotos) ?>"
         >

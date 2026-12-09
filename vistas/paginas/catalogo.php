@@ -16,6 +16,7 @@ use App\Configuracion\Herramientas;
             <label for="busqueda-rapida">Buscar por marca o modelo</label>
             <input id="busqueda-rapida" type="search" maxlength="100" autocomplete="off"
                    placeholder="Por ejemplo, Pulsar o Yamaha">
+            <small>Busca dentro de los modelos que cumplen los filtros aplicados.</small>
             <p id="estado-busqueda" role="status" aria-live="polite"></p>
         </div>
     </section>
@@ -62,7 +63,7 @@ use App\Configuracion\Herramientas;
         </label>
         <div class="filter-action">
             <button class="button primary">Aplicar filtros</button>
-            <a href="index.php?page=catalogo">Limpiar</a>
+            <a href="index.php?page=catalogo">Limpiar búsqueda y filtros</a>
         </div>
     </form>
 

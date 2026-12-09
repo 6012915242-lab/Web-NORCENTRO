@@ -151,6 +151,104 @@
 .offer-admin {
   margin-top: 42px;
 }
+.credit-search-heading h2 {
+  margin: 4px 0;
+}
+.credit-search-heading p,
+.credit-search-result {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.credit-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 18px;
+}
+.credit-search-field {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 300px;
+  max-width: 520px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.credit-search-field input {
+  width: 100%;
+  min-height: 46px;
+}
+.credit-search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.credit-search-actions .button {
+  min-height: 46px;
+  text-decoration: none;
+}
+.credit-search-result {
+  margin-top: 12px;
+}
+.search-form {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.search-form label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+[data-mensaje-dni]:empty {
+  display: none;
+}
+.form-guide {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--red);
+  border-radius: 6px;
+  background: #f8f9fb;
+  color: #4a5260;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.form-grid small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.sale-customer-search > button {
+  margin-top: 8px;
+}
+.pay-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.pay-form input {
+  width: 92px;
+  flex: 0 0 92px;
+  min-height: 38px;
+}
+.pay-form .button {
+  min-height: 38px;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .credit-search-field {
+    flex-basis: 100%;
+  }
+  .credit-search-actions {
+    width: 100%;
+  }
+  .credit-search-actions .button {
+    flex: 1 1 120px;
+    justify-content: center;
+  }
+}
 .sale-customer-search {
   padding: 13px;
   margin: 0 0 14px;

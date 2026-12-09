@@ -278,4 +278,12 @@
 }
 
 .asistente-reiniciar { margin: 0 1rem .5rem; padding: .4rem; background: transparent; border: 1px solid #ccc; border-radius: .5rem; cursor: pointer; }
+
+@media (max-width: 600px) {
+    body:has(form:not(.asistente-formulario) input:focus) .asistente-abrir,
+    body:has(form:not(.asistente-formulario) textarea:focus) .asistente-abrir,
+    body:has(form:not(.asistente-formulario) select:focus) .asistente-abrir {
+        visibility: hidden;
+    }
+}
 .asistente-mensaje { white-space: pre-wrap; overflow-wrap: anywhere; }
