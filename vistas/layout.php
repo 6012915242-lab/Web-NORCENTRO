@@ -83,6 +83,7 @@ $paginasSinPanelLateral = [
     'catalogo',
     'ofertas',
     'contacto',
+    'privacidad',
     'login',
     'moto',
     'compra',
@@ -170,6 +171,7 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 <footer class="footer">
   <span>Norcentro S.A.C.</span>
   <span>Precios y disponibilidad sujetos a confirmación.</span>
+  <a href="index.php?page=privacidad">Privacidad de datos</a>
 </footer>
 <?php if (in_array($pagina, ['inicio', 'catalogo', 'ofertas', 'contacto', 'moto'], true)): ?>
   <?php require __DIR__ . '/asistente.php'; ?>
