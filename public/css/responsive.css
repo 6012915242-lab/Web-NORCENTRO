@@ -1943,6 +1943,33 @@ body.page-inicio .footer {
 .credit-purchase-summary[hidden] {
   display: none;
 }
+
+/* Pantalla muy grande: aprovecha el espacio sin estirar textos ni formularios. */
+@media (min-width: 1600px) {
+  .container,
+  .container.public-page {
+    width: min(1480px, calc(100% - 112px));
+  }
+  .workspace {
+    padding-inline: clamp(52px, 5vw, 96px);
+  }
+  .catalog-page .catalog-layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .catalog-page .product-grid,
+  .product-grid,
+  .offer-grid,
+  .offer-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sales-layout {
+    grid-template-columns: minmax(380px, 0.9fr) minmax(640px, 1.45fr);
+  }
+  .credit-purchase-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(440px, 0.88fr);
+  }
+}
 .credit-request-success {
   max-width: 660px;
   margin: 8px auto;
