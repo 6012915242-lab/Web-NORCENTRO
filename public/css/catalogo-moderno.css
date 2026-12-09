@@ -136,3 +136,21 @@
     flex-direction: column;
   }
 }
+
+/* Agrupación visual del catálogo por marca */
+.catalog-brand-groups { display: grid; gap: 2.75rem; }
+.catalog-brand-section { min-width: 0; }
+.catalog-brand-heading {
+  margin: 0 0 1.25rem;
+  padding: .7rem 0 .7rem .85rem;
+  border-left: 4px solid #c71925;
+  border-bottom: 1px solid rgba(128,128,128,.25);
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+@media (max-width: 600px) {
+  .catalog-brand-groups { gap: 1.75rem; }
+  .catalog-brand-heading { margin-bottom: .85rem; }
+}

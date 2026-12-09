@@ -70,11 +70,22 @@ use App\Configuracion\Herramientas;
     <p class="catalog-result-count">
         <?= count($catalogo) ?> <?= count($catalogo) === 1 ? 'modelo encontrado' : 'modelos encontrados' ?>
     </p>
-    <div class="product-grid">
+    <?php
+    $catalogoPorMarca = [];
+    foreach ($catalogo as $moto) {
+        $catalogoPorMarca[$moto['marca']][] = $moto;
+    }
+    ksort($catalogoPorMarca, SORT_NATURAL | SORT_FLAG_CASE);
+    ?>
+    <div class="catalog-brand-groups">
         <div id="catalogo-sin-resultados" class="empty-state panel" hidden>
             <p>No encontramos motos para esta búsqueda con los filtros seleccionados.</p>
         </div>
-        <?php foreach ($catalogo as $moto): ?>
+        <?php foreach ($catalogoPorMarca as $nombreMarca => $motosMarca): ?>
+        <section class="catalog-brand-section">
+            <h2 class="catalog-brand-heading"><?= Herramientas::escaparHtml($nombreMarca) ?></h2>
+            <div class="product-grid">
+        <?php foreach ($motosMarca as $moto): ?>
             <?php
             $coloresMoto = $variantesColorCatalogo[(int) $moto['id']] ?? [];
             $primerColor = $coloresMoto[0] ?? null;
@@ -139,6 +150,10 @@ use App\Configuracion\Herramientas;
                     </div>
                 </div>
             </article>
+        <?php endforeach; ?>
+
+            </div>
+        </section>
         <?php endforeach; ?>
 
         <?php if (!$catalogo): ?>

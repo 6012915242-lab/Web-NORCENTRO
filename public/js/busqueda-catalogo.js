@@ -3,7 +3,7 @@
   const campo = document.querySelector('#busqueda-rapida');
   const estado = document.querySelector('#estado-busqueda');
   const contador = document.querySelector('.catalog-result-count');
-  const grid = document.querySelector('.product-grid');
+  const grid = document.querySelector('.catalog-brand-groups');
   if (!campo || !estado || !contador || !grid) return;
 
   const tarjetasOriginales = [...document.querySelectorAll('.product-card[data-moto-id]')];
@@ -90,6 +90,22 @@
     return articulo;
   }
 
+  function agruparPorMarca(motos) {
+    const grupos = new Map();
+    motos.forEach((moto) => {
+      if (!grupos.has(moto.marca)) grupos.set(moto.marca, []);
+      grupos.get(moto.marca).push(moto);
+    });
+    return [...grupos.entries()].sort(([a], [b]) => a.localeCompare(b, 'es')).map(([marca, modelos]) => {
+      const seccion = crearElemento('section', 'catalog-brand-section');
+      const titulo = crearElemento('h2', 'catalog-brand-heading', marca);
+      const tarjetas = crearElemento('div', 'product-grid');
+      tarjetas.append(...modelos.map(crearTarjeta));
+      seccion.append(titulo, tarjetas);
+      return seccion;
+    });
+  }
+
   function actualizarContador(cantidad) {
     contador.textContent = `${cantidad} ${cantidad === 1 ? 'modelo encontrado' : 'modelos encontrados'}`;
   }
@@ -117,7 +133,7 @@
 
       const motos = resultado.datos.filter((moto) => idsPermitidos.has(Number(moto.id)));
       if (motos.length) {
-        grid.replaceChildren(...motos.map(crearTarjeta));
+        grid.replaceChildren(...agruparPorMarca(motos));
       } else {
         const vacio = crearElemento('div', 'empty-state panel');
         vacio.append(crearElemento('p', '', 'No encontramos motos para esta búsqueda con los filtros seleccionados.'));
