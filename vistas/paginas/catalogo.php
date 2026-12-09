@@ -98,7 +98,7 @@ use App\Configuracion\Herramientas;
                 </span>
                 <a class="product-image" href="index.php?page=moto&amp;id=<?= (int) $moto['id'] ?>">
                     <img src="<?= Herramientas::escaparHtml(Herramientas::rutaImagen($moto['imagen'])) ?>"
-                         alt="<?= Herramientas::escaparHtml($moto['marca'] . ' ' . $moto['modelo']) ?>">
+                        alt="<?= Herramientas::escaparHtml($moto['marca'] . ' ' . $moto['modelo']) ?>">
                 </a>
                 <div class="product-info">
                     <span class="eyebrow"><?= Herramientas::escaparHtml($moto['marca']) ?></span>
@@ -115,10 +115,10 @@ use App\Configuracion\Herramientas;
                             <span>Colores</span>
                             <?php foreach ($coloresMoto as $variante): ?>
                                 <a class="catalog-color-swatch"
-                                   href="index.php?page=moto&amp;id=<?= (int) $moto['id'] ?>&amp;color=<?= (int) $variante['id'] ?>"
-                                   style="--swatch-color:<?= Herramientas::escaparHtml($variante['codigo_hex']) ?>"
-                                   title="<?= Herramientas::escaparHtml($variante['nombre']) ?>"
-                                   aria-label="Ver <?= Herramientas::escaparHtml($variante['nombre']) ?>"></a>
+                                    href="index.php?page=moto&amp;id=<?= (int) $moto['id'] ?>&amp;color=<?= (int) $variante['id'] ?>"
+                                    style="--swatch-color:<?= Herramientas::escaparHtml($variante['codigo_hex']) ?>"
+                                    title="<?= Herramientas::escaparHtml($variante['nombre']) ?>"
+                                    aria-label="Ver <?= Herramientas::escaparHtml($variante['nombre']) ?>"></a>
                             <?php endforeach; ?>
                             <a class="catalog-color-more" href="index.php?page=moto&amp;id=<?= (int) $moto['id'] ?>">
                                 Ver colores

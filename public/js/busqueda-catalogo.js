@@ -163,3 +163,37 @@
     temporizador = setTimeout(() => buscar(termino, numero), 350);
   });
 })();
+
+// Efectos visuales: también se aplican a los resultados AJAX.
+(() => {
+  const grupos = document.querySelector('.catalog-page .catalog-brand-groups');
+  if (!grupos) return;
+  const vistos = new WeakSet();
+  const observados = new Set();
+  const reducir = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const observador = 'IntersectionObserver' in window ? new IntersectionObserver((entradas) => {
+    entradas.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      observador.unobserve(target);
+      observados.delete(target);
+      if (!reducir.matches) target.classList.add('catalog-reveal');
+    });
+  }, { threshold: 0.08 }) : null;
+  function preparar() {
+    for (const elemento of observados) {
+      if (!grupos.contains(elemento)) { observador.unobserve(elemento); observados.delete(elemento); vistos.delete(elemento); }
+    }
+    grupos.querySelectorAll('.catalog-brand-section').forEach(seccion => {
+      const titulo = seccion.querySelector('.catalog-brand-heading');
+      seccion.dataset.brand = (titulo?.textContent || '').trim().toLowerCase();
+      seccion.querySelectorAll('.catalog-brand-heading, .product-card').forEach((elemento, indice) => {
+        if (vistos.has(elemento)) return;
+        vistos.add(elemento);
+        elemento.style.setProperty('--reveal-delay', `${Math.min(indice % 4, 3) * 45}ms`);
+        if (observador && !reducir.matches) { observados.add(elemento); observador.observe(elemento); }
+      });
+    });
+  }
+  preparar();
+  new MutationObserver(preparar).observe(grupos, { childList: true, subtree: true });
+})();
