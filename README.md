@@ -14,7 +14,7 @@ capa de seguridad con **middlewares y RBAC**.
    C:\xampp\php\php.exe scripts\migrar.php
    ```
 
-   (También puedes importar en phpMyAdmin los archivos de `migraciones/` en orden: 001, 002, 003 y 004).
+   (También puedes importar en phpMyAdmin los archivos de `migraciones/` en orden: del 001 al 006).
 4. Abre `http://localhost:8080/nor_centro/`.
 
 La conexión se configura con `configuracion/database.ini` o con las variables de entorno
@@ -67,7 +67,7 @@ Navegador ──► public/index.php (Front Controller)
 | `public/` | Única carpeta pública: `index.php`, APIs JSON (`api/`), CSS, JS e imágenes |
 | `nucleo/` | `ModeloBaseORM` (mapeo tabla → objeto, relaciones, transacciones), `EntidadORM`, `MotorVistas`, `DespachadorAcciones`, `ContenedorDatos` |
 | `middlewares/` | `SeguridadMiddleware`, `AutenticacionMiddleware`, `AutorizacionRbacMiddleware`, `AuditoriaMiddleware`, `ApiMiddleware` |
-| `migraciones/` | Esquema de la base de datos versionado (`001`–`004`) |
+| `migraciones/` | Esquema de la base de datos versionado (`001`–`006`) |
 | `scripts/` | Herramientas de consola: `migrar.php` y `crear-usuario.php` |
 | `configuracion/` | Conexión PDO, funciones de apoyo y certificados SSL para XAMPP |
 | `storage/sessions/` | Sesiones de PHP (no se suben a Git) |
@@ -82,3 +82,18 @@ Navegador ──► public/index.php (Front Controller)
 - **RBAC:** permisos por rol guardados en la BD (`roles`, `permisos`, `rol_permisos`), aplicados a páginas, acciones y APIs.
 - **Cabeceras HTTP:** `X-Frame-Options`, `X-Content-Type-Options`, `Content-Security-Policy` y `Referrer-Policy`.
 - **Auditoría:** cada acción y cada acceso denegado se registran en `auditoria_seguridad`.
+- **APIs solo para el propio sitio:** `ApiMiddleware::exigirPeticionDelSitio()` rechaza con 403 abrir un
+  endpoint directamente en el navegador, las peticiones de otros dominios (`Sec-Fetch-Site`, `Origin`) y
+  las que no envían `X-Requested-With: XMLHttpRequest`. Para probar con Postman agrega esa cabecera.
+- **Límite de solicitudes:** por sesión y por IP (`LimiteIp`, archivos en `storage/rate-limit/`); al
+  superarlo la API responde 429 con `Retry-After`.
+- **Catálogo:** `api/catalogo.php` exige un término de búsqueda (400 si llega vacío), para no entregar
+  todo el catálogo en una sola respuesta.
+
+## Reporte de ventas en Excel
+
+En **Ventas → Exportar ventas a Excel** se descarga un `.xlsx` con todas las ventas (cliente, DNI, moto,
+serie, modalidad, montos y vendedor). Usa el mismo permiso RBAC que la página (`ventas.registrar`) y queda
+registrado en la auditoría. Requiere `extension=zip` activa en `php.ini`; si no está, se descarga un CSV
+que Excel también abre. El comprobante de cada venta se imprime o guarda como PDF desde
+**Ver comprobante → Imprimir comprobante**.
