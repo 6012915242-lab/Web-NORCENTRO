@@ -16,6 +16,8 @@ class ConfiguracionPagoServicioTest extends TestCase
         $this->assertFalse($servicio->esSegura('', 'secreto', 'https://tienda.example'));
         $this->assertFalse($servicio->esSegura('token', 'secreto', 'http://localhost'));
         $this->assertFalse($servicio->esSegura('token', 'secreto', 'https://127.0.0.1'));
+        $this->assertFalse($servicio->esSegura('token', 'secreto', 'https://tienda.localhost'));
+        $this->assertFalse($servicio->esSegura('token', 'secreto', 'https://tienda.local'));
         $this->assertFalse($servicio->esSegura('token', 'secreto', 'https://usuario@tienda.example'));
         $this->assertFalse($servicio->esSegura('token', 'secreto', 'https://tienda.example/?a=1'));
     }
