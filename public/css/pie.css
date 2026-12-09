@@ -1,21 +1,35 @@
 /*
- * Pie de página de NORCENTRO.
- * Páginas públicas: marca, enlaces y datos de contacto en columnas.
- * Panel interno: solo la línea legal, compacta.
+ * Pie de página de NORCENTRO: una línea corta y centrada.
+ * En el panel interno usa fondo claro; en celulares los datos se apilan.
  */
 html body .nc-pie {
-  display: block;
-  padding: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  padding: 18px 20px;
   border-top: 0;
   background: #16171a;
-  color: #a4a9b2;
-  font-size: 14px;
-  line-height: 1.55;
+  color: #8f949d;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+html body .nc-pie > span + span::before,
+html body .nc-pie > span + a::before {
+  content: "·";
+  margin-right: 10px;
+  color: #555a63;
+}
+html body .nc-pie-emblema {
+  width: 22px;
+  height: 22px;
 }
 html body .nc-pie a {
-  color: #d9dce1;
+  color: #c9ccd2;
   text-decoration: none;
-  transition: color 0.2s ease;
 }
 html body .nc-pie a:hover,
 html body .nc-pie a:focus-visible {
@@ -23,88 +37,12 @@ html body .nc-pie a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-html body .nc-pie-contenido {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
-  gap: 40px;
-  width: min(1240px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 48px 0 36px;
-}
-html body .nc-pie-marca a {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-html body .nc-pie-marca a:hover {
-  text-decoration: none;
-}
-html body .nc-pie-marca img {
-  width: 48px;
-  height: 48px;
-}
-html body .nc-pie-marca span {
-  display: flex;
-  flex-direction: column;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-html body .nc-pie-marca small {
-  color: #e21a18;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-html body .nc-pie-marca p {
-  max-width: 380px;
-  margin: 14px 0 0;
-}
-html body .nc-pie-columna {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-html body .nc-pie-columna h2 {
-  margin: 0 0 6px;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-html body .nc-pie-legal {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 24px;
-  width: min(1240px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 18px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #80858f;
-  font-size: 12px;
-}
-/* Deja libre la esquina del botón flotante "¿Necesitas ayuda?". */
-@media (min-width: 560px) {
-  html body .nc-pie:not(.nc-pie-compacto) .nc-pie-legal {
-    justify-content: flex-start;
-    padding-right: 200px;
-  }
-}
 
-/* Panel interno: pie de una sola línea, claro como el panel. */
+/* Panel interno: claro como el resto del panel. */
 html body .nc-pie-compacto {
   background: transparent;
   border-top: 1px solid var(--line, #e5e7eb);
-}
-html body .nc-pie-compacto .nc-pie-legal {
-  width: auto;
-  padding: 14px clamp(16px, 3vw, 40px);
-  border-top: 0;
+  color: #80858f;
 }
 html body .nc-pie-compacto a {
   color: #6b7079;
@@ -113,28 +51,21 @@ html body .nc-pie-compacto a:hover {
   color: #e21a18;
 }
 
-@media (max-width: 899px) {
-  html body .nc-pie-contenido {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px 24px;
-    padding: 40px 0 28px;
-  }
-  html body .nc-pie-marca {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 559px) {
-  html body .nc-pie-contenido {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  html body .nc-pie-legal {
+@media (max-width: 600px) {
+  html body .nc-pie {
     flex-direction: column;
-    /* Deja espacio para el botón flotante "¿Necesitas ayuda?". */
-    padding-bottom: 88px;
+    gap: 2px;
+    /* Espacio para el botón flotante del asistente. */
+    padding: 18px 72px 20px;
   }
-  html body .nc-pie-compacto .nc-pie-legal {
-    padding-bottom: 18px;
+  html body .nc-pie > span + span::before,
+  html body .nc-pie > span + a::before {
+    content: none;
+  }
+  html body .nc-pie-emblema {
+    margin-bottom: 4px;
+  }
+  html body .nc-pie-compacto {
+    padding: 16px 20px;
   }
 }

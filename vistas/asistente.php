@@ -2,8 +2,8 @@
 
 ?>
 <aside class="asistente" aria-label="Asistente Norcentro">
-  <button class="asistente-abrir" type="button" aria-expanded="false" aria-controls="asistente-panel" aria-label="¿Necesitas ayuda? Abrir chat">
-    <svg class="asistente-icono" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+  <button class="asistente-abrir" type="button" aria-expanded="false" aria-controls="asistente-panel" aria-label="¿Necesitas ayuda? Abrir el asistente virtual">
+    <svg class="asistente-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v2.5"/><circle cx="12" cy="2.6" r="1.3" fill="currentColor" stroke="none"/><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M2 11v4M22 11v4"/><circle cx="9" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M9.5 15.8h5"/></svg>
     <span class="asistente-texto">¿Necesitas ayuda?</span>
   </button>
   <section id="asistente-panel" class="asistente-panel" aria-label="Chat de ayuda" hidden>
