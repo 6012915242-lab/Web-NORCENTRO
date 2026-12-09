@@ -103,6 +103,14 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
         <rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/>
       </svg></span><span><?= isset($analitica) ? 'Dashboard inteligente' : 'Mi panel' ?></span>
     </a>
+    <a href="index.php?page=cambiar_clave" class="<?= $pagina === 'cambiar_clave' ? 'active' : '' ?>">
+      <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span>Mi contraseña</span>
+    </a>
+    <?php if ($usuarioPuede('usuarios.gestionar')): ?>
+      <a href="index.php?page=usuarios" class="<?= $pagina === 'usuarios' ? 'active' : '' ?>">
+        <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20zM18 9v6m-3-3h6"/></svg></span><span>Gestionar usuarios</span>
+      </a>
+    <?php endif; ?>
     <?php if ($usuarioPuede('motos.gestionar')): ?>
       <a href="index.php?page=motos" class="<?= $pagina === 'motos' ? 'active' : '' ?>">
         <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24">

@@ -76,6 +76,16 @@ try {
         $usuarioActual,
         $datos->sesiones
     );
+    if ($usuarioActual !== null && $datos->usuarios->necesitaCambioClave((int) $usuarioActual['id'])) {
+        $accionSolicitada = (string) ($_POST['action'] ?? '');
+        if ($pagina !== 'cambiar_clave' && $accionSolicitada !== 'cerrar_sesion') {
+            Herramientas::redirigir('cambiar_clave');
+        }
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ! in_array($accionSolicitada, ['cambiar_clave', 'cerrar_sesion'], true)) {
+            Herramientas::redirigir('cambiar_clave');
+        }
+    }
+
     // Vence ofertas y libera pedidos expirados antes de mostrar datos.
     (new SincronizacionComercialServicio($datos->ofertas, $datos->pedidos))->actualizar();
 

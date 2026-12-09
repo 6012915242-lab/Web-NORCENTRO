@@ -14,6 +14,8 @@ use Throwable;
 final class AutorizacionRbacMiddleware
 {
     private const PERMISOS_POR_ACCION = [
+        'guardar_usuario' => 'usuarios.gestionar',
+        'cambiar_clave' => 'dashboard.ver',
         'guardar_moto' => 'motos.gestionar',
         'desactivar_moto' => 'motos.gestionar',
         'agregar_unidad_inventario' => 'inventario.gestionar',
@@ -29,6 +31,8 @@ final class AutorizacionRbacMiddleware
     ];
 
     private const PERMISOS_POR_PAGINA = [
+        'usuarios' => 'usuarios.gestionar',
+        'cambiar_clave' => 'dashboard.ver',
         'dashboard' => 'dashboard.ver',
         'motos' => 'motos.gestionar',
         'inventario' => 'inventario.gestionar',

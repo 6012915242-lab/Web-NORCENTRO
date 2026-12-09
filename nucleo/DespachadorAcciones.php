@@ -18,6 +18,7 @@ use App\Controladores\OfertaControlador;
 use App\Controladores\PedidoControlador;
 use App\Controladores\SesionControlador;
 use App\Controladores\VentaControlador;
+use App\Controladores\UsuarioControlador;
 
 /** Envía cada acción POST al controlador correspondiente. */
 final class DespachadorAcciones
@@ -53,6 +54,14 @@ final class DespachadorAcciones
         array $usuarioActual
     ): void {
         switch ($accion) {
+            case 'guardar_usuario':
+                (new UsuarioControlador($this->usuarioDAO))->guardar($datos, (int) $usuarioActual['id']);
+                break;
+
+            case 'cambiar_clave':
+                (new UsuarioControlador($this->usuarioDAO))->cambiarClave($datos, (int) $usuarioActual['id']);
+                break;
+
             case 'cerrar_sesion':
                 (new SesionControlador($this->usuarioDAO, $this->sesionDAO))->cerrarSesion();
                 break;

@@ -95,6 +95,10 @@ final class ApiMiddleware
             self::error(401, $mensaje);
         }
 
+        if ((new \App\AccesoDatos\UsuarioDAO($conexion))->necesitaCambioClave((int) $usuario['id'])) {
+            self::error(403, 'Debes cambiar tu contraseña antes de continuar.');
+        }
+
         return $usuario;
     }
 

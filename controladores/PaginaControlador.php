@@ -10,6 +10,7 @@ use App\AccesoDatos\OfertaDAO;
 use App\AccesoDatos\PanelDAO;
 use App\AccesoDatos\PedidoDAO;
 use App\AccesoDatos\VentaDAO;
+use App\AccesoDatos\UsuarioDAO;
 use App\Nucleo\ContenedorDatos;
 use App\Servicios\AccesoPedidoSesion;
 use App\Servicios\CatalogoFiltrosServicio;
@@ -25,7 +26,8 @@ final class PaginaControlador
         private VentaDAO $ventaDAO,
         private OfertaDAO $ofertaDAO,
         private PanelDAO $panelDAO,
-        private PedidoDAO $pedidoDAO
+        private PedidoDAO $pedidoDAO,
+        private UsuarioDAO $usuarioDAO
     ) {}
 
     /** Construye el controlador con los DAO que comparte la petición. */
@@ -37,7 +39,8 @@ final class PaginaControlador
             $datos->ventas,
             $datos->ofertas,
             $datos->panel,
-            $datos->pedidos
+            $datos->pedidos,
+            $datos->usuarios
         );
     }
 
@@ -80,6 +83,10 @@ final class PaginaControlador
 
         if ($pagina === 'ofertas') {
             $datos = array_replace($datos, $this->prepararOfertas($permisosUsuario));
+        }
+
+        if ($pagina === 'usuarios' && in_array('usuarios.gestionar', $permisosUsuario, true)) {
+            $datos['listaUsuarios'] = $this->usuarioDAO->listarGestion();
         }
 
         if ($pagina === 'dashboard') {
