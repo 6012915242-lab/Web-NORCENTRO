@@ -9,7 +9,7 @@ use App\Configuracion\Herramientas;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sistema web Norcentro para motocicletas, clientes, ventas, créditos y ofertas.">
   <title><?= Herramientas::escaparHtml($titulo)?></title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261209-privacidad">
   <link rel="stylesheet" href="css/asistente.css?v=20261208-movil">
   <link rel="stylesheet" href="css/mejoras-compra.css?v=1">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
@@ -185,7 +185,7 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
   <?php require __DIR__ . '/asistente.php'; ?>
   <script src="js/asistente.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
-<script src="js/app.js?v=20261209-seguridad-api" defer></script>
+<script src="js/app.js?v=20261209-privacidad" defer></script>
 <script src="js/cart.js?v=20261209-seguridad-api" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
   <script src="js/busqueda-catalogo.js?v=20261209-seguridad-api" defer></script>
