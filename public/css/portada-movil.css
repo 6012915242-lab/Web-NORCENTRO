@@ -1,0 +1,15 @@
+/*
+ * Portada de Inicio en celulares: usa una versión vertical de la foto
+ * (cielo arriba para el texto, moto completa abajo) en lugar de recortar la horizontal.
+ */
+@media (max-width: 520px) and (orientation: portrait) {
+  html body.page-inicio .home-slide.cover-slide {
+    background-color: #0b0b11;
+    background-image:
+      linear-gradient(180deg, rgba(9, 11, 14, 0.35) 0%, rgba(9, 11, 14, 0) 22%),
+      url("../img/portada-ns400z-movil.jpg");
+    background-size: 100% 100%, cover;
+    background-position: center, center bottom;
+    background-repeat: no-repeat;
+  }
+}

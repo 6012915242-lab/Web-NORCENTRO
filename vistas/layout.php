@@ -16,6 +16,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/listing.css?v=20261209-reporte-excel">
   <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
   <link rel="stylesheet" href="css/cabecera.css?v=20261209-1">
+  <link rel="stylesheet" href="css/portada-movil.css?v=20261209-1">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/norcentro-emblema-32.png">
   <link rel="apple-touch-icon" href="img/brand/norcentro-emblema-192.png">
   <?php if ($pagina === 'catalogo'): ?>
