@@ -5,7 +5,7 @@ declare(strict_types=1);
 /** Comprueba accesos anónimos y CSRF sin crear ni modificar registros. */
 $base = rtrim($argv[1] ?? 'http://localhost/norcentro_web/public', '/');
 
-function solicitar(string $url, string $metodo = 'GET', string $contenido = ''): array
+function solicitar(string $url, string $metodo = 'GET', string $contenido = '', string $extra = ''): array
 {
     $contexto = stream_context_create([
         'http' => [
@@ -13,7 +13,7 @@ function solicitar(string $url, string $metodo = 'GET', string $contenido = ''):
             'ignore_errors' => true,
             'follow_location' => 0,
             'timeout' => 10,
-            'header' => "Content-Type: application/json\r\nAccept: application/json\r\n",
+            'header' => "Content-Type: application/json\r\nAccept: application/json\r\n".$extra,
             'content' => $contenido,
         ],
     ]);
@@ -32,10 +32,36 @@ foreach (['clientes', 'ventas', 'creditos', 'inventario', 'motos'] as $pagina) {
     $errores += $correcto ? 0 : 1;
 }
 
-foreach (['pedidos.php', 'consulta-dni.php'] as $api) {
+foreach (['pedidos.php', 'consulta-dni.php', 'asistente.php'] as $api) {
     [$estado] = solicitar($base . '/api/' . $api, 'POST', '{}');
     $correcto = $estado === 403;
     echo ($correcto ? 'OK' : 'ERROR') . " - $api rechaza solicitud sin CSRF (HTTP $estado)\n";
+    $errores += $correcto ? 0 : 1;
+}
+
+foreach (['catalogo.php', 'consulta-dni.php', 'asistente.php', 'mercado-pago-webhook.php'] as $api) {
+    [$estado, , $cabeceras] = solicitar($base.'/api/'.$api, 'PUT');
+    $correcto = $estado === 405 && (bool) preg_grep('/^Allow:/i', $cabeceras);
+    echo ($correcto ? 'OK' : 'ERROR')." - $api rechaza método no permitido (HTTP $estado)\n";
+    $errores += $correcto ? 0 : 1;
+}
+
+// Abrir la API directamente (sin la cabecera del fetch del sitio) debe rechazarse.
+[$estado] = solicitar($base.'/api/catalogo.php?buscar=yamaha');
+$correcto = $estado === 403;
+echo ($correcto ? 'OK' : 'ERROR')." - catalogo.php rechaza acceso directo (HTTP $estado)\n";
+$errores += $correcto ? 0 : 1;
+
+$ajax = "X-Requested-With: XMLHttpRequest\r\n";
+[$estado] = solicitar($base.'/api/catalogo.php?buscar=', 'GET', '', $ajax);
+$correcto = $estado === 400;
+echo ($correcto ? 'OK' : 'ERROR')." - catalogo.php exige término de búsqueda (HTTP $estado)\n";
+$errores += $correcto ? 0 : 1;
+
+[$estado, , $cabeceras] = solicitar($base.'/api/catalogo.php?buscar=yamaha', 'GET', '', $ajax);
+foreach (['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Cache-Control: no-store'] as $cabecera) {
+    $correcto = $estado === 200 && in_array(strtolower($cabecera), array_map('strtolower', $cabeceras), true);
+    echo ($correcto ? 'OK' : 'ERROR')." - cabecera $cabecera\n";
     $errores += $correcto ? 0 : 1;
 }
 

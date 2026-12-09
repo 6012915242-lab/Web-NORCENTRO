@@ -274,8 +274,19 @@ final class PaginaControlador
             array_unshift($listaClientes, $clienteVentaSeleccionado);
         }
 
+        $ventas = $this->ventaDAO->listar();
+        $idComprobante = filter_var($consulta['comprobante'] ?? 0, FILTER_VALIDATE_INT) ?: 0;
+        $comprobante = null;
+        foreach ($ventas as $venta) {
+            if ((int) $venta['id'] === $idComprobante) {
+                $comprobante = $venta;
+                break;
+            }
+        }
+
         return [
-            'elementos' => $this->ventaDAO->listar(),
+            'elementos' => $ventas,
+            'comprobanteVenta' => $comprobante,
             'busquedaClientes' => $busquedaClientes,
             'busquedaMoto' => $busquedaMoto,
             'listaClientes' => $listaClientes,

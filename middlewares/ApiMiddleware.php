@@ -107,6 +107,7 @@ final class ApiMiddleware
             self::error(403, $mensaje);
         }
     }
+
     /**
      * Acepta solo peticiones hechas por el JavaScript del propio sitio (Fetch/AJAX).
      *
@@ -152,55 +153,30 @@ final class ApiMiddleware
         return $hostSitio !== '' && hash_equals($hostSitio, $hostOrigen);
     }
 
-    /**
-     * Límite por dirección IP (complementa al límite por sesión, que un cliente
-     * podría evitar descartando la cookie). Se guarda en storage/limites.
-     */
-    public static function limitarPorIp(string $clave, int $maximo = 60, int $segundos = 60): void
-    {
-        $carpeta = dirname(__DIR__).'/storage/limites';
-        if (! is_dir($carpeta) && ! @mkdir($carpeta, 0770, true) && ! is_dir($carpeta)) {
-            return;
-        }
-        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'desconocida');
-        $archivo = $carpeta.'/'.hash('sha256', $clave.'|'.$ip).'.json';
-        $manejador = @fopen($archivo, 'c+');
-        if ($manejador === false) {
-            return;
-        }
-
-        try {
-            flock($manejador, LOCK_EX);
-            $ahora = time();
-            $registros = json_decode((string) stream_get_contents($manejador), true);
-            $registros = array_values(array_filter(
-                is_array($registros) ? $registros : [],
-                static fn ($tiempo) => is_int($tiempo) && $tiempo > $ahora - $segundos
-            ));
-            $excedido = count($registros) >= $maximo;
-            if (! $excedido) {
-                $registros[] = $ahora;
-            }
-            ftruncate($manejador, 0);
-            rewind($manejador);
-            fwrite($manejador, (string) json_encode($registros));
-        } finally {
-            flock($manejador, LOCK_UN);
-            fclose($manejador);
-        }
-
-        if ($excedido) {
-            header('Retry-After: '.$segundos);
-            self::error(429, 'Demasiadas solicitudes. Intenta nuevamente.');
-        }
-    }
-
     /** Limita las solicitudes de la sesión durante una ventana de tiempo. */
     public static function limitarPeticiones(
         string $clave,
         int $maximo = 10,
         int $segundos = 60
     ): void {
+        try {
+            $permitida = LimiteIp::consumir(
+                dirname(__DIR__).'/storage/rate-limit',
+                $clave,
+                (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+                $maximo * 3,
+                $segundos
+            );
+        } catch (\RuntimeException $error) {
+            error_log('Control de solicitudes no disponible: '.get_class($error));
+            self::error(503, 'El servicio no está disponible temporalmente.');
+        }
+
+        if (! $permitida) {
+            header('Retry-After: '.$segundos);
+            self::error(429, 'Demasiadas solicitudes. Intenta nuevamente.');
+        }
+
         $ahora = time();
         $peticiones = $_SESSION['_rate_limit'][$clave] ?? [];
         $peticiones = array_values(array_filter(
@@ -209,12 +185,11 @@ final class ApiMiddleware
         ));
 
         if (count($peticiones) >= $maximo) {
-            header('Retry-After: '. $segundos);
+            header('Retry-After: '.$segundos);
             self::error(429, 'Demasiadas solicitudes. Intenta nuevamente.');
         }
 
         $peticiones[] = $ahora;
         $_SESSION['_rate_limit'][$clave] = $peticiones;
     }
-
 }
