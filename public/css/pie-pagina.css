@@ -1,0 +1,69 @@
+/*
+ * Ajustes sobre css/pie.css: pie de página centrado
+ * y botón flotante "¿Necesitas ayuda?" con ícono (solo ícono en celulares).
+ */
+html body .nc-pie,
+html body .nc-pie-marca p {
+  text-align: center;
+}
+html body .nc-pie-contenido {
+  justify-items: center;
+}
+html body .nc-pie-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+html body .nc-pie-marca span {
+  text-align: left;
+}
+html body .nc-pie-columna {
+  align-items: center;
+}
+html body .nc-pie-legal,
+html body .nc-pie:not(.nc-pie-compacto) .nc-pie-legal {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Botón de ayuda: ícono de chat (Bootstrap Icons "chat-dots-fill", licencia MIT) + texto. */
+html body .asistente-abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+html body .asistente-icono {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: currentColor;
+}
+
+@media (max-width: 600px) {
+  html body .asistente-abrir {
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  html body .asistente-icono {
+    width: 22px;
+    height: 22px;
+  }
+  html body .asistente-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  html body .nc-pie-legal {
+    padding-bottom: 80px;
+  }
+  html body .nc-pie-compacto .nc-pie-legal {
+    padding-bottom: 18px;
+  }
+}
