@@ -1994,6 +1994,35 @@ body.page-inicio .footer {
     grid-template-columns: minmax(350px, 0.9fr) minmax(520px, 1.35fr);
   }
 }
+
+/* Pantalla mediana: prioriza legibilidad sobre paneles demasiado estrechos. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .container,
+  .container.public-page {
+    width: calc(100% - 48px);
+  }
+  .workspace {
+    padding: 26px 24px;
+  }
+  .stats-grid,
+  .quick-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-page .catalog-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .catalog-page .product-grid,
+  .product-grid,
+  .offer-grid,
+  .offer-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split-layout,
+  .sales-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .credit-request-success {
   max-width: 660px;
   margin: 8px auto;
