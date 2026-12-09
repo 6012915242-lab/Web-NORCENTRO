@@ -16,6 +16,7 @@ use App\Configuracion\BaseDatos;
 use App\Configuracion\MercadoPagoConfiguracion;
 use App\Middlewares\ApiMiddleware;
 use App\Servicios\AccesoPedidoSesion;
+use App\Servicios\ConfiguracionPagoServicio;
 use App\Servicios\PagoMercadoPago;
 use App\Servicios\ValidacionPedidoServicio;
 use App\Servicios\VerificacionPagoServicio;
@@ -91,10 +92,15 @@ try {
     $idSolicitud = $datosPedido['request_id'];
     $correo = $datosPedido['correo'];
 
-    if ($modalidad === 'Contado' && MercadoPagoConfiguracion::obtener('MP_ACCESS_TOKEN') === '') {
+    $pagoConfigurado = (new ConfiguracionPagoServicio)->esSegura(
+        MercadoPagoConfiguracion::obtener('MP_ACCESS_TOKEN'),
+        MercadoPagoConfiguracion::obtener('MP_WEBHOOK_SECRET'),
+        MercadoPagoConfiguracion::obtener('NORCENTRO_PUBLIC_URL')
+    );
+    if ($modalidad === 'Contado' && ! $pagoConfigurado) {
         ApiMiddleware::responder(503, [
             'ok' => false,
-            'mensaje' => 'Mercado Pago aún no está configurado. El administrador debe cargar MP_ACCESS_TOKEN en el servidor antes de cobrar.',
+            'mensaje' => 'El pago en línea no está disponible. Contacta con Norcentro para completar tu compra.',
         ]);
     }
 
@@ -150,7 +156,7 @@ try {
 } catch (InvalidArgumentException $error) {
     ApiMiddleware::responder(422, ['ok' => false, 'mensaje' => $error->getMessage()]);
 } catch (Throwable $error) {
-    error_log((string) $error);
+    error_log('Error al procesar pedido: '.get_class($error));
     ApiMiddleware::responder(502, [
         'ok' => false,
         'mensaje' => 'No se pudo completar el pedido. Revisa la conexión con Mercado Pago y vuelve a intentarlo.',
