@@ -1970,6 +1970,30 @@ body.page-inicio .footer {
     grid-template-columns: minmax(0, 1fr) minmax(440px, 0.88fr);
   }
 }
+
+/* Pantalla grande: mantiene paneles equilibrados y tarjetas de lectura cómoda. */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .container,
+  .container.public-page {
+    width: min(1320px, calc(100% - 72px));
+  }
+  .workspace {
+    padding-inline: clamp(32px, 3.5vw, 58px);
+  }
+  .catalog-page .catalog-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .catalog-page .product-grid,
+  .product-grid,
+  .offer-grid,
+  .offer-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sales-layout {
+    grid-template-columns: minmax(350px, 0.9fr) minmax(520px, 1.35fr);
+  }
+}
 .credit-request-success {
   max-width: 660px;
   margin: 8px auto;
