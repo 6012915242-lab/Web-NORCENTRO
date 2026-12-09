@@ -92,6 +92,11 @@ final class OfertaDAO extends ModeloBaseORM
 
     public function actualizar(int $id, array $datos): void
     {
+        $consulta = $this->preparar("SELECT 1 FROM ofertas WHERE id = :id AND estado = 'Activa'", ['id' => $id]);
+        if (! $consulta->fetchColumn()) {
+            throw new \DomainException('La oferta no existe o ya no está activa.');
+        }
+
         $datos['id'] = $id;
         $this->ejecutar(
             'UPDATE ofertas

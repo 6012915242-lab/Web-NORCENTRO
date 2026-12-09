@@ -53,6 +53,7 @@
     });
     precioNormal.addEventListener('input', actualizarDescuento);
     precioOferta.addEventListener('input', actualizarDescuento);
+    actualizarDescuento();
   }
 
   const unit = document.querySelector("#unit-select");

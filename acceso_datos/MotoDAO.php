@@ -413,4 +413,25 @@ final class MotoDAO extends ModeloBaseORM
             throw $error;
         }
     }
+    public function registrarLote(int $idMoto, int $cantidad): void
+    {
+        $this->ejecutarEnTransaccion(function () use ($idMoto, $cantidad): void {
+            $bloqueo = $this->conexion->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite' ? '' : ' FOR UPDATE';
+            $consulta = $this->preparar(
+                "SELECT m.id FROM motos m JOIN marcas ma ON ma.id = m.marca_id
+                 WHERE m.id = :id AND m.estado = 'Activo' AND ma.estado = 'Activo'".$bloqueo,
+                ['id' => $idMoto]
+            );
+            if (! $consulta->fetchColumn()) {
+                throw new \DomainException('Selecciona una motocicleta activa.');
+            }
+            for ($i = 0; $i < $cantidad; $i++) {
+                $this->ejecutar(
+                    'INSERT INTO unidades_moto (moto_id, codigo_serie, estado) VALUES (:moto, :serie, :estado)',
+                    ['moto' => $idMoto, 'serie' => 'INT-'.strtoupper(bin2hex(random_bytes(12))), 'estado' => 'Disponible']
+                );
+            }
+        });
+    }
+
 }

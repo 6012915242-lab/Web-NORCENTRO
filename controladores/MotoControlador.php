@@ -64,4 +64,15 @@ final class MotoControlador
 
         Herramientas::redirigir('inventario');
     }
+    public function agregarLoteInventario(array $post): never
+    {
+        try {
+            $cantidad = $this->servicioComercial->validarYRegistrarLote($this->dao, $post);
+            Herramientas::mostrarAviso('success', $cantidad.' unidades agregadas al inventario con códigos internos.');
+        } catch (DomainException $error) {
+            Herramientas::mostrarAviso('error', $error->getMessage());
+        }
+        Herramientas::redirigir('inventario');
+    }
+
 }

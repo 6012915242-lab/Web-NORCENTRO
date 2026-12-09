@@ -81,16 +81,29 @@ use App\Configuracion\Herramientas;
     <?php endif; ?>
 
     <?php if ($usuarioActual && $usuarioPuede('ofertas.gestionar')): ?>
-        <section class="panel offer-admin">
+        <?php
+        $idEdicion = filter_input(INPUT_GET, 'editar_oferta', FILTER_VALIDATE_INT);
+        $ofertaEditada = null;
+        foreach ($listaOfertas as $elemento) {
+            if ((int) $elemento['id'] === $idEdicion && $elemento['estado'] === 'Activa') {
+                $ofertaEditada = $elemento;
+                break;
+            }
+        }
+        ?>
+        <section class="panel offer-admin" id="administrar-ofertas">
             <div class="panel-head">
                 <div>
                     <span class="eyebrow">Administración</span>
-                    <h2>Registrar una oferta</h2>
+                    <h2><?= $ofertaEditada ? 'Editar oferta' : 'Registrar una oferta' ?></h2>
                 </div>
             </div>
             <form method="post" class="form-grid" data-formulario-oferta>
                 <?= Herramientas::campoCsrf() ?>
-                <input type="hidden" name="action" value="guardar_oferta">
+                <input type="hidden" name="action" value="<?= $ofertaEditada ? 'actualizar_oferta' : 'guardar_oferta' ?>">
+                <?php if ($ofertaEditada): ?>
+                    <input type="hidden" name="id" value="<?= (int) $ofertaEditada['id'] ?>">
+                <?php endif; ?>
                 <label class="full">
                     Buscar modelo
                     <input type="search" data-filtrar-selector="modelo-oferta" placeholder="Ej.: Pulsar o Yamaha" autocomplete="off">
@@ -101,21 +114,24 @@ use App\Configuracion\Herramientas;
                     <select id="modelo-oferta" name="moto_id" required>
                         <option value="">Seleccionar modelo</option>
                         <?php foreach ($motosOferta as $moto): ?>
-                            <option value="<?= (int) $moto['id'] ?>" data-precio="<?= Herramientas::escaparHtml($moto['precio']) ?>">
+                            <option value="<?= (int) $moto['id'] ?>" data-precio="<?= Herramientas::escaparHtml($moto['precio']) ?>" <?= $ofertaEditada && (int) $ofertaEditada['moto_id'] === (int) $moto['id'] ? 'selected' : '' ?>>
                                 <?= Herramientas::escaparHtml($moto['marca'] . ' ' . $moto['modelo']) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <label>Título<input name="titulo" required placeholder="Promoción especial"></label>
-                <label>Precio normal (S/)<input type="number" min="0.01" step="0.01" name="precio_normal" required></label>
-                <label>Precio de oferta (S/)<input type="number" min="0.01" step="0.01" name="precio_oferta" required></label>
+                <label>Título<input name="titulo" required maxlength="100" value="<?= Herramientas::escaparHtml($ofertaEditada['titulo'] ?? '') ?>" placeholder="Promoción especial"></label>
+                <label>Precio normal (S/)<input type="number" min="0.01" step="0.01" name="precio_normal" value="<?= Herramientas::escaparHtml($ofertaEditada['precio_normal'] ?? '') ?>" required></label>
+                <label>Precio de oferta (S/)<input type="number" min="0.01" step="0.01" name="precio_oferta" value="<?= Herramientas::escaparHtml($ofertaEditada['precio_oferta'] ?? '') ?>" required></label>
                 <p class="full" data-resumen-oferta role="status" aria-live="polite">Selecciona una moto e ingresa el precio de oferta para ver el descuento.</p>
-                <label>Inicio<input type="date" name="fecha_inicio" required></label>
-                <label>Fin<input type="date" name="fecha_fin" required></label>
-                <label class="full">Descripción<textarea name="descripcion" rows="2" maxlength="255"></textarea></label>
+                <label>Inicio<input type="date" name="fecha_inicio" value="<?= Herramientas::escaparHtml($ofertaEditada['fecha_inicio'] ?? '') ?>" required></label>
+                <label>Fin<input type="date" name="fecha_fin" value="<?= Herramientas::escaparHtml($ofertaEditada['fecha_fin'] ?? '') ?>" required></label>
+                <label class="full">Descripción<textarea name="descripcion" rows="2" maxlength="255"><?= Herramientas::escaparHtml($ofertaEditada['descripcion'] ?? '') ?></textarea></label>
                 <div class="form-actions full">
-                    <button class="button primary">Publicar oferta</button>
+                    <button class="button primary"><?= $ofertaEditada ? 'Guardar cambios' : 'Publicar oferta' ?></button>
+                    <?php if ($ofertaEditada): ?>
+                        <a class="button subtle" href="index.php?page=ofertas#administrar-ofertas">Cancelar edición</a>
+                    <?php endif; ?>
                 </div>
             </form>
             <div class="table-wrap">
@@ -139,6 +155,7 @@ use App\Configuracion\Herramientas;
                                 <td><?= Herramientas::escaparHtml($ofertaLista['estado']) ?></td>
                                 <td>
                                     <?php if ($ofertaLista['estado'] === 'Activa'): ?>
+                                        <a class="button subtle" href="index.php?page=ofertas&amp;editar_oferta=<?= (int) $ofertaLista['id'] ?>#administrar-ofertas">Editar</a>
                                         <form method="post">
                                             <?= Herramientas::campoCsrf() ?>
                                             <input type="hidden" name="action" value="desactivar_oferta">

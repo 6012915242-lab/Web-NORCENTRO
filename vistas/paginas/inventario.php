@@ -52,6 +52,33 @@ use App\Configuracion\Herramientas;
                 <button class="button primary">Guardar en inventario</button>
             </div>
         </form>
+        <hr>
+        <div class="panel-head">
+            <div>
+                <h2>Agregar varias unidades</h2>
+                <p class="muted">Ingresa la cantidad física recibida. Se asignará un código interno a cada unidad; no reemplaza el número de chasis.</p>
+            </div>
+        </div>
+        <form method="post" class="form-grid">
+            <?= Herramientas::campoCsrf() ?>
+            <input type="hidden" name="action" value="agregar_lote_inventario">
+            <label>Buscar modelo
+                <input type="search" data-filtrar-selector="modelo-lote" placeholder="Ej.: Pulsar o Yamaha" autocomplete="off">
+            </label>
+            <label>Motocicleta
+                <select id="modelo-lote" name="moto_id" required>
+                    <option value="">Seleccionar modelo</option>
+                    <?php foreach ($motosInventario as $moto): ?>
+                        <option value="<?= (int) $moto['id'] ?>"><?= Herramientas::escaparHtml($moto['marca'].' '.$moto['modelo']) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label>Cantidad de unidades
+                <input type="number" name="cantidad" min="1" max="100" step="1" value="1" required>
+                <small>Hasta 100 unidades por registro.</small>
+            </label>
+            <div class="form-actions full"><button class="button primary">Agregar unidades</button></div>
+        </form>
     </section>
 <?php endif; ?>
 

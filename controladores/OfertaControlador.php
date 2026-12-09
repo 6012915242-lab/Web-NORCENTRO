@@ -33,6 +33,18 @@ final class OfertaControlador
         Herramientas::redirigir('ofertas');
     }
 
+    public function actualizar(int $id, array $post): never
+    {
+        try {
+            $this->servicioComercial->validarYActualizarOferta($this->dao, $id, $post);
+            Herramientas::mostrarAviso('success', 'Oferta actualizada correctamente.');
+        } catch (DomainException $error) {
+            Herramientas::mostrarAviso('error', $error->getMessage());
+        }
+
+        Herramientas::redirigir('ofertas');
+    }
+
     public function desactivar(int $id): never
     {
         try {

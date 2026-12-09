@@ -299,6 +299,17 @@ final class GestionMotosServicio
         return $motoDAO->registrarUnidad((int) $idMoto, $codigoSerie);
     }
 
+    public function validarYRegistrarLote(MotoDAO $motoDAO, array $entrada): int
+    {
+        $idMoto = filter_var($entrada['moto_id'] ?? null, FILTER_VALIDATE_INT);
+        $cantidad = filter_var($entrada['cantidad'] ?? null, FILTER_VALIDATE_INT);
+        if (! $idMoto || $idMoto < 1 || $cantidad === false || $cantidad < 1 || $cantidad > 100) {
+            throw new DomainException('Selecciona una motocicleta e ingresa una cantidad entre 1 y 100.');
+        }
+        $motoDAO->registrarLote($idMoto, $cantidad);
+        return $cantidad;
+    }
+
     /** Si el modelo empieza con el nombre de la marca ("Yamaha FZ25"), deja solo "FZ25". */
     private function quitarMarcaDelModelo(string $modelo, string $nombreMarca): string
     {

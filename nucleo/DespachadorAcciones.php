@@ -69,6 +69,10 @@ final class DespachadorAcciones
                 (new MotoControlador($this->motoDAO))->desactivar((int) ($datos['id'] ?? 0));
                 break;
 
+            case 'agregar_lote_inventario':
+                (new MotoControlador($this->motoDAO))->agregarLoteInventario($datos);
+                break;
+
             case 'agregar_unidad_inventario':
                 (new MotoControlador($this->motoDAO))->agregarUnidadInventario($datos);
                 break;
@@ -86,6 +90,10 @@ final class DespachadorAcciones
 
             case 'guardar_oferta':
                 (new OfertaControlador($this->ofertaDAO))->guardar($datos);
+                break;
+
+            case 'actualizar_oferta':
+                (new OfertaControlador($this->ofertaDAO))->actualizar((int) ($datos['id'] ?? 0), $datos);
                 break;
 
             case 'desactivar_oferta':
