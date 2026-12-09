@@ -404,4 +404,28 @@
       "noopener",
     );
   });
+
+  const privacyRequestForm = document.querySelector("#privacy-request-form");
+  privacyRequestForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(privacyRequestForm);
+    const right = String(data.get("derecho") || "");
+    const name = String(data.get("nombre") || "");
+    const email = String(data.get("correo") || "");
+    const detail = String(data.get("detalle") || "");
+    const subject = `Solicitud de privacidad (${right})`;
+    const body = [
+      "Solicitud de ejercicio de derechos sobre datos personales",
+      "",
+      `Derecho solicitado: ${right}`,
+      `Nombre: ${name}`,
+      `Correo de respuesta: ${email}`,
+      "",
+      "Detalle:",
+      detail,
+      "",
+      "No incluyo contraseñas, tarjetas ni claves en esta solicitud.",
+    ].join("\n");
+    window.location.href = `mailto:ventas@norcentro.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
 })();
