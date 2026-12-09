@@ -1,7 +1,33 @@
 /*
- * Botón flotante del asistente con ícono de robot (dibujado en SVG en vistas/asistente.php).
- * En celulares se muestra solo el robot.
+ * Ajustes sobre css/pie.css: pie de página centrado
+ * y botón flotante "¿Necesitas ayuda?" con ícono de robot (solo el robot en celulares).
  */
+html body .nc-pie,
+html body .nc-pie-marca p {
+  text-align: center;
+}
+html body .nc-pie-contenido {
+  justify-items: center;
+}
+html body .nc-pie-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+html body .nc-pie-marca span {
+  text-align: left;
+}
+html body .nc-pie-columna {
+  align-items: center;
+}
+html body .nc-pie-legal,
+html body .nc-pie:not(.nc-pie-compacto) .nc-pie-legal {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Botón del asistente con IA: ícono de robot (SVG en vistas/asistente.php) + texto. */
 html body .asistente-abrir {
   display: inline-flex;
   align-items: center;
@@ -37,5 +63,11 @@ html body .asistente-icono {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+  html body .nc-pie-legal {
+    padding-bottom: 80px;
+  }
+  html body .nc-pie-compacto .nc-pie-legal {
+    padding-bottom: 18px;
   }
 }
