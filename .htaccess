@@ -8,7 +8,7 @@
     RewriteRule (?:^|/)\. - [F,L]
 
     # Las capas internas solo se cargan desde PHP; el navegador no puede abrirlas.
-    RewriteRule ^(?:acceso_datos|configuracion|controladores|middlewares|migraciones|modelos|nucleo|scripts|servicios|storage|vistas)(?:/|$) - [F,NC,L]
+    RewriteRule ^(?:acceso_datos|configuracion|controladores|docs|middlewares|migraciones|modelos|nucleo|scripts|servicios|storage|vistas)(?:/|$) - [F,NC,L]
     RewriteRule ^autoload\.php$ - [F,NC,L]
 
     # Laravel solo debe servir archivos desde su carpeta public.
