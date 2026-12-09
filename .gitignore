@@ -42,3 +42,4 @@ Thumbs.db
 /configuracion/database.ini
 .env
 /test_gemini.php
+/storage/limites/*

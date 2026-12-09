@@ -107,6 +107,94 @@ final class ApiMiddleware
             self::error(403, $mensaje);
         }
     }
+    /**
+     * Acepta solo peticiones hechas por el JavaScript del propio sitio (Fetch/AJAX).
+     *
+     * - Bloquea abrir el endpoint directamente en la barra del navegador (Sec-Fetch-Mode: navigate).
+     * - Bloquea peticiones que vienen de otros sitios (Sec-Fetch-Site / Origin distintos).
+     * - Exige la cabecera X-Requested-With: XMLHttpRequest, que envían los fetch del sitio
+     *   y que también debe enviar cualquier herramienta de prueba (Postman, Thunder Client).
+     */
+    public static function exigirPeticionDelSitio(): void
+    {
+        $modo = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_MODE'] ?? ''));
+        $destino = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_DEST'] ?? ''));
+        $sitio = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? ''));
+
+        if ($modo === 'navigate' || $destino === 'document') {
+            self::error(403, 'Este recurso es un servicio interno del sitio y no puede abrirse directamente.');
+        }
+        if ($sitio !== '' && $sitio !== 'same-origin') {
+            self::error(403, 'Solo se aceptan solicitudes desde el propio sitio.');
+        }
+        if (! self::origenPermitido()) {
+            self::error(403, 'Origen de la solicitud no permitido.');
+        }
+        if (strcasecmp((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) {
+            self::error(403, 'Solicitud no válida para este servicio.');
+        }
+    }
+
+    /** Si el navegador envía Origin, debe coincidir con el dominio del sitio. */
+    private static function origenPermitido(): bool
+    {
+        $origen = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+        if ($origen === '') {
+            return true;
+        }
+        $partes = parse_url($origen);
+        if (! is_array($partes) || empty($partes['host'])) {
+            return false;
+        }
+        $hostOrigen = strtolower($partes['host']).(isset($partes['port']) ? ':'.$partes['port'] : '');
+        $hostSitio = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+
+        return $hostSitio !== '' && hash_equals($hostSitio, $hostOrigen);
+    }
+
+    /**
+     * Límite por dirección IP (complementa al límite por sesión, que un cliente
+     * podría evitar descartando la cookie). Se guarda en storage/limites.
+     */
+    public static function limitarPorIp(string $clave, int $maximo = 60, int $segundos = 60): void
+    {
+        $carpeta = dirname(__DIR__).'/storage/limites';
+        if (! is_dir($carpeta) && ! @mkdir($carpeta, 0770, true) && ! is_dir($carpeta)) {
+            return;
+        }
+        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'desconocida');
+        $archivo = $carpeta.'/'.hash('sha256', $clave.'|'.$ip).'.json';
+        $manejador = @fopen($archivo, 'c+');
+        if ($manejador === false) {
+            return;
+        }
+
+        try {
+            flock($manejador, LOCK_EX);
+            $ahora = time();
+            $registros = json_decode((string) stream_get_contents($manejador), true);
+            $registros = array_values(array_filter(
+                is_array($registros) ? $registros : [],
+                static fn ($tiempo) => is_int($tiempo) && $tiempo > $ahora - $segundos
+            ));
+            $excedido = count($registros) >= $maximo;
+            if (! $excedido) {
+                $registros[] = $ahora;
+            }
+            ftruncate($manejador, 0);
+            rewind($manejador);
+            fwrite($manejador, (string) json_encode($registros));
+        } finally {
+            flock($manejador, LOCK_UN);
+            fclose($manejador);
+        }
+
+        if ($excedido) {
+            header('Retry-After: '.$segundos);
+            self::error(429, 'Demasiadas solicitudes. Intenta nuevamente.');
+        }
+    }
+
     /** Limita las solicitudes de la sesión durante una ventana de tiempo. */
     public static function limitarPeticiones(
         string $clave,
