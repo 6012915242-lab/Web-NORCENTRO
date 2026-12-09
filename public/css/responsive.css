@@ -2057,6 +2057,59 @@ body.page-inicio .footer {
     scrollbar-gutter: stable;
   }
 }
+
+/* Pantalla muy pequeña: elimina compresión horizontal y mejora la interacción táctil. */
+@media (max-width: 480px) {
+  .container,
+  .container.public-page {
+    width: calc(100% - 24px);
+  }
+  .workspace {
+    padding: 18px 12px;
+  }
+  .page-head h1 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+  .panel,
+  .product-detail,
+  .contact-form,
+  .contact-information {
+    padding: 14px;
+  }
+  .stats-grid,
+  .quick-links,
+  .product-grid,
+  .offer-grid,
+  .offer-product-grid,
+  .catalog-page .product-grid,
+  .form-grid,
+  .credit-fields.visible {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-head-actions,
+  .page-head-actions .button,
+  .form-actions,
+  .form-actions .button,
+  .filter-action .button {
+    width: 100%;
+  }
+  .button,
+  .top-action,
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    min-height: 44px;
+  }
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .table-wrap {
+    max-width: 100%;
+    overscroll-behavior-inline: contain;
+  }
+}
 .credit-request-success {
   max-width: 660px;
   margin: 8px auto;
