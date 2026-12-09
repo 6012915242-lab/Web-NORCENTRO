@@ -7,6 +7,7 @@ namespace App\Controladores;
 use App\AccesoDatos\SesionDAO;
 use App\AccesoDatos\UsuarioDAO;
 use App\Configuracion\Herramientas;
+use App\Middlewares\SeguridadMiddleware;
 use App\Servicios\AutenticacionServicio;
 use DomainException;
 
@@ -26,6 +27,10 @@ final class SesionControlador
     public function iniciarSesion(array $datos): never
     {
         try {
+            SeguridadMiddleware::limitarIntentosInicioSesion(
+                (string) ($_SERVER['REMOTE_ADDR'] ?? '')
+            );
+
             /** El servicio valida las credenciales y el estado de la cuenta. */
             $usuario = $this->servicioAutenticacion->autenticar(
                 $this->usuarioDAO,
