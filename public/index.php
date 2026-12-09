@@ -28,6 +28,8 @@ use App\Nucleo\DespachadorAcciones;
 use App\Nucleo\MotorVistas;
 use App\Servicios\InicioServicio;
 use App\Servicios\SincronizacionComercialServicio;
+use App\Servicios\ExportadorExcel;
+use App\Servicios\ReporteVentasServicio;
 
 // 1. Seguridad inicial ------------------------------------------------
 $rutaSesion = dirname(__DIR__).'/storage/sessions';
@@ -99,6 +101,11 @@ try {
         AutenticacionMiddleware::protegerRutaPrivada($pagina, $usuarioActual);
     }
     $autorizacionRbac->verificarAccesoPagina($pagina, $usuarioActual);
+    // Reporte de ventas en Excel: misma sesión y permiso RBAC que la página Ventas.
+    if ($pagina === 'ventas' && ($_GET['exportar'] ?? '') === 'excel') {
+        $auditoria->registrar($usuarioActual, 'exportar_ventas', $pagina);
+        (new ReporteVentasServicio($datos->ventas, new ExportadorExcel()))->descargar();
+    }
     $auditoria->registrar($usuarioActual, 'visita', $pagina);
     $permisosActuales = $usuarioActual !== null
         ? $autorizacionRbac->permisosDeUsuario((int) $usuarioActual['id'])
@@ -126,6 +133,14 @@ try {
     if ($esErrorDeConexion) {
         $baseDatosNoDisponible = true;
         $mensajeError = 'El servicio no está disponible en este momento. Inténtalo nuevamente más tarde.';
+        // Solo en la PC local se muestra la causa real para poder corregirla.
+        // Doble condición: en un hosting con proxy REMOTE_ADDR también puede ser 127.0.0.1,
+        // pero el dominio (HTTP_HOST) ya no es localhost, así que el detalle no se muestra.
+        $esPcLocal = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)
+            && preg_match('/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', (string) ($_SERVER['HTTP_HOST'] ?? '')) === 1;
+        if ($esPcLocal) {
+            $mensajeError .= ' Detalle (solo visible en localhost): ' . $error->getMessage();
+        }
     }
 }
 

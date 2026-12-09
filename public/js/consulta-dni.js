@@ -27,7 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const respuesta = await fetch("api/consulta-dni.php", {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "X-Requested-With": "XMLHttpRequest",
+        },
         body: datos,
       });
       const resultado = await respuesta.json();

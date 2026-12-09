@@ -123,7 +123,7 @@
     try {
       const parametros = new URLSearchParams({ buscar: termino });
       const respuesta = await fetch(`api/catalogo.php?${parametros}`, {
-        headers: { Accept: 'application/json' },
+        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         signal: controlador.signal,
       });
       if (!respuesta.ok) throw new Error('No se pudo completar la búsqueda.');

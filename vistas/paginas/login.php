@@ -18,8 +18,8 @@ use App\Configuracion\Herramientas;
             <form method="post" class="form-stack" id="nc-login-form">
                 <?= Herramientas::campoCsrf() ?>
                 <input type="hidden" name="action" value="iniciar_sesion">
-                <label>Usuario<input name="usuario" autocomplete="username" placeholder="Ingresa tu usuario" required autofocus></label>
-                <label>Contraseña</label>
+                <label>Usuario<input name="usuario" autocomplete="username" placeholder="Ingresa tu usuario" required></label>
+                <label for="nc-password">Contraseña</label>
                 <div class="nc-password"><input id="nc-password" aria-label="Contraseña" type="password" name="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required><button type="button" id="nc-toggle" aria-controls="nc-password" aria-pressed="false">Mostrar</button></div>
                 <small id="nc-caps" hidden>Bloqueo de mayúsculas activado.</small>
                 <button type="submit" class="nc-start">⏻ &nbsp; INICIAR SESIÓN</button>

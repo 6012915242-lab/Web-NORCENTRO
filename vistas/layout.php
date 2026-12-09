@@ -13,7 +13,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/asistente.css?v=20261208-movil">
   <link rel="stylesheet" href="css/mejoras-compra.css?v=1">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
-  <link rel="stylesheet" href="css/listing.css?v=20261209-comprobante3">
+  <link rel="stylesheet" href="css/listing.css?v=20261209-reporte-excel">
   <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
   <?php if ($pagina === 'catalogo'): ?>
     <link rel="stylesheet" href="css/catalogo-moderno.css?v=2">
@@ -173,27 +173,27 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 </footer>
 <?php if (in_array($pagina, ['inicio', 'catalogo', 'ofertas', 'contacto', 'moto'], true)): ?>
   <?php require __DIR__ . '/asistente.php'; ?>
-  <script src="js/asistente.js?v=20261201-api-recursos" defer></script>
+  <script src="js/asistente.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
-<script src="js/app.js?v=20261208-buscadores" defer></script>
-<script src="js/cart.js?v=20261202-json" defer></script>
+<script src="js/app.js?v=20261209-seguridad-api" defer></script>
+<script src="js/cart.js?v=20261209-seguridad-api" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
-  <script src="js/busqueda-catalogo.js?v=20261202-json" defer></script>
+  <script src="js/busqueda-catalogo.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'ofertas'): ?>
   <script src="js/busqueda-ofertas.js?v=1" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'compra'): ?>
-  <script src="js/order-status.js?v=20260927-mp" defer></script>
+  <script src="js/order-status.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'compra_credito'): ?>
-  <script src="js/credit-checkout.js?v=20260929-credit-review" defer></script>
+  <script src="js/credit-checkout.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'motos'): ?>
   <script src="js/admin-motos.js?v=20261103-gallery-admin" defer></script>
 <?php endif; ?>
 <?php if ($pagina === 'clientes'): ?>
-  <script src="js/consulta-dni.js" defer></script>
+  <script src="js/consulta-dni.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
 </body>
 </html>

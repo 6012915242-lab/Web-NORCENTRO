@@ -1,0 +1,7 @@
+; Copia este archivo como database.ini y pon los datos de TU MySQL local.
+; database.ini está en .gitignore, así nadie pisa la configuración de otro al hacer pull.
+HOST=127.0.0.1
+PORT=3306
+NAME=norcentro_web
+USER=root
+PASS=

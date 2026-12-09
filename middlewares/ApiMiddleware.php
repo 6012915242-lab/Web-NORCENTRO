@@ -108,6 +108,51 @@ final class ApiMiddleware
         }
     }
 
+    /**
+     * Acepta solo peticiones hechas por el JavaScript del propio sitio (Fetch/AJAX).
+     *
+     * - Bloquea abrir el endpoint directamente en la barra del navegador (Sec-Fetch-Mode: navigate).
+     * - Bloquea peticiones que vienen de otros sitios (Sec-Fetch-Site / Origin distintos).
+     * - Exige la cabecera X-Requested-With: XMLHttpRequest, que envían los fetch del sitio
+     *   y que también debe enviar cualquier herramienta de prueba (Postman, Thunder Client).
+     */
+    public static function exigirPeticionDelSitio(): void
+    {
+        $modo = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_MODE'] ?? ''));
+        $destino = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_DEST'] ?? ''));
+        $sitio = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? ''));
+
+        if ($modo === 'navigate' || $destino === 'document') {
+            self::error(403, 'Este recurso es un servicio interno del sitio y no puede abrirse directamente.');
+        }
+        if ($sitio !== '' && $sitio !== 'same-origin') {
+            self::error(403, 'Solo se aceptan solicitudes desde el propio sitio.');
+        }
+        if (! self::origenPermitido()) {
+            self::error(403, 'Origen de la solicitud no permitido.');
+        }
+        if (strcasecmp((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) {
+            self::error(403, 'Solicitud no válida para este servicio.');
+        }
+    }
+
+    /** Si el navegador envía Origin, debe coincidir con el dominio del sitio. */
+    private static function origenPermitido(): bool
+    {
+        $origen = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+        if ($origen === '') {
+            return true;
+        }
+        $partes = parse_url($origen);
+        if (! is_array($partes) || empty($partes['host'])) {
+            return false;
+        }
+        $hostOrigen = strtolower($partes['host']).(isset($partes['port']) ? ':'.$partes['port'] : '');
+        $hostSitio = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+
+        return $hostSitio !== '' && hash_equals($hostSitio, $hostOrigen);
+    }
+
     /** Limita las solicitudes de la sesión durante una ventana de tiempo. */
     public static function limitarPeticiones(
         string $clave,
