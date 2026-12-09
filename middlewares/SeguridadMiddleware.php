@@ -9,6 +9,27 @@ use App\Configuracion\Herramientas;
 /** Inicializa la sesión y aplica saneamiento y CSRF de forma centralizada. */
 final class SeguridadMiddleware
 {
+    /**
+     * Reduce ataques de fuerza bruta repartidos entre varias cuentas desde una misma IP.
+     * El bloqueo individual de cuenta sigue siendo responsabilidad de AutenticacionServicio.
+     */
+    public static function limitarIntentosInicioSesion(string $direccionIp): void
+    {
+        $permitido = LimiteIp::consumir(
+            dirname(__DIR__).'/storage/rate-limit',
+            'inicio_sesion',
+            $direccionIp,
+            10,
+            15 * 60
+        );
+
+        if (! $permitido) {
+            throw new \DomainException(
+                'Demasiados intentos de inicio de sesión desde esta red. Intenta nuevamente en 15 minutos.'
+            );
+        }
+    }
+
     public static function inicializarEntornoSeguro(string $rutaSesion): void
     {
         if (! is_dir($rutaSesion)) {
