@@ -15,7 +15,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
   <link rel="stylesheet" href="css/listing.css?v=20261209-reporte-excel">
   <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
-  <link rel="stylesheet" href="css/cabecera.css?v=20261209-1">
+  <link rel="stylesheet" href="css/cabecera.css?v=20261209-2">
   <link rel="stylesheet" href="css/portada-movil.css?v=20261209-1">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/norcentro-emblema-32.png">
   <link rel="apple-touch-icon" href="img/brand/norcentro-emblema-192.png">
@@ -69,7 +69,7 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
   <div class="top-action">
     <?php if ($mostrarCarrito): ?>
       <button type="button" class="cart-trigger" id="cart-toggle" aria-haspopup="dialog" aria-label="Abrir carrito">
-        <svg class="nc-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <svg class="nc-icono" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
         <span class="nc-texto-carrito">Carrito</span>
         <span class="nc-contador" data-cart-count>0</span>
       </button>

@@ -153,13 +153,10 @@ html body .nc-header .cart-trigger:hover {
   border-color: rgba(255, 255, 255, 0.3);
 }
 html body .nc-header .nc-icono {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  /* Ícono "cart3" de Bootstrap Icons (licencia MIT), incrustado como SVG. */
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
 }
 html body .nc-header .nc-texto-carrito {
   display: inline;
