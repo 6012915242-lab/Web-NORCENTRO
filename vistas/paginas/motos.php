@@ -128,31 +128,52 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
           </header>
 
           <?php if (!empty($coloresEdicion)): ?>
-            <div class="moto-existing-colors">
-              <?php foreach ($coloresEdicion as $colorExistente): ?>
-                <article>
-                  <span
-                    class="moto-existing-swatch"
-                    style="--existing-color: <?= Herramientas::escaparHtml($colorExistente['codigo_hex']) ?>"
-                  ></span>
-                  <div>
-                    <strong><?= Herramientas::escaparHtml($colorExistente['nombre']) ?></strong>
-                    <small><?= count($colorExistente['imagenes']) ?> fotografía(s) guardada(s)</small>
-                    <div style="display:grid;gap:12px;margin-top:12px">
-                      <?php foreach ($colorExistente['imagenes'] as $posicion => $foto): ?>
-                        <label style="display:grid;gap:6px;min-width:0" data-replace-photo>
-                          <img src="<?= Herramientas::escaparHtml(Herramientas::rutaImagen($foto['ruta'])) ?>"
-                               alt="<?= Herramientas::escaparHtml($foto['texto_alt'] ?? '') ?>"
-                               style="width:140px;max-width:100%;height:100px;object-fit:contain" data-photo-preview>
-                          <strong>Vista <?= $posicion + 1 ?> — Cambiar imagen</strong>
+            <style>
+              .nc-edit-gallery {display:grid;gap:12px;margin-bottom:12px;min-width:0}
+              .nc-edit-gallery details {min-width:0;border:1px solid #e0e3e8;border-radius:12px;background:#fff;overflow:hidden}
+              .nc-edit-gallery summary {display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none}
+              .nc-edit-gallery summary::-webkit-details-marker {display:none}
+              .nc-edit-gallery summary::after {content:'▾';margin-left:auto;color:#c92836}
+              .nc-edit-gallery details:not([open]) summary::after {content:'▸'}
+              .nc-edit-gallery summary strong,.nc-edit-gallery summary small {display:block;white-space:normal}
+              .nc-edit-gallery summary small,.nc-edit-gallery .nc-photo-help {color:var(--muted,#68717c);font-size:12px}
+              .nc-edit-gallery .nc-photo-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px;padding:12px;border-top:1px solid #e0e3e8}
+              .nc-edit-gallery .nc-photo-card {display:grid;gap:8px;min-width:0;padding:10px;border:1px solid #e0e3e8;border-radius:10px;text-align:center;background:#fff}
+              .nc-edit-gallery .nc-photo-card img {display:block;width:100%;height:110px;object-fit:contain;background:#f7f8fa;border-radius:6px}
+              .nc-edit-gallery .nc-photo-card strong {white-space:normal;font-size:13px}
+              .nc-edit-gallery .nc-photo-button {position:relative;display:block;min-width:0;padding:10px 6px;border-radius:7px;background:#c92836;color:#fff;font-size:12px;font-weight:700;white-space:normal;cursor:pointer;overflow:hidden}
+              .nc-edit-gallery .nc-photo-button:hover {background:#a51e2b}
+              .nc-edit-gallery .nc-photo-button:focus-within {outline:2px solid #252525;outline-offset:2px}
+              .nc-edit-gallery .nc-photo-button input[type=file] {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
+              .nc-edit-gallery .nc-photo-help {display:block;padding:0 12px 12px}
+            </style>
+            <div class="nc-edit-gallery">
+              <?php foreach ($coloresEdicion as $indiceColor => $colorExistente): ?>
+                <details <?= $indiceColor === array_key_first($coloresEdicion) ? 'open' : '' ?>>
+                  <summary>
+                    <span class="moto-existing-swatch" style="--existing-color: <?= Herramientas::escaparHtml($colorExistente['codigo_hex']) ?>"></span>
+                    <span>
+                      <strong><?= Herramientas::escaparHtml($colorExistente['nombre']) ?></strong>
+                      <small><?= count($colorExistente['imagenes']) ?> fotografía(s) guardada(s)</small>
+                    </span>
+                  </summary>
+                  <div class="nc-photo-grid">
+                    <?php foreach ($colorExistente['imagenes'] as $posicion => $foto): ?>
+                      <div class="nc-photo-card" data-replace-photo>
+                        <img src="<?= Herramientas::escaparHtml(Herramientas::rutaImagen($foto['ruta'])) ?>"
+                             alt="<?= Herramientas::escaparHtml($foto['texto_alt'] ?? '') ?>" data-photo-preview>
+                        <strong>Vista <?= $posicion + 1 ?></strong>
+                        <label class="nc-photo-button">
+                          Cambiar imagen
                           <input type="file" name="reemplazar_imagen[<?= (int) $foto['id'] ?>]"
+                                 aria-label="Cambiar imagen de vista <?= $posicion + 1 ?>"
                                  accept="image/jpeg,image/png,image/webp" data-photo-replacement>
-                          <small>JPG, PNG o WEBP. Máximo 5 MB.</small>
                         </label>
-                      <?php endforeach; ?>
-                    </div>
+                      </div>
+                    <?php endforeach; ?>
                   </div>
-                </article>
+                  <small class="nc-photo-help">JPG, PNG o WEBP. Máximo 5 MB por fotografía.</small>
+                </details>
               <?php endforeach; ?>
             </div>
             <p class="moto-gallery-help">
