@@ -1,0 +1,82 @@
+/* Pantalla de carga */
+.pantalla-carga {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #17191d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.pantalla-carga[hidden] {
+    display: none;
+}
+
+.contenido-carga {
+    text-align: center;
+    color: white;
+}
+
+.contenido-carga img {
+    width: 180px;
+    max-width: 70vw;
+    height: auto;
+    margin-bottom: 25px;
+}
+
+.circulo-carga {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #ffffff30;
+    border-top-color: #e53935;
+    border-radius: 50%;
+    margin: 0 auto;
+    animation: girar 0.8s linear infinite;
+}
+
+.contenido-carga p {
+    font-size: 14px;
+    margin-top: 15px;
+    color: #ddd;
+}
+
+.pantalla-carga.ocultar {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes girar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 767px) {
+    .contenido-carga img {
+        width: 150px;
+    }
+
+    .circulo-carga {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circulo-carga {
+        animation: none;
+    }
+
+    .pantalla-carga {
+        transition: none;
+    }
+}
