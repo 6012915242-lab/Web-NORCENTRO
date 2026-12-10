@@ -1,4 +1,13 @@
 // Menú desplegable (hamburguesa) de la cabecera en tablet y móvil.
+// En la barra deslizable del panel, deja visible la sección activa.
+(() => {
+  const activo = document.querySelector(".app-shell > .sidebar > a.active");
+  const barra = activo?.parentElement;
+  if (barra && barra.scrollWidth > barra.clientWidth) {
+    barra.scrollLeft = activo.offsetLeft - (barra.clientWidth - activo.offsetWidth) / 2;
+  }
+})();
+
 (() => {
   const cabecera = document.querySelector("[data-nc-header]");
   const boton = cabecera?.querySelector("[data-nc-menu-boton]");
