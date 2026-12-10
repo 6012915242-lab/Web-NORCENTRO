@@ -8,7 +8,10 @@ use App\Configuracion\Herramientas;
         <h1>Inventario</h1>
         <p>Registra cada unidad por su código de serie y consulta su estado actual.</p>
     </div>
-    <span class="inventory-total"><?= count($elementos) ?> unidades mostradas</span>
+    <div class="page-head-actions">
+        <span class="inventory-total"><?= count($elementos) ?> unidades mostradas</span>
+        <a class="button subtle" href="index.php?page=inventario&amp;exportar=excel&amp;inventario_q=<?= rawurlencode($busquedaInventario) ?>&amp;estado_inventario=<?= rawurlencode($estadoInventario) ?>">Exportar inventario (Excel/CSV)</a>
+    </div>
 </div>
 
 <?php if ($usuarioPuede('inventario.gestionar')): ?>

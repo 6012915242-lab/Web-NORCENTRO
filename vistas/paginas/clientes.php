@@ -9,6 +9,9 @@ $puedeDesactivarCliente = $usuarioPuede('clientes.desactivar');
         <h1>Clientes</h1>
         <p>Registra y consulta datos para el seguimiento de ventas.</p>
     </div>
+    <div class="page-head-actions">
+        <a class="button subtle" href="index.php?page=clientes&amp;exportar=excel&amp;q=<?= rawurlencode($busquedaClientes) ?>">Exportar clientes (Excel/CSV)</a>
+    </div>
 </div>
 <?php if ($continuarVenta): ?>
     <div class="notice info">
