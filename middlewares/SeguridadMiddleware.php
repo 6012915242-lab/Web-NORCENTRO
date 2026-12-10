@@ -73,10 +73,29 @@ final class SeguridadMiddleware
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: strict-origin-when-cross-origin');
         header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-        header("Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
+
+        // Lista explícita de fuentes: limita scripts, datos y marcos incluso si una vista cambia en el futuro.
+        // Se conserva unsafe-inline solo para variables de estilo generadas por vistas (colores y gráficos).
+        $directivasCsp = [
+            "default-src 'self'",
+            "script-src 'self'",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+            "font-src 'self' data: https://fonts.gstatic.com",
+            "img-src 'self' data:",
+            "connect-src 'self'",
+            "frame-src https://maps.google.com https://www.google.com",
+            "media-src 'self'",
+            "manifest-src 'self'",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "frame-ancestors 'none'",
+        ];
         if (self::esConexionHttps()) {
+            $directivasCsp[] = 'upgrade-insecure-requests';
             header('Strict-Transport-Security: max-age=31536000');
         }
+        header('Content-Security-Policy: '.implode('; ', $directivasCsp));
         header_remove('X-Powered-By');
     }
 
