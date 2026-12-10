@@ -181,6 +181,18 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
             </p>
           <?php endif; ?>
 
+          <style>
+            .nc-new-photos {display:grid;gap:10px;min-width:0;grid-column:1/-1}
+            .nc-new-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:10px}
+            .nc-new-slot {min-width:0;display:grid;gap:8px;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fff}
+            .nc-new-slot img,.nc-new-placeholder {width:100%;height:100px;object-fit:contain;background:#f6f6f6;border-radius:6px}
+            .nc-new-placeholder {display:grid;place-items:center;font-size:12px;color:#68717c}
+            .nc-new-slot [hidden] {display:none!important}
+            .nc-new-slot label {position:relative;display:block;background:#c92836;color:white;border-radius:7px;padding:10px 5px;text-align:center;font-size:12px;cursor:pointer;overflow:hidden}
+            .nc-new-slot input[type=file] {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+            .nc-new-slot label:focus-within {outline:2px solid #222}
+            .nc-new-slot button {font-size:12px;cursor:pointer}
+          </style>
           <div class="moto-color-groups" data-color-groups>
             <fieldset class="moto-color-upload" data-color-group>
               <legend>Color 1</legend>
@@ -199,17 +211,13 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
                   <input name="colores[0][codigo_hex]" type="color" value="#c92836">
                 </label>
               </div>
-              <label class="moto-angle-files">
-                Tomas de este color
-                <input
-                  type="file"
-                  name="imagenes_color[0][]"
-                  accept="image/jpeg,image/png,image/webp"
-                  multiple
-                  <?= !$editMoto ? 'required' : '' ?>
-                >
+              <div class="nc-new-photos">
+                <strong>Tomas de este color</strong>
+                <div class="nc-new-grid" data-new-photos></div>
+                <button type="button" class="button subtle" data-add-photo>+ Agregar otra imagen</button>
                 <small data-file-count>Selecciona entre 1 y 10 fotografías.</small>
-              </label>
+                <small>JPG, PNG o WEBP. Máximo 5 MB por imagen.</small>
+              </div>
               <button class="moto-remove-color" type="button" data-remove-color hidden>
                 Quitar este color
               </button>
@@ -295,7 +303,6 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
                     </form>
                   </div>
                 </td>
-                
               <?php endif; ?>
             </tr>
           <?php endforeach; ?>
@@ -307,4 +314,4 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
       </table>
     </div>
   </section>
-</div>  
+</div>
