@@ -295,6 +295,7 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
                     </form>
                   </div>
                 </td>
+                
               <?php endif; ?>
             </tr>
           <?php endforeach; ?>
@@ -306,4 +307,4 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
       </table>
     </div>
   </section>
-</div>
+</div>  
