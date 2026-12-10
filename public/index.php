@@ -43,7 +43,8 @@ foreach ($_GET as $valorConsulta) {
 }
 
 // Solo se aceptan nombres de página con letras minúsculas y guion bajo.
-$pagina = preg_replace('/[^a-z_]/', '', (string) ($_GET['page'] ?? 'inicio')) ?: 'inicio';
+$pagina = (string) ($_GET['page'] ?? 'inicio');
+
 $paginasPublicas = [
     'inicio',
     'catalogo',
@@ -55,6 +56,33 @@ $paginasPublicas = [
     'compra',
     'compra_credito',
 ];
+
+$paginasPrivadas = [
+    'dashboard',
+    'usuarios',
+    'motos',
+    'clientes',
+    'inventario',
+    'ventas',
+    'creditos',
+    'cambiar_clave',
+    'acceso_denegado',
+];
+
+$paginasPermitidas = array_merge(
+    $paginasPublicas,
+    $paginasPrivadas
+);
+
+// Comprobar que la página solicitada existe.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' ||
+    $_SERVER['REQUEST_METHOD'] === 'HEAD') {
+
+    if (!in_array($pagina, $paginasPermitidas, true)) {
+        require __DIR__ . '/404.php';
+        exit;
+    }
+}
 
 // Valores por defecto para que la vista funcione incluso si la BD no responde.
 $usuarioActual = $_SESSION['user'] ?? null;

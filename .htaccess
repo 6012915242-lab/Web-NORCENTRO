@@ -1,22 +1,21 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # La raíz del proyecto redirige a public/, donde está el Front Controller.
+    # Redirigir a la carpeta public.
     RewriteRule ^$ %{REQUEST_URI}public/ [R=302,L]
 
-    # Archivos ocultos (.git, .gitignore, .htaccess...) nunca se sirven.
+    # Bloquear archivos ocultos.
     RewriteRule (?:^|/)\. - [F,L]
 
-    # Las capas internas solo se cargan desde PHP; el navegador no puede abrirlas.
+    # Proteger las carpetas internas.
     RewriteRule ^(?:acceso_datos|configuracion|controladores|docs|middlewares|migraciones|modelos|nucleo|scripts|servicios|storage|vistas)(?:/|$) - [F,NC,L]
+
     RewriteRule ^autoload\.php$ - [F,NC,L]
 
-    # Laravel solo debe servir archivos desde su carpeta public.
+    # Proteger los archivos internos de Laravel.
     RewriteRule ^backend-laravel/(?!public(?:/|$)) - [F,NC,L]
 </IfModule>
 
 <Files "gemini.ini">
     Require all denied
 </Files>
-
-ErrorDocument 404 /Web-NORCENTRO/public/404.php
