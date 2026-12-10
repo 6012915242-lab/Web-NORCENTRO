@@ -1,0 +1,111 @@
+/*
+ * Panel interno en tablet pequeña y celular:
+ * el menú lateral se convierte en una barra horizontal deslizable en todas las secciones
+ * (antes solo el Dashboard la tenía; las demás mostraban una cuadrícula de botones).
+ * También agrega la franja "Volver a mi panel" cuando el personal navega por las páginas públicas.
+ */
+@media (max-width: 767px) {
+  html body .app-shell > .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    background: #fff;
+    border-right: 0;
+    border-bottom: 1px solid #e7eaf0;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body .app-shell > .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  html body .app-shell > .sidebar > a {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    scroll-snap-align: start;
+    text-align: left;
+    white-space: nowrap;
+  }
+  html body .app-shell > .sidebar > a > span:not(.side-icon) {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  html body .app-shell > .sidebar > a .side-icon {
+    width: 20px;
+    height: 20px;
+  }
+  html body .app-shell > .sidebar > a.active {
+    background: #fff0f1;
+    color: var(--red, #e21a18);
+    font-weight: 700;
+  }
+  html body .app-shell > .sidebar > a .sidebar-count {
+    position: static;
+    min-width: 20px;
+    height: 20px;
+    margin-left: 2px;
+    font-size: 11px;
+  }
+  html body .app-shell > .sidebar .side-label,
+  html body .app-shell > .sidebar .side-foot,
+  html body .app-shell > .sidebar .smart-brand {
+    display: none;
+  }
+}
+
+/* Franja para volver al panel desde Inicio, Catálogo, Ofertas, etc. (el escritorio ya tiene "Panel" en la cabecera). */
+html body .nc-volver-panel {
+  display: none;
+}
+@media (max-width: 1023px) {
+  html body .nc-volver-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px clamp(12px, 3vw, 24px);
+    background: #fff0f1;
+    border-bottom: 1px solid #f4c3c8;
+    color: #7e1420;
+    font-size: 13px;
+  }
+  html body .nc-volver-panel a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #e21a18;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  html body.page-inicio .nc-volver-panel {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 35;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body.page-inicio .nc-volver-panel {
+    top: 72px;
+  }
+}

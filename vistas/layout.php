@@ -19,6 +19,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/portada-movil.css?v=20261209-3">
   <link rel="stylesheet" href="css/pie.css?v=20261209-3">
   <link rel="stylesheet" href="css/pie-pagina.css?v=20261209-3">
+  <link rel="stylesheet" href="css/panel-movil.css?v=20261209-1">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/norcentro-emblema-32.png">
   <link rel="apple-touch-icon" href="img/brand/norcentro-emblema-192.png">
   <?php if ($pagina === 'catalogo'): ?>
@@ -126,6 +127,17 @@ $paginasSinPanelLateral = [
     'compra_credito',
     'acceso_denegado',
 ];
+// Quien gestiona ofertas las administra desde esa misma página: se muestra dentro del panel.
+if ($usuarioActual && $usuarioPuede('ofertas.gestionar')) {
+    $paginasSinPanelLateral = array_values(array_diff($paginasSinPanelLateral, ['ofertas']));
+}
+if ($usuarioActual && in_array($pagina, $paginasSinPanelLateral, true) && $pagina !== 'login'): ?>
+<div class="nc-volver-panel">
+  <span>Sesión de <?= Herramientas::escaparHtml($usuarioActual['nombre']) ?></span>
+  <a href="index.php?page=dashboard"><span aria-hidden="true">←</span> Volver a mi panel</a>
+</div>
+<?php endif; ?>
+<?php
 if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
 <div class="app-shell<?= $pagina === 'dashboard' && isset($analitica) ? ' smart-shell' : '' ?>">
   <aside class="sidebar">
@@ -250,7 +262,7 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
   <script src="js/asistente.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
 <script src="js/app.js?v=20261209-privacidad" defer></script>
-<script src="js/cabecera.js?v=20261209-1" defer></script>
+<script src="js/cabecera.js?v=20261209-2" defer></script>
 <script src="js/cart.js?v=20261209-seguridad-api" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
   <script src="js/busqueda-catalogo.js?v=20261209-seguridad-api" defer></script>
