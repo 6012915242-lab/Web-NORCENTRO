@@ -41,6 +41,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/contador-caracteres.css?v=1">
   <link rel="stylesheet" href="css/confirmacion.css?v=1">
   <link rel="stylesheet" href="css/conexion.css?v=1">
+  <link rel="stylesheet" href="css/migas-pan.css?v=1">
 </head>
 
 <body class="page-<?= Herramientas::escaparHtml($pagina) ?><?= $mensajeError ? ' page-error' : '' ?>">
@@ -513,16 +514,22 @@ if ($mostrarCarrito) {
       </aside>
 
       <main class="workspace">
-        <?php require $vista; ?>
-      </main>
 
-    </div>
-
-  <?php else: ?>
+    <?php require __DIR__ . '/migas-pan.php'; ?>
 
     <?php require $vista; ?>
 
-  <?php endif; ?>
+</main>
+
+    </div>
+
+<?php else: ?>
+
+    <?php require __DIR__ . '/migas-pan.php'; ?>
+
+    <?php require $vista; ?>
+
+<?php endif; ?>
 
 <?php endif; ?>
 
