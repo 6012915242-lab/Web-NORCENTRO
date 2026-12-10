@@ -103,9 +103,18 @@ final class SeguridadMiddleware
     public static function esConexionHttps(): bool
     {
         $https = strtolower((string) ($_SERVER['HTTPS'] ?? ''));
-        $protocoloProxy = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
+        if ($https !== '' && $https !== 'off' && $https !== '0') {
+            return true;
+        }
 
-        return ($https !== '' && $https !== 'off') || $protocoloProxy === 'https';
+        $ipRemota = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+        $configurados = (string) (getenv('NORCENTRO_TRUSTED_PROXIES') ?: '');
+        $proxies = array_filter(array_map('trim', explode(',', $configurados)));
+        $protocoloProxy = strtolower(trim((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')));
+
+        return filter_var($ipRemota, FILTER_VALIDATE_IP) !== false
+            && in_array($ipRemota, $proxies, true)
+            && $protocoloProxy === 'https';
     }
 
     public static function sanearArregloEntrada(array $entrada): array

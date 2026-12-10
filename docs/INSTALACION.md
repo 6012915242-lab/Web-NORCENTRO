@@ -75,3 +75,7 @@ Complementa la sección de instalación del `README.md`.
 | El reporte se descarga como CSV | La extensión `zip` de PHP no está activa | Activar `extension=zip` |
 | No se suben fotos de motos | Sin permiso de escritura en `public/img/motos/uploads/` | Ajustar permisos de la carpeta |
 | Se cierra la sesión o falla el inicio de sesión | `storage/sessions/` sin permiso de escritura | Dar permiso de escritura a la carpeta |
+
+### HTTPS detrás de un proxy
+
+Por defecto, el sistema solo reconoce HTTPS informado por el servidor web. Si se usa un proxy inverso, configura `NORCENTRO_TRUSTED_PROXIES` con las direcciones IP exactas de los proxies confiables, separadas por comas. Solo esas direcciones pueden aportar `X-Forwarded-Proto: https`. No incluyas direcciones públicas de clientes. Comprueba la configuración de red antes de activarla.
