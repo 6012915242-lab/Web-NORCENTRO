@@ -2,8 +2,9 @@
 
 ?>
 <aside class="asistente" aria-label="Asistente Norcentro">
-  <button class="asistente-abrir" type="button" aria-expanded="false" aria-controls="asistente-panel">
-    ¿Necesitas ayuda?
+  <button class="asistente-abrir" type="button" aria-expanded="false" aria-controls="asistente-panel" aria-label="¿Necesitas ayuda? Abrir el asistente virtual">
+    <svg class="asistente-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v2.5"/><circle cx="12" cy="2.6" r="1.3" fill="currentColor" stroke="none"/><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M2 11v4M22 11v4"/><circle cx="9" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M9.5 15.8h5"/></svg>
+    <span class="asistente-texto">¿Necesitas ayuda?</span>
   </button>
   <section id="asistente-panel" class="asistente-panel" aria-label="Chat de ayuda" hidden>
     <header class="asistente-cabecera">

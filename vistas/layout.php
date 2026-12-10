@@ -17,6 +17,8 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
   <link rel="stylesheet" href="css/cabecera.css?v=20261209-2">
   <link rel="stylesheet" href="css/portada-movil.css?v=20261209-3">
+  <link rel="stylesheet" href="css/pie.css?v=20261209-3">
+  <link rel="stylesheet" href="css/pie-pagina.css?v=20261209-3">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/norcentro-emblema-32.png">
   <link rel="apple-touch-icon" href="img/brand/norcentro-emblema-192.png">
   <?php if ($pagina === 'catalogo'): ?>
@@ -210,10 +212,38 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
   <?php require $vista; ?>
 <?php endif; ?>
 <?php endif; ?>
-<footer class="footer">
-  <span>Norcentro S.A.C.</span>
-  <span>Precios y disponibilidad sujetos a confirmación.</span>
-  <a href="index.php?page=privacidad">Privacidad de datos</a>
+<?php $pieCompleto = !($usuarioActual && !in_array($pagina, $paginasSinPanelLateral ?? [], true)); ?>
+<footer class="footer nc-pie<?= $pieCompleto ? '' : ' nc-pie-compacto' ?>">
+  <?php if ($pieCompleto): ?>
+    <div class="nc-pie-contenido">
+      <div class="nc-pie-marca">
+        <a href="index.php?page=inicio" aria-label="NORCENTRO, ir al inicio">
+          <img src="img/brand/norcentro-emblema-96.png" alt="" width="48" height="48">
+          <span>NORCENTRO<small>El poder en movimiento</small></span>
+        </a>
+        <p>Motos Bajaj, Yamaha, Suzuki y KTM en Bagua, con asesoría personalizada y opciones de crédito.</p>
+      </div>
+      <nav class="nc-pie-columna" aria-label="Enlaces del pie de página">
+        <h2>Explora</h2>
+        <a href="index.php?page=catalogo">Catálogo</a>
+        <a href="index.php?page=ofertas">Ofertas</a>
+        <a href="index.php?page=contacto">Contacto</a>
+        <a href="index.php?page=privacidad">Privacidad de datos</a>
+      </nav>
+      <div class="nc-pie-columna">
+        <h2>Contáctanos</h2>
+        <span>Jr. Héroes del Cenepa 1499, Bagua, Amazonas</span>
+        <a href="https://wa.me/51900286035" target="_blank" rel="noopener">WhatsApp: +51 900 286 035</a>
+        <a href="mailto:ventas@norcentro.com">ventas@norcentro.com</a>
+        <span>Lun a Sáb · 9:00 - 19:00</span>
+      </div>
+    </div>
+  <?php endif; ?>
+  <div class="nc-pie-legal">
+    <span>© <?= date('Y') ?> Norcentro S.A.C.</span>
+    <span>Precios y disponibilidad sujetos a confirmación.</span>
+    <?php if (!$pieCompleto): ?><a href="index.php?page=privacidad">Privacidad de datos</a><?php endif; ?>
+  </div>
 </footer>
 <?php if (in_array($pagina, ['inicio', 'catalogo', 'ofertas', 'contacto', 'moto'], true)): ?>
   <?php require __DIR__ . '/asistente.php'; ?>
