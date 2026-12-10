@@ -114,8 +114,8 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
           <?= Herramientas::campoCsrf() ?>
 
           <input type="hidden"
-                 name="action"
-                 value="cerrar_sesion">
+                name="action"
+                value="cerrar_sesion">
 
           <button type="submit" class="link-button">
             Cerrar sesión

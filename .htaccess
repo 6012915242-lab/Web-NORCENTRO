@@ -18,3 +18,5 @@
 <Files "gemini.ini">
     Require all denied
 </Files>
+
+ErrorDocument 404 /Web-NORCENTRO/public/404.php
