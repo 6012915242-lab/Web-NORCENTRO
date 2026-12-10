@@ -15,11 +15,11 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
   <link rel="stylesheet" href="css/listing.css?v=20261209-reporte-excel">
   <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
-  <link rel="stylesheet" href="css/cabecera.css?v=20261209-2">
+  <link rel="stylesheet" href="css/cabecera.css?v=20261209-3">
   <link rel="stylesheet" href="css/portada-movil.css?v=20261209-3">
   <link rel="stylesheet" href="css/pie.css?v=20261209-3">
   <link rel="stylesheet" href="css/pie-pagina.css?v=20261209-3">
-  <link rel="stylesheet" href="css/panel-movil.css?v=20261209-1">
+  <link rel="stylesheet" href="css/panel-movil.css?v=20261209-2">
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/norcentro-emblema-32.png">
   <link rel="apple-touch-icon" href="img/brand/norcentro-emblema-192.png">
   <?php if ($pagina === 'catalogo'): ?>
@@ -59,6 +59,7 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
           <small><?= Herramientas::escaparHtml($usuarioActual['rol']) ?></small>
         </span>
         <a href="index.php?page=dashboard">Ir al panel</a>
+        <a href="index.php?page=cambiar_clave">Cambiar mi contraseña</a>
         <form method="post" class="inline-form">
           <?= Herramientas::campoCsrf() ?>
           <input type="hidden" name="action" value="cerrar_sesion">
@@ -79,10 +80,10 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
     <?php endif; ?>
     <?php if ($usuarioActual): ?>
       <a class="nc-escritorio" href="index.php?page=dashboard">Panel</a>
-      <span class="user-chip nc-escritorio">
+      <a class="user-chip nc-escritorio" href="index.php?page=cambiar_clave" title="Cambiar mi contraseña">
         <?= Herramientas::escaparHtml($usuarioActual['nombre']) ?> ·
         <?= Herramientas::escaparHtml($usuarioActual['rol']) ?>
-      </span>
+      </a>
       <form method="post" class="inline-form nc-escritorio">
         <?= Herramientas::campoCsrf() ?>
         <input type="hidden" name="action" value="cerrar_sesion">
@@ -150,9 +151,6 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
         <rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
         <rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/>
       </svg></span><span><?= isset($analitica) ? 'Dashboard inteligente' : 'Mi panel' ?></span>
-    </a>
-    <a href="index.php?page=cambiar_clave" class="<?= $pagina === 'cambiar_clave' ? 'active' : '' ?>">
-      <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span>Mi contraseña</span>
     </a>
     <?php if ($usuarioPuede('usuarios.gestionar')): ?>
       <a href="index.php?page=usuarios" class="<?= $pagina === 'usuarios' ? 'active' : '' ?>">
