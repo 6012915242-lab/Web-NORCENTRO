@@ -13,6 +13,10 @@ y las cabeceras de seguridad del sitio. Los errores usan el formato `{"ok": fals
 | `exigirOperacionAutenticada()` | Exige sesión válida y permiso RBAC del rol antes de una operación sensible | 401 / 403 |
 | `limitarPeticiones()` | Límite por sesión y por IP (`LimiteIp`) | 429 + `Retry-After` |
 
+La política CSP del sitio usa `default-src 'self'` y restringe scripts, conexiones y recursos a los orígenes
+necesarios. Solo permite Google Fonts para estilos/fuentes y Google Maps para el iframe de contacto; no permite
+plugins, marcos del sitio en terceros ni scripts inline.
+
 El webhook de Mercado Pago no usa `exigirPeticionDelSitio()` porque lo llama el servidor de Mercado Pago;
 en su lugar valida la firma HMAC (`x-signature`).
 
