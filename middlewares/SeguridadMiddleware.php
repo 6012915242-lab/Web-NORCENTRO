@@ -30,6 +30,15 @@ final class SeguridadMiddleware
         }
     }
 
+    /**
+     * Un inicio de sesión correcto no cuenta para el límite por IP: así un aula o una oficina
+     * que comparten la misma red no se bloquea por entrar varias veces. Los intentos fallidos sí cuentan.
+     */
+    public static function registrarInicioSesionCorrecto(string $direccionIp): void
+    {
+        LimiteIp::devolver(dirname(__DIR__).'/storage/rate-limit', 'inicio_sesion', $direccionIp);
+    }
+
     public static function inicializarEntornoSeguro(string $rutaSesion): void
     {
         if (! is_dir($rutaSesion)) {

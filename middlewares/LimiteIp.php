@@ -50,4 +50,35 @@ final class LimiteIp
             fclose($recurso);
         }
     }
+
+    /** Quita el registro más reciente; se usa cuando la solicitud terminó bien y no debe contar. */
+    public static function devolver(string $directorio, string $clave, string $ip): void
+    {
+        if (! filter_var($ip, FILTER_VALIDATE_IP)) {
+            return;
+        }
+        $archivo = $directorio.'/'.hash('sha256', $clave.'|'.$ip).'.json';
+        $recurso = @fopen($archivo, 'c+');
+        if ($recurso === false) {
+            return;
+        }
+        if (! flock($recurso, LOCK_EX)) {
+            fclose($recurso);
+
+            return;
+        }
+
+        try {
+            $datos = json_decode(stream_get_contents($recurso) ?: '[]', true);
+            $tiempos = is_array($datos) ? array_values(array_filter($datos, 'is_int')) : [];
+            array_pop($tiempos);
+            rewind($recurso);
+            ftruncate($recurso, 0);
+            fwrite($recurso, json_encode($tiempos));
+            fflush($recurso);
+        } finally {
+            flock($recurso, LOCK_UN);
+            fclose($recurso);
+        }
+    }
 }

@@ -410,3 +410,17 @@ html body.page-inicio .nc-header .top-action > a {
     display: none;
   }
 }
+
+/* El nombre del usuario en escritorio lleva a "Cambiar mi contraseña". */
+html body .nc-header .top-action > a.user-chip {
+  color: #c8cbd2;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+html body .nc-header .top-action > a.user-chip:hover,
+html body .nc-header .top-action > a.user-chip:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

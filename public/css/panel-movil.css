@@ -109,3 +109,36 @@ html body .nc-volver-panel {
     top: 72px;
   }
 }
+
+/* Contador de solicitudes (por ejemplo, en "Créditos y cuotas"): número centrado en el círculo. */
+html body .sidebar > a .sidebar-count {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Inventario: con el menú lateral visible (768–1023 px) los filtros no caben en una fila. */
+@media (max-width: 1023px) {
+  html body .inventory-filter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  html body .inventory-filter-search,
+  html body .inventory-filter-actions {
+    grid-column: 1 / -1;
+  }
+  html body .inventory-filter-actions {
+    flex-wrap: wrap;
+  }
+}

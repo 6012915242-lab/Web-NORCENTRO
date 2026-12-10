@@ -39,6 +39,8 @@ final class SesionControlador
                 (string) ($_SERVER['REMOTE_ADDR'] ?? '')
             );
 
+            SeguridadMiddleware::registrarInicioSesionCorrecto((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+
             /** Cambia el identificador para proteger la nueva sesión. */
             session_regenerate_id(true);
             $this->sesionDAO->registrar($usuario->id, session_id());
