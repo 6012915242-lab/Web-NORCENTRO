@@ -151,6 +151,17 @@
 .offer-admin {
   margin-top: 42px;
 }
+.offer-stock {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
+  border: 1px solid #dce3ea;
+  border-radius: 10px;
+  background: #f6f8fa;
+  color: #263344;
+}
+.offer-stock strong { color: #17202d; }
+.offer-stock small { color: #66758a; }
 .comprobante-venta {
   margin-bottom: 20px;
   max-width: 800px;

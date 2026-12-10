@@ -15,7 +15,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/asistente.css?v=20261208-movil">
   <link rel="stylesheet" href="css/mejoras-compra.css?v=1">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
-  <link rel="stylesheet" href="css/listing.css?v=20261209-reporte-excel">
+  <link rel="stylesheet" href="css/listing.css?v=20261209-stock-ofertas">
   <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
   <link rel="stylesheet" href="css/cabecera.css?v=20261209-3">
   <link rel="stylesheet" href="css/portada-movil.css?v=20261209-3">
@@ -497,7 +497,7 @@ $pieCompleto = !($usuarioActual && !in_array(
 
 <?php endif; ?>
 
-<script src="js/app.js?v=20261209-privacidad" defer></script>
+<script src="js/app.js?v=20261209-stock-ofertas" defer></script>
 <script src="js/cabecera.js?v=20261209-2" defer></script>
 <script src="js/cart.js?v=20261209-seguridad-api" defer></script>
 

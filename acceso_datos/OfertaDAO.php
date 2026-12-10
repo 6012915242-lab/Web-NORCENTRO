@@ -47,7 +47,9 @@ final class OfertaDAO extends ModeloBaseORM
     public function listar(): array
     {
         $sql = '
-            SELECT o.*, m.modelo, m.imagen, ma.nombre AS marca
+            SELECT o.*, m.modelo, m.imagen, ma.nombre AS marca,
+                   (SELECT COUNT(*) FROM unidades_moto u
+                    WHERE u.moto_id = m.id AND u.estado = \'Disponible\') AS disponibles
             FROM ofertas o
             JOIN motos m ON m.id = o.moto_id
             JOIN marcas ma ON ma.id = m.marca_id

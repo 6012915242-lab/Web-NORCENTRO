@@ -114,12 +114,17 @@ use App\Configuracion\Herramientas;
                     <select id="modelo-oferta" name="moto_id" required>
                         <option value="">Seleccionar modelo</option>
                         <?php foreach ($motosOferta as $moto): ?>
-                            <option value="<?= (int) $moto['id'] ?>" data-precio="<?= Herramientas::escaparHtml($moto['precio']) ?>" <?= $ofertaEditada && (int) $ofertaEditada['moto_id'] === (int) $moto['id'] ? 'selected' : '' ?>>
-                                <?= Herramientas::escaparHtml($moto['marca'] . ' ' . $moto['modelo']) ?>
+                            <option value="<?= (int) $moto['id'] ?>" data-precio="<?= Herramientas::escaparHtml($moto['precio']) ?>" data-stock="<?= (int) $moto['disponibles'] ?>" <?= $ofertaEditada && (int) $ofertaEditada['moto_id'] === (int) $moto['id'] ? 'selected' : '' ?>>
+                                <?= Herramientas::escaparHtml($moto['marca'] . ' ' . $moto['modelo']) ?> · <?= (int) $moto['disponibles'] ?> disponible(s)
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </label>
+                <div class="offer-stock full" data-stock-oferta role="status" aria-live="polite">
+                    <strong>Stock del modelo</strong>
+                    <span>Selecciona una motocicleta para consultar su disponibilidad.</span>
+                    <small>Es el stock disponible en inventario; no reserva unidades para la promoción.</small>
+                </div>
                 <label>Título<input name="titulo" required maxlength="100" value="<?= Herramientas::escaparHtml($ofertaEditada['titulo'] ?? '') ?>" placeholder="Promoción especial"></label>
                 <label>Precio normal (S/)<input type="number" min="0.01" step="0.01" name="precio_normal" value="<?= Herramientas::escaparHtml($ofertaEditada['precio_normal'] ?? '') ?>" required></label>
                 <label>Precio de oferta (S/)<input type="number" min="0.01" step="0.01" name="precio_oferta" value="<?= Herramientas::escaparHtml($ofertaEditada['precio_oferta'] ?? '') ?>" required></label>
@@ -140,6 +145,7 @@ use App\Configuracion\Herramientas;
                         <tr>
                             <th>Oferta</th>
                             <th>Vigencia</th>
+                            <th>Stock disponible</th>
                             <th>Estado</th>
                             <th></th>
                         </tr>
@@ -152,6 +158,7 @@ use App\Configuracion\Herramientas;
                                     <?= date('d/m/Y', strtotime($ofertaLista['fecha_inicio'])) ?> –
                                     <?= date('d/m/Y', strtotime($ofertaLista['fecha_fin'])) ?>
                                 </td>
+                                <td><?= (int) $ofertaLista['disponibles'] ?> unidad(es)</td>
                                 <td><?= Herramientas::escaparHtml($ofertaLista['estado']) ?></td>
                                 <td>
                                     <?php if ($ofertaLista['estado'] === 'Activa'): ?>

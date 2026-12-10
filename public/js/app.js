@@ -45,6 +45,19 @@
     const precioNormal = formularioOferta.querySelector('[name="precio_normal"]');
     const precioOferta = formularioOferta.querySelector('[name="precio_oferta"]');
     const resumen = formularioOferta.querySelector('[data-resumen-oferta]');
+    const stock = formularioOferta.querySelector('[data-stock-oferta] span');
+    const actualizarStock = () => {
+      if (!stock) return;
+      const seleccion = moto.selectedOptions[0];
+      if (!moto.value || !seleccion) {
+        stock.textContent = 'Selecciona una motocicleta para consultar su disponibilidad.';
+        return;
+      }
+      const cantidad = Number(seleccion.dataset.stock);
+      stock.textContent = cantidad === 0
+        ? 'Sin unidades disponibles en inventario.'
+        : `${cantidad} ${cantidad === 1 ? 'unidad disponible' : 'unidades disponibles'} en inventario.`;
+    };
 
     const actualizarDescuento = () => {
       const normal = Number(precioNormal.value);
@@ -61,11 +74,13 @@
 
     moto.addEventListener('change', () => {
       precioNormal.value = moto.selectedOptions[0]?.dataset.precio || '';
+      actualizarStock();
       actualizarDescuento();
     });
     precioNormal.addEventListener('input', actualizarDescuento);
     precioOferta.addEventListener('input', actualizarDescuento);
     actualizarDescuento();
+    actualizarStock();
   }
 
   const unit = document.querySelector("#unit-select");
