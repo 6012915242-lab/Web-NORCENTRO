@@ -22,6 +22,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/pie.css?v=20261209-3">
   <link rel="stylesheet" href="css/pie-pagina.css?v=20261209-3">
   <link rel="stylesheet" href="css/panel-movil.css?v=20261209-2">
+  
 
   <link rel="icon" type="image/png" sizes="32x32" href="img/brand/norcentro-emblema-32.png">
   <link rel="apple-touch-icon" href="img/brand/norcentro-emblema-192.png">
@@ -38,6 +39,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/volver-arriba.css?v=1">
   <link rel="stylesheet" href="css/cargando.css?v=1">
   <link rel="stylesheet" href="css/seguridad-clave.css?v=1">
+  <link rel="stylesheet" href="css/contador-caracteres.css?v=1">
 </head>
 
 <body class="page-<?= Herramientas::escaparHtml($pagina) ?><?= $mensajeError ? ' page-error' : '' ?>">
@@ -536,6 +538,7 @@ $pieCompleto = !($usuarioActual && !in_array(
 
 <script src="js/volver-arriba.js?v=1" defer></script>
 <script src="js/seguridad-clave.js?v=1" defer></script>
+<script src="js/contador-caracteres.js?v=1" defer></script>
 
 </body>
 </html>
