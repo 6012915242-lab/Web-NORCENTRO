@@ -36,9 +36,11 @@ use App\Configuracion\Herramientas;
 
   <link rel="stylesheet" href="css/mobile-first.css?v=20261210-1">
   <link rel="stylesheet" href="css/volver-arriba.css?v=1">
+  <link rel="stylesheet" href="css/cargando.css?v=1">
 </head>
 
 <body class="page-<?= Herramientas::escaparHtml($pagina) ?><?= $mensajeError ? ' page-error' : '' ?>">
+  <body class="page-<?= Herramientas::escaparHtml($pagina) ?><?= $mensajeError ? ' page-error' : '' ?>">
 
 <?php
 $mostrarCarrito = !$usuarioActual || in_array($pagina, [
