@@ -29,6 +29,7 @@ use App\Nucleo\MotorVistas;
 use App\Servicios\InicioServicio;
 use App\Servicios\SincronizacionComercialServicio;
 use App\Servicios\ExportadorExcel;
+use App\Servicios\ReporteTabularServicio;
 use App\Servicios\ReporteVentasServicio;
 
 // 1. Seguridad inicial ------------------------------------------------
@@ -144,6 +145,58 @@ try {
     if ($pagina === 'ventas' && ($_GET['exportar'] ?? '') === 'excel') {
         $auditoria->registrar($usuarioActual, 'exportar_ventas', $pagina);
         (new ReporteVentasServicio($datos->ventas, new ExportadorExcel()))->descargar();
+    }
+    if (($_GET['exportar'] ?? '') === 'excel') {
+        $reporte = new ReporteTabularServicio(new ExportadorExcel());
+        if ($pagina === 'clientes') {
+            $busqueda = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 100);
+            $filas = array_map(static fn (array $cliente): array => [
+                (int) $cliente['id'], (string) $cliente['dni'], (string) $cliente['nombres'],
+                (string) $cliente['apellidos'], (string) ($cliente['telefono'] ?? ''),
+                (string) ($cliente['correo'] ?? ''), (string) ($cliente['direccion'] ?? ''),
+                (string) $cliente['estado'], (string) $cliente['creado_en'],
+            ], $datos->clientes->listar($busqueda));
+            $auditoria->registrar($usuarioActual, 'exportar_clientes', $pagina);
+            $reporte->descargar('reporte-clientes', 'Clientes', 'Reporte de clientes - Norcentro',
+                ['ID', 'DNI', 'Nombres', 'Apellidos', 'Teléfono', 'Correo', 'Dirección', 'Estado', 'Registrado el'], $filas);
+        }
+        if ($pagina === 'inventario') {
+            $busqueda = mb_substr(trim((string) ($_GET['inventario_q'] ?? '')), 0, 100);
+            $estado = (string) ($_GET['estado_inventario'] ?? '');
+            $estado = in_array($estado, ['Disponible', 'Reservada', 'Vendida'], true) ? $estado : '';
+            $filas = array_map(static fn (array $unidad): array => [
+                (int) $unidad['id'], (string) $unidad['marca'], (string) $unidad['modelo'],
+                (string) $unidad['codigo_serie'], (string) $unidad['estado'],
+            ], $datos->motos->inventario($busqueda, $estado));
+            $auditoria->registrar($usuarioActual, 'exportar_inventario', $pagina);
+            $reporte->descargar('reporte-inventario', 'Inventario', 'Reporte de inventario - Norcentro',
+                ['ID de unidad', 'Marca', 'Modelo', 'Código de serie', 'Estado'], $filas);
+        }
+        if ($pagina === 'creditos') {
+            $busqueda = mb_substr(trim((string) ($_GET['buscar_credito'] ?? '')), 0, 100);
+            $filas = array_map(static fn (array $credito): array => [
+                (int) $credito['id'], (int) $credito['venta_id'], (string) $credito['dni'],
+                trim((string) $credito['nombres'].' '.(string) $credito['apellidos']),
+                (string) $credito['marca'], (string) $credito['modelo'], (float) $credito['inicial'],
+                (float) $credito['monto_financiado'], (int) $credito['numero_cuotas'],
+                (float) $credito['saldo'], (string) $credito['estado'], (string) $credito['creado_en'],
+            ], $datos->ventas->creditos($busqueda));
+            $auditoria->registrar($usuarioActual, 'exportar_creditos', $pagina);
+            $reporte->descargar('reporte-creditos', 'Créditos', 'Reporte de créditos - Norcentro',
+                ['ID crédito', 'N.º venta', 'DNI', 'Cliente', 'Marca', 'Modelo', 'Inicial (S/)',
+                    'Monto financiado (S/)', 'N.º cuotas', 'Saldo (S/)', 'Estado', 'Registrado el'], $filas);
+        }
+        if ($pagina === 'usuarios') {
+            $filas = array_map(static fn (array $evento): array => [
+                (int) $evento['id'], (string) $evento['creado_en'],
+                (string) ($evento['nombre_usuario'] ?? 'Sistema'), (string) ($evento['usuario'] ?? ''),
+                (string) $evento['accion'], (string) $evento['recurso'], (string) $evento['metodo_http'],
+                (string) $evento['direccion_ip'], (string) $evento['resultado'],
+            ], $datos->auditoria->listarParaReporte());
+            $auditoria->registrar($usuarioActual, 'exportar_auditoria', $pagina);
+            $reporte->descargar('reporte-auditoria', 'Auditoría', 'Reporte de auditoría - Norcentro',
+                ['ID', 'Fecha y hora', 'Responsable', 'Usuario', 'Acción', 'Recurso', 'Método', 'Dirección IP', 'Resultado'], $filas);
+        }
     }
     $auditoria->registrar($usuarioActual, 'visita', $pagina);
     $permisosActuales = $usuarioActual !== null
