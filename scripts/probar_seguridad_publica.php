@@ -75,4 +75,18 @@ foreach (['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Cache-Con
     $errores += $correcto ? 0 : 1;
 }
 
+$csp = implode('; ', array_filter($cabeceras, static fn (string $linea): bool => str_starts_with(strtolower($linea), 'content-security-policy:')));
+foreach ([
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "img-src 'self' data:",
+    "connect-src 'self'",
+    'frame-src https://maps.google.com https://www.google.com',
+] as $directiva) {
+    $correcto = $estado === 200 && str_contains($csp, $directiva);
+    echo ($correcto ? 'OK' : 'ERROR')." - CSP incluye $directiva\n";
+    $errores += $correcto ? 0 : 1;
+}
+
 exit($errores === 0 ? 0 : 1);
