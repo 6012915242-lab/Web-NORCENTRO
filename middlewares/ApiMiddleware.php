@@ -113,12 +113,33 @@ final class ApiMiddleware
     }
 
     /**
-     * Acepta solo peticiones hechas por el JavaScript del propio sitio (Fetch/AJAX).
+     * Protege una operación sensible con los controles que sí prueban identidad y autorización.
+     * Las cabeceras de navegador se validan aparte como defensa complementaria, nunca como autenticación.
+     *
+     * @return array{id:int,nombre:string,usuario:string,rol:string}
+     */
+    public static function exigirOperacionAutenticada(
+        PDO $conexion,
+        string $codigoPermiso,
+        string $mensajeSesion,
+        string $mensajePermiso
+    ): array {
+        $usuario = self::exigirSesion($conexion, $mensajeSesion);
+        self::exigirPermiso($conexion, $usuario, $codigoPermiso, $mensajePermiso);
+
+        return $usuario;
+    }
+
+    /**
+     * Aplica señales de contexto del navegador como defensa complementaria contra uso accidental o cruzado.
      *
      * - Bloquea abrir el endpoint directamente en la barra del navegador (Sec-Fetch-Mode: navigate).
      * - Bloquea peticiones que vienen de otros sitios (Sec-Fetch-Site / Origin distintos).
      * - Exige la cabecera X-Requested-With: XMLHttpRequest, que envían los fetch del sitio
      *   y que también debe enviar cualquier herramienta de prueba (Postman, Thunder Client).
+     *
+     * Estas cabeceras pueden ser imitadas por un cliente; no demuestran identidad ni permiso.
+     * Toda operación sensible debe usar exigirOperacionAutenticada() y validarCsrf().
      */
     public static function exigirPeticionDelSitio(): void
     {
