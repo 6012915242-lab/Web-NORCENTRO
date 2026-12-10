@@ -54,39 +54,12 @@ final class ReporteVentasServicio
     /** Envía el archivo al navegador como descarga y termina la petición. */
     public function descargar(): never
     {
-        $filas = $this->filas();
-        $nombre = 'reporte-ventas-'.date('Ymd-His');
-
-        while (ob_get_level() > 0) {
-            ob_end_clean();
-        }
-        header('Cache-Control: no-store');
-        header('X-Content-Type-Options: nosniff');
-
-        if (ExportadorExcel::disponible()) {
-            $contenido = $this->exportador->generar('Ventas', 'Reporte de ventas - Norcentro', self::ENCABEZADOS, $filas);
-            header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-            header('Content-Disposition: attachment; filename="'.$nombre.'.xlsx"');
-            header('Content-Length: '.strlen($contenido));
-            echo $contenido;
-            exit;
-        }
-
-        // Respaldo si el servidor no tiene la extensión zip: CSV con BOM UTF-8 (Excel lo abre).
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="'.$nombre.'.csv"');
-        $salida = fopen('php://output', 'wb');
-        fwrite($salida, "\xEF\xBB\xBF");
-        fputcsv($salida, self::ENCABEZADOS, ',', '"', '');
-        foreach ($filas as $fila) {
-            // Un texto que empieza con =, +, - o @ se antepone con ' para que no se ejecute como fórmula.
-            $fila = array_map(
-                static fn ($valor) => is_string($valor) && preg_match('/^[=+\-@]/', $valor) === 1 ? "'".$valor : $valor,
-                $fila
-            );
-            fputcsv($salida, $fila, ',', '"', '');
-        }
-        fclose($salida);
-        exit;
+        (new ReporteTabularServicio($this->exportador))->descargar(
+            'reporte-ventas',
+            'Ventas',
+            'Reporte de ventas - Norcentro',
+            self::ENCABEZADOS,
+            $this->filas()
+        );
     }
 }
