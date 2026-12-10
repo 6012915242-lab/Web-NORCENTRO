@@ -37,6 +37,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/mobile-first.css?v=20261210-1">
   <link rel="stylesheet" href="css/volver-arriba.css?v=1">
   <link rel="stylesheet" href="css/cargando.css?v=1">
+  <link rel="stylesheet" href="css/seguridad-clave.css?v=1">
 </head>
 
 <body class="page-<?= Herramientas::escaparHtml($pagina) ?><?= $mensajeError ? ' page-error' : '' ?>">
@@ -534,6 +535,7 @@ $pieCompleto = !($usuarioActual && !in_array(
 </button>
 
 <script src="js/volver-arriba.js?v=1" defer></script>
+<script src="js/seguridad-clave.js?v=1" defer></script>
 
 </body>
 </html>

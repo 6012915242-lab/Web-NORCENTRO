@@ -1,0 +1,89 @@
+.seguridad-clave {
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.barra-seguridad {
+    width: 100%;
+    height: 6px;
+    background-color: #d1d5db;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.nivel-seguridad {
+    width: 0;
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.nivel-seguridad.debil {
+    width: 33%;
+    background-color: #dc3545;
+}
+
+.nivel-seguridad.regular {
+    width: 66%;
+    background-color: #f59e0b;
+}
+
+.nivel-seguridad.fuerte {
+    width: 100%;
+    background-color: #198754;
+}
+
+.texto-seguridad {
+    font-size: 12px;
+    margin-top: 6px;
+    margin-bottom: 8px;
+    color: #888;
+}
+
+.texto-seguridad.debil {
+    color: #dc3545;
+}
+
+.texto-seguridad.regular {
+    color: #d97706;
+}
+
+.texto-seguridad.fuerte {
+    color: #198754;
+}
+
+.requisitos-clave {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+}
+
+.requisitos-clave li {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.requisitos-clave li::before {
+    content: '○';
+    margin-right: 7px;
+}
+
+.requisitos-clave li.cumplido {
+    color: #198754;
+}
+
+.requisitos-clave li.cumplido::before {
+    content: '✓';
+}
+
+@media (max-width: 767px) {
+    .requisitos-clave li {
+        font-size: 11px;
+    }
+
+    .barra-seguridad {
+        height: 5px;
+    }
+}
