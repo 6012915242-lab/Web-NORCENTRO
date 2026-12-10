@@ -58,6 +58,16 @@ $correcto = $estado === 400;
 echo ($correcto ? 'OK' : 'ERROR')." - catalogo.php exige término de búsqueda (HTTP $estado)\n";
 $errores += $correcto ? 0 : 1;
 
+// Las cabeceras del navegador se pueden imitar: no deben sustituir sesión, permiso ni CSRF.
+$cabecerasFalsas = "X-Requested-With: XMLHttpRequest\r\n"
+    . "Origin: http://localhost\r\n"
+    . "Sec-Fetch-Site: same-origin\r\n"
+    . "Sec-Fetch-Mode: cors\r\n";
+[$estado] = solicitar($base.'/api/consulta-dni.php', 'POST', 'dni=12345678&_csrf=falso', $cabecerasFalsas);
+$correcto = $estado === 401;
+echo ($correcto ? 'OK' : 'ERROR')." - cabeceras falsificadas no autorizan consulta DNI (HTTP $estado)\n";
+$errores += $correcto ? 0 : 1;
+
 [$estado, , $cabeceras] = solicitar($base.'/api/catalogo.php?buscar=yamaha', 'GET', '', $ajax);
 foreach (['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Cache-Control: no-store'] as $cabecera) {
     $correcto = $estado === 200 && in_array(strtolower($cabecera), array_map('strtolower', $cabeceras), true);
