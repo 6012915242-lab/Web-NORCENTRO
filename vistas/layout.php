@@ -67,16 +67,16 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
 
   <a class="brand" href="index.php?page=inicio" aria-label="NORCENTRO, ir al inicio">
     <img class="brand-logo"
-         src="img/brand/norcentro_logo_completo.jpg"
-         alt="NORCENTRO · El poder en movimiento"
-         width="220"
-         height="60">
+        src="img/brand/norcentro_logo_completo.jpg"
+        alt="NORCENTRO · El poder en movimiento"
+        width="220"
+        height="60">
 
     <img class="brand-emblema"
-         src="img/brand/norcentro-emblema-96.png"
-         alt="NORCENTRO"
-         width="44"
-         height="44">
+        src="img/brand/norcentro-emblema-96.png"
+        alt="NORCENTRO"
+        width="44"
+        height="44">
   </a>
 
   <nav class="main-nav" id="nc-menu" aria-label="Menú principal">
@@ -127,7 +127,7 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
       <?php else: ?>
 
         <a class="nc-menu-login"
-           href="index.php?page=login"<?= $pagina === 'login' ? ' aria-current="page"' : '' ?>>
+          href="index.php?page=login"<?= $pagina === 'login' ? ' aria-current="page"' : '' ?>>
           Iniciar sesión
         </a>
 
@@ -148,9 +148,9 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
               aria-label="Abrir carrito">
 
         <svg class="nc-icono"
-             viewBox="0 0 16 16"
-             aria-hidden="true"
-             focusable="false">
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            focusable="false">
 
           <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
 
@@ -170,8 +170,8 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
       </a>
 
       <a class="user-chip nc-escritorio"
-         href="index.php?page=cambiar_clave"
-         title="Cambiar mi contraseña">
+        href="index.php?page=cambiar_clave"
+        title="Cambiar mi contraseña">
 
         <?= Herramientas::escaparHtml($usuarioActual['nombre']) ?> ·
         <?= Herramientas::escaparHtml($usuarioActual['rol']) ?>
@@ -187,8 +187,8 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
         <?= Herramientas::campoCsrf() ?>
 
         <input type="hidden"
-               name="action"
-               value="cerrar_sesion">
+              name="action"
+              value="cerrar_sesion">
 
         <button type="submit" class="link-button">
           Salir
@@ -306,7 +306,7 @@ if ($mostrarCarrito) {
         </div>
 
         <a href="index.php?page=dashboard"
-           class="<?= $pagina === 'dashboard' ? 'active' : '' ?>">
+            class="<?= $pagina === 'dashboard' ? 'active' : '' ?>">
 
           <span class="side-icon" aria-hidden="true">
 
@@ -328,7 +328,7 @@ if ($mostrarCarrito) {
         <?php if ($usuarioPuede('usuarios.gestionar')): ?>
 
           <a href="index.php?page=usuarios"
-             class="<?= $pagina === 'usuarios' ? 'active' : '' ?>">
+            class="<?= $pagina === 'usuarios' ? 'active' : '' ?>">
 
             <span class="side-icon" aria-hidden="true">
 
@@ -348,7 +348,7 @@ if ($mostrarCarrito) {
         <?php if ($usuarioPuede('motos.gestionar')): ?>
 
           <a href="index.php?page=motos"
-             class="<?= $pagina === 'motos' ? 'active' : '' ?>">
+            class="<?= $pagina === 'motos' ? 'active' : '' ?>">
 
             <span class="side-icon" aria-hidden="true">
 
@@ -369,7 +369,7 @@ if ($mostrarCarrito) {
         <?php if ($usuarioPuede('clientes.gestionar')): ?>
 
           <a href="index.php?page=clientes"
-             class="<?= $pagina === 'clientes' ? 'active' : '' ?>">
+            class="<?= $pagina === 'clientes' ? 'active' : '' ?>">
 
             <span class="side-icon" aria-hidden="true">
 
@@ -389,7 +389,7 @@ if ($mostrarCarrito) {
         <?php if ($usuarioPuede('inventario.gestionar')): ?>
 
           <a href="index.php?page=inventario"
-             class="<?= $pagina === 'inventario' ? 'active' : '' ?>">
+            class="<?= $pagina === 'inventario' ? 'active' : '' ?>">
 
             <span class="side-icon" aria-hidden="true">
 
@@ -408,7 +408,7 @@ if ($mostrarCarrito) {
         <?php if ($usuarioPuede('ventas.registrar')): ?>
 
           <a href="index.php?page=ventas"
-             class="<?= $pagina === 'ventas' ? 'active' : '' ?>">
+            class="<?= $pagina === 'ventas' ? 'active' : '' ?>">
 
             <span class="side-icon" aria-hidden="true">
 
@@ -428,7 +428,7 @@ if ($mostrarCarrito) {
         <?php if ($usuarioPuede('creditos.revisar')): ?>
 
           <a href="index.php?page=creditos"
-             class="<?= $pagina === 'creditos' ? 'active' : '' ?>">
+            class="<?= $pagina === 'creditos' ? 'active' : '' ?>">
 
             <span class="side-icon" aria-hidden="true">
 
@@ -459,7 +459,7 @@ if ($mostrarCarrito) {
         <?php if ($usuarioPuede('ofertas.gestionar')): ?>
 
           <a href="index.php?page=ofertas"
-             class="<?= $pagina === 'ofertas' ? 'active' : '' ?>">
+            class="<?= $pagina === 'ofertas' ? 'active' : '' ?>">
 
             <span class="side-icon" aria-hidden="true">
 
@@ -543,12 +543,12 @@ $pieCompleto = !($usuarioActual && !in_array(
       <div class="nc-pie-marca">
 
         <a href="index.php?page=inicio"
-           aria-label="NORCENTRO, ir al inicio">
+          aria-label="NORCENTRO, ir al inicio">
 
           <img src="img/brand/norcentro-emblema-96.png"
-               alt=""
-               width="48"
-               height="48">
+              alt=""
+              width="48"
+              height="48">
 
           <span>
             NORCENTRO
@@ -565,7 +565,7 @@ $pieCompleto = !($usuarioActual && !in_array(
       </div>
 
       <nav class="nc-pie-columna"
-           aria-label="Enlaces del pie de página">
+          aria-label="Enlaces del pie de página">
 
         <h2>Explora</h2>
 
@@ -585,8 +585,8 @@ $pieCompleto = !($usuarioActual && !in_array(
         </span>
 
         <a href="https://wa.me/51900286035"
-           target="_blank"
-           rel="noopener">
+          target="_blank"
+          rel="noopener">
 
           WhatsApp: +51 900 286 035
 
@@ -703,7 +703,7 @@ $pieCompleto = !($usuarioActual && !in_array(
         </h2>
 
         <p class="confirmacion-mensaje"
-           id="confirmacion-mensaje">
+          id="confirmacion-mensaje">
 
             ¿Estás seguro de realizar esta acción?
 
@@ -740,14 +740,14 @@ $pieCompleto = !($usuarioActual && !in_array(
 
 <!-- Aviso de conexión -->
 <div class="aviso-conexion"
-     id="aviso-conexion"
-     role="status"
-     aria-live="polite"
-     hidden>
+    id="aviso-conexion"
+    role="status"
+    aria-live="polite"
+    hidden>
 
     <div class="conexion-icono"
-         id="conexion-icono"
-         aria-hidden="true">
+        id="conexion-icono"
+        aria-hidden="true">
     </div>
 
     <div class="conexion-contenido">
@@ -757,7 +757,7 @@ $pieCompleto = !($usuarioActual && !in_array(
         </strong>
 
         <p class="conexion-mensaje"
-           id="conexion-mensaje">
+          id="conexion-mensaje">
         </p>
 
     </div>
