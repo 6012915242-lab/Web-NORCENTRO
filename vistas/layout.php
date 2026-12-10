@@ -9,12 +9,16 @@ use App\Configuracion\Herramientas;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sistema web Norcentro para motocicletas, clientes, ventas, créditos y ofertas.">
   <title><?= Herramientas::escaparHtml($titulo)?></title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261209-privacidad">
   <link rel="stylesheet" href="css/asistente.css?v=20261208-movil">
   <link rel="stylesheet" href="css/mejoras-compra.css?v=1">
   <link rel="stylesheet" href="css/details.css?v=20261103-gallery-fix">
   <link rel="stylesheet" href="css/listing.css?v=20261209-reporte-excel">
   <link rel="stylesheet" href="css/responsive.css?v=20261208-menu">
+  <link rel="stylesheet" href="css/cabecera.css?v=20261209-2">
+  <link rel="stylesheet" href="css/portada-movil.css?v=20261209-3">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/brand/norcentro-emblema-32.png">
+  <link rel="apple-touch-icon" href="img/brand/norcentro-emblema-192.png">
   <?php if ($pagina === 'catalogo'): ?>
     <link rel="stylesheet" href="css/catalogo-moderno.css?v=2">
   <?php endif; ?>
@@ -27,36 +31,66 @@ $mostrarCarrito = !$usuarioActual || in_array($pagina, ['inicio',
         'ofertas',
         'moto'], true);
 ?>
-<header class="topbar">
-  <a class="brand" href="index.php?page=inicio" aria-label="NORCENTRO, inicio">
-    <img class="brand-logo" src="img/brand/norcentro_logo_completo.jpg" alt="NORCENTRO · El poder en movimiento">
+<?php
+$enlacesPrincipales = [
+    'inicio' => 'Inicio',
+    'catalogo' => 'Catálogo',
+    'ofertas' => 'Ofertas',
+    'contacto' => 'Contacto',
+];
+$paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
+?>
+<header class="topbar nc-header" data-nc-header>
+  <a class="brand" href="index.php?page=inicio" aria-label="NORCENTRO, ir al inicio">
+    <img class="brand-logo" src="img/brand/norcentro_logo_completo.jpg" alt="NORCENTRO · El poder en movimiento" width="220" height="60">
+    <img class="brand-emblema" src="img/brand/norcentro-emblema-96.png" alt="NORCENTRO" width="44" height="44">
   </a>
-  <nav class="main-nav">
-    <a href="index.php?page=inicio">Inicio</a>
-    <a href="index.php?page=catalogo">Catálogo</a>
-    <a href="index.php?page=ofertas">Ofertas</a>
-    <a href="index.php?page=contacto">Contacto</a>
+  <nav class="main-nav" id="nc-menu" aria-label="Menú principal">
+    <?php foreach ($enlacesPrincipales as $clavePagina => $textoEnlace): ?>
+      <a href="index.php?page=<?= $clavePagina ?>"<?= $paginaActivaMenu === $clavePagina ? ' aria-current="page"' : '' ?>><?= $textoEnlace ?></a>
+    <?php endforeach; ?>
+    <div class="nc-menu-sesion">
+      <?php if ($usuarioActual): ?>
+        <span class="nc-menu-usuario">
+          <?= Herramientas::escaparHtml($usuarioActual['nombre']) ?>
+          <small><?= Herramientas::escaparHtml($usuarioActual['rol']) ?></small>
+        </span>
+        <a href="index.php?page=dashboard">Ir al panel</a>
+        <form method="post" class="inline-form">
+          <?= Herramientas::campoCsrf() ?>
+          <input type="hidden" name="action" value="cerrar_sesion">
+          <button class="link-button">Cerrar sesión</button>
+        </form>
+      <?php else: ?>
+        <a class="nc-menu-login" href="index.php?page=login"<?= $pagina === 'login' ? ' aria-current="page"' : '' ?>>Iniciar sesión</a>
+      <?php endif; ?>
+    </div>
   </nav>
   <div class="top-action">
     <?php if ($mostrarCarrito): ?>
-      <button type="button" class="cart-trigger" id="cart-toggle" aria-haspopup="dialog">
-        Carrito <span data-cart-count>0</span>
+      <button type="button" class="cart-trigger" id="cart-toggle" aria-haspopup="dialog" aria-label="Abrir carrito">
+        <svg class="nc-icono" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+        <span class="nc-texto-carrito">Carrito</span>
+        <span class="nc-contador" data-cart-count>0</span>
       </button>
     <?php endif; ?>
     <?php if ($usuarioActual): ?>
-      <a href="index.php?page=dashboard">Panel</a>
-      <span class="user-chip">
+      <a class="nc-escritorio" href="index.php?page=dashboard">Panel</a>
+      <span class="user-chip nc-escritorio">
         <?= Herramientas::escaparHtml($usuarioActual['nombre']) ?> ·
         <?= Herramientas::escaparHtml($usuarioActual['rol']) ?>
       </span>
-      <form method="post" class="inline-form">
+      <form method="post" class="inline-form nc-escritorio">
         <?= Herramientas::campoCsrf() ?>
         <input type="hidden" name="action" value="cerrar_sesion">
         <button class="link-button">Salir</button>
       </form>
     <?php else: ?>
-      <a href="index.php?page=login">Iniciar sesión</a>
+      <a class="nc-escritorio" href="index.php?page=login">Iniciar sesión</a>
     <?php endif; ?>
+    <button type="button" class="nc-menu-boton" aria-controls="nc-menu" aria-expanded="false" aria-label="Abrir menú" data-nc-menu-boton>
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 <?php
@@ -185,7 +219,8 @@ if ($usuarioActual && !in_array($pagina, $paginasSinPanelLateral, true)):?>
   <?php require __DIR__ . '/asistente.php'; ?>
   <script src="js/asistente.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
-<script src="js/app.js?v=20261209-seguridad-api" defer></script>
+<script src="js/app.js?v=20261209-privacidad" defer></script>
+<script src="js/cabecera.js?v=20261209-1" defer></script>
 <script src="js/cart.js?v=20261209-seguridad-api" defer></script>
 <?php if ($pagina === 'catalogo'): ?>
   <script src="js/busqueda-catalogo.js?v=20261209-seguridad-api" defer></script>

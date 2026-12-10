@@ -391,7 +391,6 @@ INSERT INTO `moto_especificaciones` (`id`, `moto_id`, `grupo`, `nombre`, `valor`
 (255, 53, 'Motor', 'Cilindrada', '888 cc', 1, 'https://www.yamaha-motor.com.pe/mt-09-600022'),
 (256, 53, 'Motor', 'Potencia', '117.3 HP @ 10,000 rpm', 2, 'https://www.yamaha-motor.com.pe/mt-09-600022'),
 (257, 53, 'Motor', 'Torque', '93 Nm @ 7,000 rpm', 3, 'https://www.yamaha-motor.com.pe/mt-09-600022'),
-(258, 53, 'Motor', 'Configuración', '3 cilindros DOHC, refrigeración líquida', 4, 'https://www.yamaha-motor.com.pe/mt-09-600022'),
 (259, 53, 'Tecnología', 'Panel', 'TFT de 5 pulgadas con conectividad', 5, 'https://www.yamaha-motor.com.pe/mt-09-600022'),
 (260, 54, 'Motor', 'Cilindrada', '155 cc', 1, 'https://www.yamaha-motor.com.pe/mt-15-600020'),
 (261, 54, 'Motor', 'Potencia', '19 HP @ 10,000 rpm', 2, 'https://www.yamaha-motor.com.pe/mt-15-600020'),

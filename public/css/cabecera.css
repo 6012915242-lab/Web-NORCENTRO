@@ -1,0 +1,412 @@
+/*
+ * Cabecera única de NORCENTRO (todas las páginas).
+ * Se carga después de styles.css y responsive.css y reemplaza sus reglas de .topbar:
+ * - Escritorio (≥ 1024 px): logo completo, menú en línea, carrito y sesión.
+ * - Tablet y móvil (< 1024 px): una sola fila con logo, carrito y botón de menú (hamburguesa).
+ * - Móvil pequeño (< 600 px): solo el emblema "N" en lugar del logo completo.
+ * Los selectores empiezan con "html body" para ganar a las reglas anteriores sin usar !important.
+ */
+
+html body .nc-header {
+  --nc-fondo: #1c1e22;
+  --nc-borde: rgba(255, 255, 255, 0.14);
+  --nc-texto: #f5f5f5;
+  --nc-rojo: #e21a18;
+  position: relative;
+  z-index: 40;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+  min-height: 0;
+  padding: 0 clamp(14px, 3vw, 42px);
+  background: var(--nc-fondo);
+  color: var(--nc-texto);
+}
+
+/* Marca: logo completo y emblema "N" para pantallas pequeñas. */
+html body .nc-header .brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 6px;
+}
+html body .nc-header .brand-logo {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 48px;
+  max-height: none;
+  border-radius: 4px;
+  object-fit: contain;
+}
+html body .nc-header .brand-emblema {
+  display: none;
+  width: 44px;
+  height: 44px;
+}
+html body .nc-header .brand:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Menú principal en escritorio. */
+html body .nc-header .main-nav {
+  grid-area: auto;
+  order: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 32px);
+  width: auto;
+  margin: 0 0 0 auto;
+}
+html body .nc-header .main-nav a {
+  position: relative;
+  padding: 6px 0;
+  color: var(--nc-texto);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+html body .nc-header .main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--nc-rojo);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+html body .nc-header .main-nav a:hover::after,
+html body .nc-header .main-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+html body .nc-header .main-nav a:first-child:after {
+  bottom: -2px;
+  height: 2px;
+}
+html body .nc-header .main-nav a:hover {
+  color: #fff;
+}
+html body .nc-header .nc-menu-sesion {
+  display: none;
+}
+
+/* Acciones: carrito, sesión y botón de menú. */
+html body .nc-header .top-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  width: auto;
+  margin: 0;
+}
+html body .nc-header .top-action > a,
+html body .nc-header .top-action .link-button {
+  color: var(--nc-texto);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+html body .nc-header .top-action {
+  padding-left: 16px;
+  border-left: 1px solid var(--nc-borde);
+}
+html body .nc-header .user-chip {
+  max-width: 220px;
+  overflow: hidden;
+  color: #c8cbd2;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html body .nc-header .cart-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--nc-borde);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: 700 13px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+html body .nc-header .cart-trigger:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+html body .nc-header .nc-icono {
+  /* Ícono "cart3" de Bootstrap Icons (licencia MIT), incrustado como SVG. */
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+html body .nc-header .nc-texto-carrito {
+  display: inline;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+}
+html body .nc-header .nc-contador {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--nc-rojo);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Botón hamburguesa (solo tablet y móvil). */
+html body .nc-header .nc-menu-boton {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--nc-borde);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+html body .nc-header .nc-menu-boton span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+html body .nc-header .nc-menu-boton[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+html body .nc-header .nc-menu-boton[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+html body .nc-header .nc-menu-boton[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+html body .nc-header button:focus-visible,
+html body .nc-header a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Inicio: la cabecera flota sobre la portada con un degradado. */
+html body.page-inicio .nc-header {
+  display: flex;
+  grid-template-areas: none;
+  grid-template-columns: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 84px;
+  padding: 0 max(calc((100vw - 1240px) / 2), 5%);
+  background: linear-gradient(180deg, rgba(12, 14, 17, 0.82), rgba(12, 14, 17, 0));
+}
+html body.page-inicio.page-error .nc-header {
+  position: relative;
+  background: var(--nc-fondo);
+}
+html body.page-inicio .nc-header .main-nav a,
+html body.page-inicio .nc-header .top-action > a {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+/* Tablet y móvil: una fila y menú desplegable. */
+@media (max-width: 1023px) {
+  html body .nc-header {
+    display: flex;
+    height: 64px;
+    gap: 10px;
+    padding: 0 clamp(12px, 3vw, 24px);
+  }
+  html body.page-inicio .nc-header {
+    height: 72px;
+    padding: 0 clamp(12px, 3vw, 24px);
+  }
+  html body .nc-header .brand-logo {
+    height: 42px;
+  }
+  html body .nc-header .nc-escritorio {
+    display: none;
+  }
+  html body .nc-header .top-action {
+    gap: 8px;
+    margin-left: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+  html body .nc-header .nc-menu-boton {
+    display: inline-flex;
+  }
+
+  /* Panel del menú: se despliega bajo la cabecera. */
+  html body .nc-header .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: auto;
+    max-height: calc(100dvh - 72px);
+    margin: 0;
+    padding: 8px clamp(12px, 3vw, 24px) 16px;
+    overflow-y: auto;
+    background: var(--nc-fondo);
+    border-top: 1px solid var(--nc-borde);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  html body .nc-header.nc-menu-abierto .main-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  html body .nc-header .main-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--nc-borde);
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  html body .nc-header .main-nav a::after,
+  html body .nc-header .main-nav a:first-child:after {
+    display: none;
+  }
+  html body .nc-header .main-nav a[aria-current="page"] {
+    color: #fff;
+    box-shadow: inset 3px 0 0 var(--nc-rojo);
+    padding-left: 14px;
+  }
+  html body .nc-header .nc-menu-sesion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+  }
+  html body .nc-header .nc-menu-sesion a,
+  html body .nc-header .nc-menu-sesion .link-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border: 1px solid var(--nc-borde);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  html body .nc-header .nc-menu-sesion .nc-menu-login {
+    border-color: var(--nc-rojo);
+    background: var(--nc-rojo);
+  }
+  html body .nc-header .nc-menu-sesion .inline-form,
+  html body .nc-header .nc-menu-sesion .link-button {
+    width: 100%;
+  }
+  html body .nc-header .nc-menu-usuario {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  html body .nc-header .nc-menu-usuario small {
+    color: #aeb2ba;
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+/* Móvil: solo el emblema "N" y el carrito como ícono. */
+@media (max-width: 599px) {
+  html body .nc-header,
+  html body.page-inicio .nc-header {
+    height: 60px;
+  }
+  html body .nc-header .brand-logo {
+    display: none;
+  }
+  html body .nc-header .brand-emblema {
+    display: block;
+  }
+  html body .nc-header .nc-texto-carrito {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  html body .nc-header .cart-trigger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  html body .nc-header .nc-contador {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+    border: 2px solid var(--nc-fondo);
+  }
+  html body .nc-header .main-nav {
+    max-height: calc(100dvh - 60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .nc-header *,
+  html body .nc-header .main-nav {
+    transition: none;
+  }
+}
+
+@media print {
+  html body .nc-header .nc-menu-boton,
+  html body .nc-header .cart-trigger {
+    display: none;
+  }
+}
