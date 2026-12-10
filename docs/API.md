@@ -8,13 +8,17 @@ y las cabeceras de seguridad del sitio. Los errores usan el formato `{"ok": fals
 | Control | Qué hace | Respuesta si falla |
 |---|---|---|
 | `exigirMetodo()` | Solo acepta los verbos HTTP definidos e informa la cabecera `Allow` | 405 |
-| `exigirPeticionDelSitio()` | Rechaza abrir el endpoint en el navegador, peticiones de otros dominios y las que no envían `X-Requested-With: XMLHttpRequest` | 403 |
+| `exigirPeticionDelSitio()` | Rechaza navegación directa, peticiones de otros dominios y las que no envían `X-Requested-With: XMLHttpRequest`; es una defensa complementaria, no una autenticación | 403 |
 | `validarCsrf()` | Compara el token de la sesión con `hash_equals` | 403 |
-| `exigirSesion()` / `exigirPermiso()` | Sesión válida y permiso RBAC del rol | 401 / 403 |
+| `exigirOperacionAutenticada()` | Exige sesión válida y permiso RBAC del rol antes de una operación sensible | 401 / 403 |
 | `limitarPeticiones()` | Límite por sesión y por IP (`LimiteIp`) | 429 + `Retry-After` |
 
 El webhook de Mercado Pago no usa `exigirPeticionDelSitio()` porque lo llama el servidor de Mercado Pago;
 en su lugar valida la firma HMAC (`x-signature`).
+
+> **Importante:** `Origin`, `Sec-Fetch-*` y `X-Requested-With` pueden ser imitados por cualquier cliente HTTP.
+> Por eso no conceden acceso a datos sensibles: `consulta-dni.php` exige primero una sesión persistida y el
+> permiso `clientes.gestionar`, y después valida el token CSRF.
 
 ## Endpoints
 
