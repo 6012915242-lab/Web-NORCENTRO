@@ -9,6 +9,9 @@ use App\Configuracion\Herramientas;
         <h1>Créditos y cuotas</h1>
         <p>Revisa las solicitudes recibidas y el seguimiento de los créditos activos.</p>
     </div>
+    <div class="page-head-actions">
+        <a class="button subtle" href="index.php?page=creditos&amp;exportar=excel&amp;buscar_credito=<?= rawurlencode($busquedaCredito ?? '') ?>">Exportar créditos (Excel/CSV)</a>
+    </div>
 </div>
 
 <?php if ($idVentaResaltada > 0): ?>

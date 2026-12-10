@@ -13,6 +13,9 @@ foreach ($listaUsuarios as $elemento) {
 <div class="page-head">
     <div><span class="eyebrow">Administración</span><h1>Gestionar usuarios</h1>
         <p>Crea cuentas para el equipo y controla sus accesos.</p></div>
+    <div class="page-head-actions">
+        <a class="button subtle" href="index.php?page=usuarios&amp;exportar=excel">Exportar auditoría (Excel/CSV)</a>
+    </div>
 </div>
 <section class="panel" id="formulario-usuario">
     <div class="panel-head"><div><h2><?= $editado ? 'Editar usuario' : 'Nuevo usuario' ?></h2>
