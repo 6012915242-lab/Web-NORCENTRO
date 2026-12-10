@@ -7,6 +7,23 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
+  form.querySelectorAll("[data-replace-photo]").forEach((item) => {
+    const input = item.querySelector("[data-photo-replacement]");
+    const preview = item.querySelector("[data-photo-preview]");
+    const original = preview.src;
+    let objectUrl;
+    input.addEventListener("change", () => {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      const file = input.files?.[0];
+      if (file && (file.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(file.type))) {
+        input.value = "";
+        alert("Selecciona una imagen JPG, PNG o WEBP de máximo 5 MB.");
+      }
+      objectUrl = input.files?.[0] ? URL.createObjectURL(input.files[0]) : null;
+      preview.src = objectUrl || original;
+    });
+  });
+
   const bindGroup = (group) => {
     const fileInput = group.querySelector('input[type="file"]');
     const counter = group.querySelector("[data-file-count]");

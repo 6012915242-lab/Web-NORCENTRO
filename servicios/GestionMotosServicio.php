@@ -132,8 +132,29 @@ final class GestionMotosServicio
                 'cantidad' => (int) $cantidad,
             ];
 
+            $reemplazos = [];
+            $grupo = $archivos['reemplazar_imagen'] ?? [];
+            if ($esEdicion && is_array($grupo['error'] ?? null)) {
+                foreach ($grupo['error'] as $imagenId => $error) {
+                    if ((int) $error === UPLOAD_ERR_NO_FILE) {
+                        continue;
+                    }
+                    if (! filter_var($imagenId, FILTER_VALIDATE_INT) || (int) $imagenId < 1) {
+                        throw new DomainException('Identificador de fotografía inválido.');
+                    }
+                    $archivo = [];
+                    foreach (['name', 'type', 'tmp_name', 'error', 'size'] as $campo) {
+                        $archivo[$campo] = $grupo[$campo][$imagenId] ?? null;
+                    }
+                    $ruta = $this->guardarImagenSubida($archivo, $rutasCreadas);
+                    if ($ruta !== null) {
+                        $reemplazos[(int) $imagenId] = $ruta;
+                    }
+                }
+            }
+
             if ($esEdicion) {
-                $motoDAO->actualizarConGaleria((int) $id, $datos, $colores);
+                $motoDAO->actualizarConGaleria((int) $id, $datos, $colores, $reemplazos);
             } else {
                 $motoDAO->guardarConGaleria($datos, $colores);
             }

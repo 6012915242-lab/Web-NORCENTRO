@@ -138,6 +138,19 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
                   <div>
                     <strong><?= Herramientas::escaparHtml($colorExistente['nombre']) ?></strong>
                     <small><?= count($colorExistente['imagenes']) ?> fotografía(s) guardada(s)</small>
+                    <div style="display:grid;gap:12px;margin-top:12px">
+                      <?php foreach ($colorExistente['imagenes'] as $posicion => $foto): ?>
+                        <label style="display:grid;gap:6px;min-width:0" data-replace-photo>
+                          <img src="<?= Herramientas::escaparHtml(Herramientas::rutaImagen($foto['ruta'])) ?>"
+                               alt="<?= Herramientas::escaparHtml($foto['texto_alt'] ?? '') ?>"
+                               style="width:140px;max-width:100%;height:100px;object-fit:contain" data-photo-preview>
+                          <strong>Vista <?= $posicion + 1 ?> — Cambiar imagen</strong>
+                          <input type="file" name="reemplazar_imagen[<?= (int) $foto['id'] ?>]"
+                                 accept="image/jpeg,image/png,image/webp" data-photo-replacement>
+                          <small>JPG, PNG o WEBP. Máximo 5 MB.</small>
+                        </label>
+                      <?php endforeach; ?>
+                    </div>
                   </div>
                 </article>
               <?php endforeach; ?>
