@@ -33,9 +33,10 @@ foreach (['clientes', 'ventas', 'creditos', 'inventario', 'motos'] as $pagina) {
 }
 
 foreach (['pedidos.php', 'consulta-dni.php', 'asistente.php'] as $api) {
-    [$estado] = solicitar($base . '/api/' . $api, 'POST', '{}');
-    $correcto = $estado === 403;
-    echo ($correcto ? 'OK' : 'ERROR') . " - $api rechaza solicitud sin CSRF (HTTP $estado)\n";
+    [$estado] = solicitar($base . '/api/' . $api, 'POST', '{}', "X-Requested-With: XMLHttpRequest\r\n");
+    $esperado = $api === 'consulta-dni.php' ? 401 : 403;
+    $correcto = $estado === $esperado;
+    echo ($correcto ? 'OK' : 'ERROR') . " - $api rechaza solicitud sin autorización o CSRF (HTTP $estado)\n";
     $errores += $correcto ? 0 : 1;
 }
 
@@ -60,12 +61,22 @@ $errores += $correcto ? 0 : 1;
 
 // Las cabeceras del navegador se pueden imitar: no deben sustituir sesión, permiso ni CSRF.
 $cabecerasFalsas = "X-Requested-With: XMLHttpRequest\r\n"
-    . "Origin: http://localhost\r\n"
+    . "Origin: ".parse_url($base, PHP_URL_SCHEME).'://'.parse_url($base, PHP_URL_HOST).(parse_url($base, PHP_URL_PORT) ? ':'.parse_url($base, PHP_URL_PORT) : '')."\r\n"
     . "Sec-Fetch-Site: same-origin\r\n"
     . "Sec-Fetch-Mode: cors\r\n";
 [$estado] = solicitar($base.'/api/consulta-dni.php', 'POST', 'dni=12345678&_csrf=falso', $cabecerasFalsas);
 $correcto = $estado === 401;
 echo ($correcto ? 'OK' : 'ERROR')." - cabeceras falsificadas no autorizan consulta DNI (HTTP $estado)\n";
+$errores += $correcto ? 0 : 1;
+
+[$estado] = solicitar($base.'/api/pedidos.php?request_id=00000000-0000-4000-8000-000000000000', 'GET', '', $ajax);
+$correcto = $estado === 404;
+echo ($correcto ? 'OK' : 'ERROR')." - pedido ajeno no se expone por identificador (HTTP $estado)\n";
+$errores += $correcto ? 0 : 1;
+
+[$estado] = solicitar($base.'/api/mercado-pago-webhook.php?data_id=seguridad-prueba', 'POST', '{}', "X-Request-Id: prueba\r\nX-Signature: ts=1,v1=incorrecta\r\n");
+$correcto = $estado === 401;
+echo ($correcto ? 'OK' : 'ERROR')." - webhook rechaza firma inválida (HTTP $estado)\n";
 $errores += $correcto ? 0 : 1;
 
 [$estado, , $cabeceras] = solicitar($base.'/api/catalogo.php?buscar=yamaha', 'GET', '', $ajax);
