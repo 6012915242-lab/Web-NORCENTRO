@@ -20,12 +20,17 @@ use App\Middlewares\SeguridadMiddleware;
 ApiMiddleware::iniciar();
 ApiMiddleware::exigirMetodo(['POST']);
 ApiMiddleware::exigirPeticionDelSitio();
-ApiMiddleware::validarCsrf($_POST['_csrf'] ?? null, 'La sesión del formulario venció. Recarga la página.');
 
 try {
     $conexion = BaseDatos::conectar();
-    $usuario = ApiMiddleware::exigirSesion($conexion, 'Inicia sesión para consultar un DNI.');
-    ApiMiddleware::exigirPermiso($conexion, $usuario, 'clientes.gestionar', 'No tienes permiso para consultar clientes.');
+    // Sesión y permiso son la protección principal; las cabeceras AJAX no autorizan por sí solas.
+    $usuario = ApiMiddleware::exigirOperacionAutenticada(
+        $conexion,
+        'clientes.gestionar',
+        'Inicia sesión para consultar un DNI.',
+        'No tienes permiso para consultar clientes.'
+    );
+    ApiMiddleware::validarCsrf($_POST['_csrf'] ?? null, 'La sesión del formulario venció. Recarga la página.');
     ApiMiddleware::limitarPeticiones('consulta_dni', 10, 60);
 
     (new AuditoriaMiddleware(new AuditoriaDAO($conexion)))->registrar($usuario, 'consultar_dni', 'clientes');
