@@ -295,7 +295,7 @@ $esAdministrador = $usuarioPuede('motos.gestionar');
                 <td>
                   <div class="actions">
                     <a href="index.php?page=motos&amp;edit=<?= (int) $moto['id'] ?>">Editar</a>
-                    <form method="post" onsubmit="return confirm('¿Desactivar este modelo?')">
+                    <form method="post" data-confirmar="¿Desactivar este modelo?">
                       <?= Herramientas::campoCsrf() ?>
                       <input type="hidden" name="action" value="desactivar_moto">
                       <input type="hidden" name="id" value="<?= (int) $moto['id'] ?>">

@@ -111,7 +111,7 @@ $puedeDesactivarCliente = $usuarioPuede('clientes.desactivar');
                   <a href="index.php?page=ventas&amp;cliente_id=<?= (int) $registroCliente['id'] ?>">Nueva venta</a>
                   <a href="index.php?page=clientes&amp;edit=<?= (int) $registroCliente['id'] ?>">Editar</a>
                   <?php if ($puedeDesactivarCliente): ?>
-                    <form method="post" onsubmit="return confirm('¿Desactivar este cliente?')">
+                    <form method="post" data-confirmar="¿Desactivar este cliente?">
                       <?= Herramientas::campoCsrf() ?>
                       <input type="hidden" name="action" value="desactivar_cliente">
                       <input type="hidden" name="id" value="<?= (int) $registroCliente['id'] ?>">

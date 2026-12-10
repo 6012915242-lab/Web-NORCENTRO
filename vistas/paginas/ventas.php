@@ -57,7 +57,7 @@ use App\Configuracion\Herramientas;
       <strong>Garantía y atención</strong>
       <p>Garantía de la motocicleta: 2 años o 36 000 km. Consulta los términos y condiciones con Norcentro.</p>
     </div>
-    <button type="button" class="button primary comprobante-imprimir" onclick="window.print()">Imprimir comprobante</button>
+    <button type="button" class="button primary comprobante-imprimir" data-imprimir>Imprimir comprobante</button>
   </section>
 <?php endif; ?>
 <div class="split-layout sales-layout">

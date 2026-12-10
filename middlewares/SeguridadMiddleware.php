@@ -20,12 +20,12 @@ final class SeguridadMiddleware
             'inicio_sesion',
             $direccionIp,
             10,
-            15 * 60
+            2 * 60
         );
 
         if (! $permitido) {
             throw new \DomainException(
-                'Demasiados intentos de inicio de sesión desde esta red. Intenta nuevamente en 15 minutos.'
+                'Demasiados intentos de inicio de sesión desde esta red. Intenta nuevamente en 2 minutos.'
             );
         }
     }

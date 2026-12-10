@@ -27,7 +27,7 @@ if ($usuarioPuede('inventario.gestionar')) {
 </div>
 <div class="smart-actions"><?php if ($usuarioPuede('ventas.registrar')): ?><form method="get" action="index.php"><input type="hidden" name="page" value="dashboard">
 <label class="smart-sr" for="smart-period">Periodo de ventas</label>
-<select id="smart-period" name="meses" onchange="this.form.submit()"> <?php foreach([3,6,12] as $n): ?><option value="<?= $n ?>" <?= $a['meses']===$n?'selected':'' ?>>Últimos <?= $n ?> meses</option><?php endforeach; ?></select>
+<select id="smart-period" name="meses" data-enviar-al-cambiar> <?php foreach([3,6,12] as $n): ?><option value="<?= $n ?>" <?= $a['meses']===$n?'selected':'' ?>>Últimos <?= $n ?> meses</option><?php endforeach; ?></select>
 <noscript><button type="submit">Aplicar</button>
 </noscript>
 </form><?php endif; ?><?php if($usuarioPuede('ventas.registrar')): ?><a class="button primary" href="index.php?page=ventas">+ Nueva venta</a><?php endif; ?></div>

@@ -1,5 +1,17 @@
 // Actualiza la selección de venta, la cotización y los controles del panel.
 (() => {
+  document.querySelectorAll('form[data-confirmar]').forEach((formulario) => {
+    formulario.addEventListener('submit', (evento) => {
+      if (!window.confirm(formulario.dataset.confirmar)) evento.preventDefault();
+    });
+  });
+  document.querySelectorAll('[data-enviar-al-cambiar]').forEach((campo) => {
+    campo.addEventListener('change', () => campo.form?.requestSubmit());
+  });
+  document.querySelectorAll('[data-imprimir]').forEach((boton) => {
+    boton.addEventListener('click', () => window.print());
+  });
+
   document.querySelectorAll('[data-filtrar-selector]').forEach((buscador) => {
     const selector = document.getElementById(buscador.dataset.filtrarSelector);
     if (!selector) return;
