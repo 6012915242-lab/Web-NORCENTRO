@@ -35,6 +35,7 @@ use App\Configuracion\Herramientas;
   <?php endif; ?>
 
   <link rel="stylesheet" href="css/mobile-first.css?v=20261210-1">
+  <link rel="stylesheet" href="css/volver-arriba.css?v=1">
 </head>
 
 <body class="page-<?= Herramientas::escaparHtml($pagina) ?><?= $mensajeError ? ' page-error' : '' ?>">
@@ -521,6 +522,16 @@ $pieCompleto = !($usuarioActual && !in_array(
 <?php if ($pagina === 'clientes'): ?>
   <script src="js/consulta-dni.js?v=20261209-seguridad-api" defer></script>
 <?php endif; ?>
+
+<button type="button"
+        id="volver-arriba"
+        class="volver-arriba"
+        title="Volver arriba"
+        aria-label="Volver arriba">
+    &#8593;
+</button>
+
+<script src="js/volver-arriba.js?v=1" defer></script>
 
 </body>
 </html>
