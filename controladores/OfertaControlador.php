@@ -8,6 +8,7 @@ use App\AccesoDatos\OfertaDAO;
 use App\Configuracion\Herramientas;
 use App\Servicios\GestionOfertasServicio;
 use DomainException;
+use PDOException;
 
 /** Controlador delgado de ofertas: delega las reglas de precios y fechas en GestionOfertasServicio. */
 final class OfertaControlador
@@ -28,6 +29,11 @@ final class OfertaControlador
             Herramientas::mostrarAviso('success', 'Oferta registrada. El banner público se actualizará según sus fechas.');
         } catch (DomainException $error) {
             Herramientas::mostrarAviso('error', $error->getMessage());
+        } catch (PDOException $error) {
+            if ((int) ($error->errorInfo[1] ?? 0) !== 1062 || ! str_contains($error->getMessage(), 'uq_oferta_moto_titulo_inicio')) {
+                throw $error;
+            }
+            Herramientas::mostrarAviso('error', 'Ya existe una oferta para esta moto con el mismo título y fecha de inicio. Edita la oferta existente o cambia el título o la fecha.');
         }
 
         Herramientas::redirigir('ofertas');
@@ -40,6 +46,11 @@ final class OfertaControlador
             Herramientas::mostrarAviso('success', 'Oferta actualizada correctamente.');
         } catch (DomainException $error) {
             Herramientas::mostrarAviso('error', $error->getMessage());
+        } catch (PDOException $error) {
+            if ((int) ($error->errorInfo[1] ?? 0) !== 1062 || ! str_contains($error->getMessage(), 'uq_oferta_moto_titulo_inicio')) {
+                throw $error;
+            }
+            Herramientas::mostrarAviso('error', 'Ya existe una oferta para esta moto con el mismo título y fecha de inicio. Edita la oferta existente o cambia el título o la fecha.');
         }
 
         Herramientas::redirigir('ofertas');
