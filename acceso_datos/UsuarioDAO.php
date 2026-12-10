@@ -55,13 +55,13 @@ final class UsuarioDAO extends ModeloBaseORM
         );
     }
 
-    /** Bloquea la cuenta durante 15 minutos al llegar a cinco fallos. */
+    /** Bloquea la cuenta durante 2 minutos al llegar a cinco fallos. */
     public function registrarFallo(int $usuarioId): void
     {
         $this->ejecutar(
             'UPDATE usuarios
              SET bloqueado_hasta = CASE
-                     WHEN intentos_fallidos + 1 >= 5 THEN DATE_ADD(NOW(), INTERVAL 15 MINUTE)
+                     WHEN intentos_fallidos + 1 >= 5 THEN DATE_ADD(NOW(), INTERVAL 2 MINUTE)
                      ELSE bloqueado_hasta
                  END,
                  intentos_fallidos = intentos_fallidos + 1

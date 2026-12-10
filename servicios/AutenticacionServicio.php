@@ -34,7 +34,7 @@ final class AutenticacionServicio
 
         if ($usuario->estaBloqueado()) {
             $usuarioDAO->registrarIntento($nombreUsuario, $direccionIp, false, 'Cuenta bloqueada temporalmente');
-            throw new DomainException('La cuenta está bloqueada temporalmente. Intenta nuevamente en 15 minutos.');
+            throw new DomainException('La cuenta está bloqueada temporalmente. Intenta nuevamente en 2 minutos.');
         }
 
         /** Comprueba la contraseña contra el hash guardado. */
