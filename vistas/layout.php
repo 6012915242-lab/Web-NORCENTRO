@@ -40,6 +40,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/cargando.css?v=1">
   <link rel="stylesheet" href="css/seguridad-clave.css?v=1">
   <link rel="stylesheet" href="css/contador-caracteres.css?v=1">
+  <link rel="stylesheet" href="css/confirmacion.css?v=1">
 </head>
 
 <body class="page-<?= Herramientas::escaparHtml($pagina) ?><?= $mensajeError ? ' page-error' : '' ?>">
@@ -92,11 +93,19 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
         <a href="index.php?page=dashboard">Ir al panel</a>
         <a href="index.php?page=cambiar_clave">Cambiar mi contraseña</a>
 
-        <form method="post" class="inline-form">
-          <?= Herramientas::campoCsrf() ?>
-          <input type="hidden" name="action" value="cerrar_sesion">
-          <button class="link-button">Cerrar sesión</button>
-        </form>
+        <form method="post"
+      class="inline-form"
+      data-titulo="Cerrar sesión"
+      data-confirmar="¿Estás seguro de que deseas cerrar tu sesión?"
+      data-boton="Cerrar sesión">
+
+    <?= Herramientas::campoCsrf() ?>
+
+    <input type="hidden" name="action" value="cerrar_sesion">
+
+    <button class="link-button">Cerrar sesión</button>
+
+</form>
 
       <?php else: ?>
 
@@ -539,6 +548,48 @@ $pieCompleto = !($usuarioActual && !in_array(
 <script src="js/volver-arriba.js?v=1" defer></script>
 <script src="js/seguridad-clave.js?v=1" defer></script>
 <script src="js/contador-caracteres.js?v=1" defer></script>
+<dialog class="ventana-confirmacion"
+        id="ventana-confirmacion"
+        aria-labelledby="confirmacion-titulo"
+        aria-describedby="confirmacion-mensaje">
+
+    <div class="confirmacion-contenido">
+
+        <div class="confirmacion-icono" aria-hidden="true">
+            !
+        </div>
+
+        <h2 class="confirmacion-titulo"
+            id="confirmacion-titulo">
+            Confirmar acción
+        </h2>
+
+        <p class="confirmacion-mensaje"
+           id="confirmacion-mensaje">
+            ¿Estás seguro de realizar esta acción?
+        </p>
+
+        <div class="confirmacion-botones">
+
+            <button type="button"
+                    class="confirmacion-cancelar"
+                    id="confirmacion-cancelar">
+                Cancelar
+            </button>
+
+            <button type="button"
+                    class="confirmacion-aceptar"
+                    id="confirmacion-aceptar">
+                Confirmar
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<script src="js/confirmacion.js?v=1" defer></script>
 
 </body>
 </html>
