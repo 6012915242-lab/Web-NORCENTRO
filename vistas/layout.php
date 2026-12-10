@@ -40,6 +40,7 @@ use App\Configuracion\Herramientas;
   <link rel="stylesheet" href="css/seguridad-clave.css?v=1">
   <link rel="stylesheet" href="css/contador-caracteres.css?v=1">
   <link rel="stylesheet" href="css/confirmacion.css?v=1">
+  <link rel="stylesheet" href="css/conexion.css?v=1">
 </head>
 
 <body class="page-<?= Herramientas::escaparHtml($pagina) ?><?= $mensajeError ? ' page-error' : '' ?>">
@@ -737,5 +738,39 @@ $pieCompleto = !($usuarioActual && !in_array(
 <script src="js/contador-caracteres.js?v=1" defer></script>
 <script src="js/confirmacion.js?v=2" defer></script>
 
+<!-- Aviso de conexión -->
+<div class="aviso-conexion"
+     id="aviso-conexion"
+     role="status"
+     aria-live="polite"
+     hidden>
+
+    <div class="conexion-icono"
+         id="conexion-icono"
+         aria-hidden="true">
+    </div>
+
+    <div class="conexion-contenido">
+
+        <strong class="conexion-titulo"
+                id="conexion-titulo">
+        </strong>
+
+        <p class="conexion-mensaje"
+           id="conexion-mensaje">
+        </p>
+
+    </div>
+
+    <button type="button"
+            class="cerrar-aviso-conexion"
+            id="cerrar-aviso-conexion"
+            aria-label="Cerrar aviso">
+        &times;
+    </button>
+
+</div>
+
+<script src="js/conexion.js?v=1" defer></script>
 </body>
 </html>
