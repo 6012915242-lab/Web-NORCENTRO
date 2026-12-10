@@ -144,11 +144,19 @@ $paginaActivaMenu = $pagina === 'moto' ? 'catalogo' : $pagina;
         <?= Herramientas::escaparHtml($usuarioActual['rol']) ?>
       </a>
 
-      <form method="post" class="inline-form nc-escritorio">
-        <?= Herramientas::campoCsrf() ?>
-        <input type="hidden" name="action" value="cerrar_sesion">
-        <button class="link-button">Salir</button>
-      </form>
+      <form method="post"
+      class="inline-form nc-escritorio"
+      data-titulo="Cerrar sesión"
+      data-confirmar="¿Estás seguro de que deseas cerrar tu sesión?"
+      data-boton="Salir">
+
+    <?= Herramientas::campoCsrf() ?>
+
+    <input type="hidden" name="action" value="cerrar_sesion">
+
+    <button class="link-button">Salir</button>
+
+</form>
 
     <?php else: ?>
 
