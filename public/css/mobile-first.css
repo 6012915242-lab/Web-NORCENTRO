@@ -1,0 +1,188 @@
+/* Estilos para celulares */
+@media (max-width: 767px) {
+
+    /* Cabecera */
+    html body .nc-header,
+    html body.page-inicio .nc-header {
+        position: relative;
+        inset: auto;
+        height: 64px;
+        padding: 0 14px;
+        background: #17191d;
+        gap: 10px;
+    }
+
+    html body .nc-header .brand-logo {
+        display: block;
+        width: auto;
+        height: 36px;
+        max-width: 46vw;
+        object-fit: contain;
+    }
+
+    html body .nc-header .brand-emblema {
+        display: none;
+    }
+
+    html body .nc-header .top-action {
+        gap: 10px;
+    }
+
+    html body .nc-header .main-nav {
+        justify-content: flex-start;
+    }
+
+    /* Portada de inicio */
+    html body.page-inicio .home-hero {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+
+    html body.page-inicio .home-slide.cover-slide {
+        position: relative;
+        inset: auto;
+        background: #101116;
+        padding: 0;
+    }
+
+    html body.page-inicio .home-slide.cover-slide::before {
+        content: '';
+        display: block;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: clamp(210px, 58vw, 360px);
+        background: linear-gradient(0deg, #101116 0%, transparent 35%),
+                    url('../img/portada-ns400z.png') center 55% / cover no-repeat;
+        pointer-events: none;
+    }
+
+    html body.page-inicio .home-slide .home-hero-copy,
+    html body.page-inicio .home-hero > .home-hero-copy {
+        position: relative;
+        inset: auto;
+        transform: none;
+        width: auto;
+        max-width: none;
+        padding: 8px 20px 26px;
+    }
+
+    html body.page-inicio .home-kicker {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    html body.page-inicio .home-hero h1 {
+        font-size: clamp(30px, 8vw, 48px);
+        line-height: 1.04;
+        letter-spacing: -1px;
+    }
+
+    html body.page-inicio .home-hero-copy > p {
+        font-size: 15px;
+        line-height: 1.55;
+        margin: 12px 0 18px;
+        max-width: none;
+    }
+
+    /* Botones de inicio */
+    html body.page-inicio .home-hero-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    html body.page-inicio .home-hero-actions .button,
+    html body.page-inicio .home-hero-link {
+        width: 100%;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    html body.page-inicio .home-hero-link {
+        border: 1px solid #ffffff40;
+    }
+
+    html body.page-inicio .home-hero-note {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+        font-size: 12px;
+    }
+
+    /* Tarjetas de motos */
+    html body .home-highlights-heading {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    html body .home-highlight-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    html body .home-highlight-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html body .home-highlight-image {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    html body .home-highlight-image img {
+        max-height: 100%;
+        width: 100%;
+        object-fit: contain;
+    }
+
+    html body .home-highlight-copy {
+        padding: 12px;
+    }
+
+    html body .home-highlight-copy > p {
+        font-size: 12px;
+    }
+
+    html body .home-highlight-bottom {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    html body .home-highlight-bottom > a {
+        font-size: 12px;
+    }
+
+    /* Asistente virtual */
+    html body .asistente {
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    html body .asistente-abrir {
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    html body .asistente-panel:not([hidden]) {
+        width: min(360px, calc(100vw - 24px));
+        max-height: calc(100dvh - 80px);
+    }
+}
+
+/* Dos tarjetas en celulares con pantallas más grandes */
+@media (min-width: 420px) and (max-width: 767px) {
+    html body .home-highlight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
