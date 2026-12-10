@@ -14,27 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let formularioPendiente = null;
     let botonPendiente = null;
 
-    const formulariosConfirmados = new WeakSet();
-
-    function abrirConfirmacion(formulario, boton) {
-
-        formularioPendiente = formulario;
-        botonPendiente = boton;
-
-        titulo.textContent =
-            formulario.dataset.titulo || 'Confirmar acción';
-
-        mensaje.textContent =
-            formulario.dataset.confirmar ||
-            '¿Estás seguro de realizar esta acción?';
-
-        aceptar.textContent =
-            formulario.dataset.boton || 'Confirmar';
-
-        ventana.showModal();
-
-        cancelar.focus();
-    }
+    const confirmados = new WeakSet();
 
     document.addEventListener('submit', function (evento) {
 
@@ -44,30 +24,44 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        if (!formulario.hasAttribute('data-confirmar')) {
+        if (!formulario.hasAttribute('data-confirmacion-personalizada')) {
             return;
         }
 
-        if (formulariosConfirmados.has(formulario)) {
-            formulariosConfirmados.delete(formulario);
-            return;
-        }
-
-        if (evento.defaultPrevented) {
+        if (confirmados.has(formulario)) {
             return;
         }
 
         evento.preventDefault();
+        evento.stopImmediatePropagation();
 
         if (ventana.open) {
             return;
         }
 
-        abrirConfirmacion(formulario, evento.submitter);
+        formularioPendiente = formulario;
+        botonPendiente = evento.submitter;
 
-    });
+        titulo.textContent =
+            formulario.dataset.titulo || 'Confirmar acción';
+
+        mensaje.textContent =
+            formulario.dataset.confirmacionPersonalizada ||
+            '¿Estás seguro de realizar esta acción?';
+
+        aceptar.textContent =
+            formulario.dataset.boton || 'Confirmar';
+
+        ventana.showModal();
+
+        cancelar.focus();
+
+    }, true);
 
     cancelar.addEventListener('click', function () {
+
+        formularioPendiente = null;
+        botonPendiente = null;
 
         ventana.close();
 
@@ -82,12 +76,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const formulario = formularioPendiente;
         const boton = botonPendiente;
 
-        ventana.close();
-
         formularioPendiente = null;
         botonPendiente = null;
 
-        formulariosConfirmados.add(formulario);
+        ventana.close();
+
+        confirmados.add(formulario);
 
         try {
 
@@ -99,13 +93,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         } finally {
 
-            formulariosConfirmados.delete(formulario);
+            confirmados.delete(formulario);
 
         }
 
     });
 
-    ventana.addEventListener('close', function () {
+    ventana.addEventListener('cancel', function () {
 
         formularioPendiente = null;
         botonPendiente = null;
