@@ -80,7 +80,9 @@ Navegador ──► public/index.php (Front Controller)
 - **Inyección SQL:** solo consultas preparadas; los nombres de columnas del ORM se validan.
 - **Sesiones:** cookies `HttpOnly` y `SameSite`, regeneración del id al iniciar sesión, cierre por inactividad y sesión persistida en BD.
 - **RBAC:** permisos por rol guardados en la BD (`roles`, `permisos`, `rol_permisos`), aplicados a páginas, acciones y APIs.
-- **Cabeceras HTTP:** `X-Frame-Options`, `X-Content-Type-Options`, `Content-Security-Policy` y `Referrer-Policy`.
+- **Cabeceras HTTP y CSP:** `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` y una CSP con
+  `default-src 'self'`; scripts y conexiones solo del sitio; estilos propios/Google Fonts; imágenes locales o
+  `data:`; y marcos limitados a Google Maps. En HTTPS añade `upgrade-insecure-requests` y HSTS.
 - **Auditoría:** cada acción y cada acceso denegado se registran en `auditoria_seguridad`.
 - **APIs solo para el propio sitio:** `ApiMiddleware::exigirPeticionDelSitio()` rechaza con 403 abrir un
   endpoint directamente en el navegador, las peticiones de otros dominios (`Sec-Fetch-Site`, `Origin`) y
