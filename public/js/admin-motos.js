@@ -25,26 +25,55 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const bindGroup = (group) => {
-    const fileInput = group.querySelector('input[type="file"]');
+    const grid = group.querySelector("[data-new-photos]");
     const counter = group.querySelector("[data-file-count]");
+    const addPhoto = group.querySelector("[data-add-photo]");
     const removeButton = group.querySelector("[data-remove-color]");
-
-    fileInput?.addEventListener("change", () => {
-      const total = fileInput.files?.length || 0;
-
-      if (total > 10) {
-        fileInput.value = "";
-        counter.textContent = "Máximo 10 fotografías por color.";
-        counter.classList.add("error-text");
-        return;
-      }
-
-      counter.classList.remove("error-text");
-      counter.textContent =
-        total > 0
-          ? `${total} fotografía(s) seleccionada(s).`
-          : "Selecciona entre 1 y 10 fotografías.";
-    });
+    const name = group.querySelector('input[name$="[nombre]"]');
+    const refresh = () => {
+      const slots = [...grid.children];
+      const files = slots.filter(slot => slot.querySelector("input").files.length);
+      slots.forEach((slot, i) => {
+        slot.querySelector("strong").textContent = `Imagen ${i + 1}`;
+        slot.querySelector("button").disabled = slots.length === 1;
+        slot.querySelector("input").required = i === 0 && files.length === 0 && (name.required || name.value.trim() !== "");
+      });
+      addPhoto.disabled = slots.length >= 10;
+      counter.textContent = `${files.length} de 10 fotografías seleccionadas.`;
+    };
+    const addSlot = () => {
+      if (grid.children.length >= 10) return;
+      const slot = document.createElement("div");
+      slot.className = "nc-new-slot";
+      slot.innerHTML = '<strong></strong><div class="nc-new-placeholder">Vista previa</div><img hidden alt="Vista previa"><label>Seleccionar imagen<input type="file" accept="image/jpeg,image/png,image/webp" name="imagenes_color[0][]"></label><button type="button" class="button subtle">Quitar</button>';
+      const input = slot.querySelector("input");
+      const preview = slot.querySelector("img");
+      const placeholder = slot.querySelector(".nc-new-placeholder");
+      input.name = `imagenes_color[${name.name.match(/\[(\d+)\]/)[1]}][]`;
+      let url;
+      input.addEventListener("change", () => {
+        if (url) URL.revokeObjectURL(url);
+        const file = input.files[0];
+        if (file && (file.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(file.type))) {
+          input.value = "";
+          alert("Selecciona una imagen JPG, PNG o WEBP de máximo 5 MB.");
+        }
+        url = input.files[0] ? URL.createObjectURL(input.files[0]) : null;
+        if (url) preview.src = url; else preview.removeAttribute("src");
+        preview.hidden = !url;
+        placeholder.hidden = !!url;
+        refresh();
+      });
+      slot.querySelector("button").addEventListener("click", () => {
+        if (url) URL.revokeObjectURL(url);
+        slot.remove(); refresh();
+      });
+      grid.appendChild(slot); refresh();
+    };
+    grid.replaceChildren();
+    addPhoto.addEventListener("click", addSlot);
+    name.addEventListener("input", refresh);
+    for (let i = 0; i < 3; i++) addSlot();
 
     removeButton?.addEventListener("click", () => {
       group.remove();
@@ -83,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const template = groups[0];
     const clone = template.cloneNode(true);
 
+    clone.querySelector("[data-new-photos]").replaceChildren();
     clone.querySelectorAll("input").forEach((input) => {
       if (input.type === "color") {
         input.value = "#cccccc";
