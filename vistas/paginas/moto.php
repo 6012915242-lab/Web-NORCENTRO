@@ -227,7 +227,6 @@ use App\Configuracion\Herramientas;
                             </tbody>
                         </table>
                     </div>
-                    <small>Precios y disponibilidad deben confirmarse con Norcentro.</small>
                 </div>
             <?php endif; ?>
         </section>
