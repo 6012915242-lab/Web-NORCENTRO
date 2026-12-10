@@ -137,7 +137,7 @@ final class MotoDAO extends ModeloBaseORM
         $marcadores = implode(', ', array_fill(0, count($identificadores), '?'));
         $consulta = $this->preparar("
             SELECT c.moto_id, c.id AS color_id, c.nombre, c.codigo_hex,
-                    i.ruta, i.texto_alt
+                    i.id AS imagen_id, i.ruta, i.texto_alt
             FROM moto_colores c
             JOIN moto_color_imagenes i ON i.color_id = c.id
             WHERE c.moto_id IN ($marcadores)
@@ -159,6 +159,7 @@ final class MotoDAO extends ModeloBaseORM
             }
 
             $coloresPorMoto[$idMoto][$idColor]['imagenes'][] = [
+                'id' => (int) $fila['imagen_id'],
                 'ruta' => $fila['ruta'],
                 'texto_alt' => $fila['texto_alt'],
             ];
@@ -222,9 +223,27 @@ final class MotoDAO extends ModeloBaseORM
         });
     }
 
-    public function actualizarConGaleria(int $id, array $datos, array $colores): void
+    public function actualizarConGaleria(int $id, array $datos, array $colores, array $reemplazos = []): void
     {
-        $this->ejecutarEnTransaccion(function () use ($id, $datos, $colores): void {
+        $this->ejecutarEnTransaccion(function () use ($id, $datos, $colores, $reemplazos): void {
+            foreach ($reemplazos as $imagenId => $ruta) {
+                $consulta = $this->preparar(
+                    'SELECT i.ruta FROM moto_color_imagenes i JOIN moto_colores c ON c.id = i.color_id
+                     WHERE i.id = :imagen_id AND c.moto_id = :moto_id FOR UPDATE',
+                    ['imagen_id' => $imagenId, 'moto_id' => $id]
+                );
+                $anterior = $consulta->fetchColumn();
+                if ($anterior === false) {
+                    throw new \DomainException('La fotografía no pertenece a esta motocicleta.');
+                }
+                $this->preparar(
+                    'UPDATE moto_color_imagenes SET ruta = :ruta WHERE id = :imagen_id',
+                    ['ruta' => $ruta, 'imagen_id' => $imagenId]
+                );
+                if ($datos['imagen'] === $anterior) {
+                    $datos['imagen'] = $ruta;
+                }
+            }
             $this->actualizar($id, $datos);
             $this->guardarGaleriaColores($id, $colores);
         });
@@ -419,7 +438,7 @@ final class MotoDAO extends ModeloBaseORM
             $bloqueo = $this->conexion->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite' ? '' : ' FOR UPDATE';
             $consulta = $this->preparar(
                 "SELECT m.id FROM motos m JOIN marcas ma ON ma.id = m.marca_id
-                 WHERE m.id = :id AND m.estado = 'Activo' AND ma.estado = 'Activo'".$bloqueo,
+                WHERE m.id = :id AND m.estado = 'Activo' AND ma.estado = 'Activo'".$bloqueo,
                 ['id' => $idMoto]
             );
             if (! $consulta->fetchColumn()) {
