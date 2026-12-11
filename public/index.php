@@ -157,8 +157,13 @@ try {
                 (string) $cliente['estado'], (string) $cliente['creado_en'],
             ], $datos->clientes->listar($busqueda));
             $auditoria->registrar($usuarioActual, 'exportar_clientes', $pagina);
-            $reporte->descargar('reporte-clientes', 'Clientes', 'Reporte de clientes - Norcentro',
-                ['ID', 'DNI', 'Nombres', 'Apellidos', 'Teléfono', 'Correo', 'Dirección', 'Estado', 'Registrado el'], $filas);
+            $reporte->descargar(
+                'reporte-clientes',
+                'Clientes',
+                'Reporte de clientes - Norcentro',
+                ['ID', 'DNI', 'Nombres', 'Apellidos', 'Teléfono', 'Correo', 'Dirección', 'Estado', 'Registrado el'],
+                $filas
+            );
         }
         if ($pagina === 'inventario') {
             $busqueda = mb_substr(trim((string) ($_GET['inventario_q'] ?? '')), 0, 100);
@@ -169,8 +174,13 @@ try {
                 (string) $unidad['codigo_serie'], (string) $unidad['estado'],
             ], $datos->motos->inventario($busqueda, $estado));
             $auditoria->registrar($usuarioActual, 'exportar_inventario', $pagina);
-            $reporte->descargar('reporte-inventario', 'Inventario', 'Reporte de inventario - Norcentro',
-                ['ID de unidad', 'Marca', 'Modelo', 'Código de serie', 'Estado'], $filas);
+            $reporte->descargar(
+                'reporte-inventario',
+                'Inventario',
+                'Reporte de inventario - Norcentro',
+                ['ID de unidad', 'Marca', 'Modelo', 'Código de serie', 'Estado'],
+                $filas
+            );
         }
         if ($pagina === 'creditos') {
             $busqueda = mb_substr(trim((string) ($_GET['buscar_credito'] ?? '')), 0, 100);
@@ -182,9 +192,14 @@ try {
                 (float) $credito['saldo'], (string) $credito['estado'], (string) $credito['creado_en'],
             ], $datos->ventas->creditos($busqueda));
             $auditoria->registrar($usuarioActual, 'exportar_creditos', $pagina);
-            $reporte->descargar('reporte-creditos', 'Créditos', 'Reporte de créditos - Norcentro',
+            $reporte->descargar(
+                'reporte-creditos',
+                'Créditos',
+                'Reporte de créditos - Norcentro',
                 ['ID crédito', 'N.º venta', 'DNI', 'Cliente', 'Marca', 'Modelo', 'Inicial (S/)',
-                    'Monto financiado (S/)', 'N.º cuotas', 'Saldo (S/)', 'Estado', 'Registrado el'], $filas);
+                    'Monto financiado (S/)', 'N.º cuotas', 'Saldo (S/)', 'Estado', 'Registrado el'],
+                $filas
+            );
         }
         if ($pagina === 'usuarios') {
             $filas = array_map(static fn (array $evento): array => [
@@ -194,8 +209,13 @@ try {
                 (string) $evento['direccion_ip'], (string) $evento['resultado'],
             ], $datos->auditoria->listarParaReporte());
             $auditoria->registrar($usuarioActual, 'exportar_auditoria', $pagina);
-            $reporte->descargar('reporte-auditoria', 'Auditoría', 'Reporte de auditoría - Norcentro',
-                ['ID', 'Fecha y hora', 'Responsable', 'Usuario', 'Acción', 'Recurso', 'Método', 'Dirección IP', 'Resultado'], $filas);
+            $reporte->descargar(
+                'reporte-auditoria',
+                'Auditoría',
+                'Reporte de auditoría - Norcentro',
+                ['ID', 'Fecha y hora', 'Responsable', 'Usuario', 'Acción', 'Recurso', 'Método', 'Dirección IP', 'Resultado'],
+                $filas
+            );
         }
     }
     $auditoria->registrar($usuarioActual, 'visita', $pagina);

@@ -16,8 +16,8 @@ final class MotoDAO extends ModeloBaseORM
     protected const ENTIDAD = Moto::class;
 
     public function listar(string $buscar = ''): array
-{
-    $consultaSQL = "
+    {
+        $consultaSQL = "
         SELECT m.*, ma.nombre AS marca,
             (SELECT COUNT(*) FROM unidades_moto u
                 WHERE u.moto_id = m.id
@@ -28,25 +28,25 @@ final class MotoDAO extends ModeloBaseORM
         WHERE m.estado = 'Activo' AND ma.estado = 'Activo'
     ";
 
-    $parametros = [];
+        $parametros = [];
 
-    if ($buscar !== '') {
-        $consultaSQL .= ' AND (ma.nombre LIKE :term1 OR m.modelo LIKE :term2)';
+        if ($buscar !== '') {
+            $consultaSQL .= ' AND (ma.nombre LIKE :term1 OR m.modelo LIKE :term2)';
 
-        $terminoBusqueda = '%' . $buscar . '%';
+            $terminoBusqueda = '%' . $buscar . '%';
 
-        $parametros = [
-            'term1' => $terminoBusqueda,
-            'term2' => $terminoBusqueda
-        ];
+            $parametros = [
+                'term1' => $terminoBusqueda,
+                'term2' => $terminoBusqueda
+            ];
+        }
+
+        $consultaSQL .= ' ORDER BY ma.nombre, m.modelo';
+
+        $consulta = $this->preparar($consultaSQL, $parametros);
+
+        return $consulta->fetchAll();
     }
-
-    $consultaSQL .= ' ORDER BY ma.nombre, m.modelo';
-
-    $consulta = $this->preparar($consultaSQL, $parametros);
-
-    return $consulta->fetchAll();
-}
 
     public function obtener(int $id): ?array
     {

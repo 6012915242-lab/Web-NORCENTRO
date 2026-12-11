@@ -34,7 +34,7 @@ final class AsistenteServicio
                     'descripcion' => mb_substr((string) ($moto['descripcion'] ?? ''), 0, 1200),
                 ];
             }, $this->motos->listar());
-            return ['respuesta'=>(new GeminiServicio())->responder($mensaje,$catalogo,$historial), 'modo'=>'gemini'];
+            return ['respuesta'=>(new GeminiServicio())->responder($mensaje, $catalogo, $historial), 'modo'=>'gemini'];
         } catch (\Throwable $error) {
             $detalle = $error instanceof \RuntimeException && preg_match('/^Gemini HTTP \d+$/', $error->getMessage())
                 ? $error->getMessage()
@@ -112,9 +112,14 @@ final class AsistenteServicio
                 $precio = (float) ($oferta['precio_oferta'] ?? $moto['precio']);
                 $disponibles = (int) $moto['disponibles'];
 
-                return sprintf('%s %s: S/ %s%s. Unidades disponibles: %d. Consulta la ficha para ver colores y detalles.',
-                    $moto['marca'], $moto['modelo'], number_format($precio, 2, '.', ','),
-                    $oferta ? ' (oferta)' : '', $disponibles);
+                return sprintf(
+                    '%s %s: S/ %s%s. Unidades disponibles: %d. Consulta la ficha para ver colores y detalles.',
+                    $moto['marca'],
+                    $moto['modelo'],
+                    number_format($precio, 2, '.', ','),
+                    $oferta ? ' (oferta)' : '',
+                    $disponibles
+                );
             }
         }
         // Recomienda modelos disponibles basándose en la descripción registrada.

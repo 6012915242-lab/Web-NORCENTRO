@@ -128,15 +128,21 @@ final class UsuarioDAO extends ModeloBaseORM
             $rol = $this->idRolPorNombre($datos['rol']);
             if (! $rol) throw new \DomainException('El rol seleccionado no está disponible.');
             if ($id === 0) {
-                $this->ejecutar('INSERT INTO usuarios (rol_id, usuario, password_hash, nombre, estado, debe_cambiar_clave) VALUES (:rol, :usuario, :clave, :nombre, :estado, 1)',
-                    ['rol' => $rol, 'usuario' => $datos['usuario'], 'clave' => password_hash($datos['clave'], PASSWORD_DEFAULT), 'nombre' => $datos['nombre'], 'estado' => 'Activo']);
+                $this->ejecutar(
+                    'INSERT INTO usuarios (rol_id, usuario, password_hash, nombre, estado, debe_cambiar_clave) VALUES (:rol, :usuario, :clave, :nombre, :estado, 1)',
+                    ['rol' => $rol, 'usuario' => $datos['usuario'], 'clave' => password_hash($datos['clave'], PASSWORD_DEFAULT), 'nombre' => $datos['nombre'], 'estado' => 'Activo']
+                );
                 return;
             }
-            $this->ejecutar('UPDATE usuarios SET rol_id = :rol, nombre = :nombre, estado = :estado WHERE id = :id',
-                ['rol' => $rol, 'nombre' => $datos['nombre'], 'estado' => $datos['estado'], 'id' => $id]);
+            $this->ejecutar(
+                'UPDATE usuarios SET rol_id = :rol, nombre = :nombre, estado = :estado WHERE id = :id',
+                ['rol' => $rol, 'nombre' => $datos['nombre'], 'estado' => $datos['estado'], 'id' => $id]
+            );
             if ($datos['clave'] !== '') {
-                $this->ejecutar('UPDATE usuarios SET password_hash = :clave, debe_cambiar_clave = 1, intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id = :id',
-                    ['clave' => password_hash($datos['clave'], PASSWORD_DEFAULT), 'id' => $id]);
+                $this->ejecutar(
+                    'UPDATE usuarios SET password_hash = :clave, debe_cambiar_clave = 1, intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id = :id',
+                    ['clave' => password_hash($datos['clave'], PASSWORD_DEFAULT), 'id' => $id]
+                );
             }
             if ($datos['estado'] !== 'Activo' || $datos['clave'] !== '' || $datos['rol'] !== $actual['rol']) {
                 $this->ejecutar('UPDATE sesiones_usuario SET revocada_en = CURRENT_TIMESTAMP WHERE usuario_id = :id AND revocada_en IS NULL', ['id' => $id]);

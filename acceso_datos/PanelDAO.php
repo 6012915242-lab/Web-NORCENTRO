@@ -60,7 +60,7 @@ final class PanelDAO extends ModeloBaseORM
         $ranking = $this->obtenerTodos("SELECT m.id,m.modelo,m.imagen,ma.nombre marca,COUNT(*) cantidad FROM ventas v
             JOIN unidades_moto u ON u.id=v.unidad_id JOIN motos m ON m.id=u.moto_id JOIN marcas ma ON ma.id=m.marca_id
             WHERE v.estado='Confirmada' AND v.fecha>=:inicio AND v.fecha<:fin GROUP BY m.id,m.modelo,m.imagen,ma.nombre ORDER BY cantidad DESC,m.id LIMIT 5", $param);
-        return ['meses'=>$meses,'serie'=>array_values($serie),'inventario'=>$inventario,'criticos'=>$criticos,'cuotas'=>$cuotas,'ranking'=>$ranking,
-            'monto'=>array_sum(array_column($serie,'monto')),'ventas'=>array_sum(array_column($serie,'cantidad'))];
+        return ['meses'=>$meses, 'serie'=>array_values($serie), 'inventario'=>$inventario, 'criticos'=>$criticos, 'cuotas'=>$cuotas, 'ranking'=>$ranking,
+            'monto'=>array_sum(array_column($serie, 'monto')), 'ventas'=>array_sum(array_column($serie, 'cantidad'))];
     }
 }
