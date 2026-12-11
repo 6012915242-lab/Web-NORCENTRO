@@ -48,13 +48,8 @@
             "description": "Simula el fetch del buscador del catálogo: envía X-Requested-With y un término.",
             "url": {
               "raw": "{{baseUrl}}/api/catalogo.php?buscar=yamaha",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "catalogo.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "catalogo.php"],
               "query": [
                 {
                   "key": "buscar",
@@ -94,13 +89,8 @@
             "description": "Sin X-Requested-With la API no responde: no se puede abrir el endpoint directamente.",
             "url": {
               "raw": "{{baseUrl}}/api/catalogo.php?buscar=yamaha",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "catalogo.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "catalogo.php"],
               "query": [
                 {
                   "key": "buscar",
@@ -148,13 +138,8 @@
             "description": "Un Origin distinto al dominio del sitio se rechaza.",
             "url": {
               "raw": "{{baseUrl}}/api/catalogo.php?buscar=yamaha",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "catalogo.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "catalogo.php"],
               "query": [
                 {
                   "key": "buscar",
@@ -198,13 +183,8 @@
             "description": "Sin término de búsqueda no se entrega el catálogo completo.",
             "url": {
               "raw": "{{baseUrl}}/api/catalogo.php?buscar=",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "catalogo.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "catalogo.php"],
               "query": [
                 {
                   "key": "buscar",
@@ -248,13 +228,8 @@
             "description": "Validación de longitud del lado del servidor.",
             "url": {
               "raw": "{{baseUrl}}/api/catalogo.php?buscar=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "catalogo.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "catalogo.php"],
               "query": [
                 {
                   "key": "buscar",
@@ -298,13 +273,8 @@
             "description": "Solo se acepta GET; la respuesta incluye la cabecera Allow.",
             "url": {
               "raw": "{{baseUrl}}/api/catalogo.php?buscar=yamaha",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "catalogo.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "catalogo.php"],
               "query": [
                 {
                   "key": "buscar",
@@ -353,13 +323,8 @@
             "description": "El request_id debe ser un UUID.",
             "url": {
               "raw": "{{baseUrl}}/api/pedidos.php?request_id=abc",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "pedidos.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pedidos.php"],
               "query": [
                 {
                   "key": "request_id",
@@ -403,13 +368,8 @@
             "description": "Solo se puede consultar un pedido creado en la misma sesión (protección BOLA/IDOR).",
             "url": {
               "raw": "{{baseUrl}}/api/pedidos.php?request_id=00000000-0000-0000-0000-000000000000",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "pedidos.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pedidos.php"],
               "query": [
                 {
                   "key": "request_id",
@@ -457,13 +417,8 @@
             "description": "Sin token CSRF el pedido se rechaza.",
             "url": {
               "raw": "{{baseUrl}}/api/pedidos.php",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "pedidos.php"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pedidos.php"]
             },
             "body": {
               "mode": "raw",
@@ -510,13 +465,8 @@
             "description": "Sin X-Requested-With se rechaza antes de procesar.",
             "url": {
               "raw": "{{baseUrl}}/api/pedidos.php",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "pedidos.php"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pedidos.php"]
             },
             "body": {
               "mode": "raw",
@@ -568,13 +518,8 @@
             "description": "Requiere token CSRF, sesión y permiso clientes.gestionar.",
             "url": {
               "raw": "{{baseUrl}}/api/consulta-dni.php",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "consulta-dni.php"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "consulta-dni.php"]
             }
           }
         },
@@ -616,13 +561,8 @@
             "description": "El asistente exige JSON y token CSRF.",
             "url": {
               "raw": "{{baseUrl}}/api/asistente.php",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "asistente.php"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "asistente.php"]
             },
             "body": {
               "mode": "raw",
@@ -673,13 +613,8 @@
             "description": "Solo acepta application/json.",
             "url": {
               "raw": "{{baseUrl}}/api/asistente.php",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "asistente.php"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "asistente.php"]
             },
             "body": {
               "mode": "raw",
@@ -726,13 +661,8 @@
             "description": "Sin firma válida se rechaza (401). En local sin MP_WEBHOOK_SECRET configurado responde 503.",
             "url": {
               "raw": "{{baseUrl}}/api/mercado-pago-webhook.php?data.id=123",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "mercado-pago-webhook.php"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mercado-pago-webhook.php"],
               "query": [
                 {
                   "key": "data.id",

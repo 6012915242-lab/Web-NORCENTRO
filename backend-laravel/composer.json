@@ -3,7 +3,10 @@
     "name": "laravel/laravel",
     "type": "project",
     "description": "Backend de NORCENTRO para catálogo, clientes, ventas y créditos.",
-    "keywords": ["laravel", "framework"],
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
