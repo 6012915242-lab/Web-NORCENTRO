@@ -88,7 +88,7 @@ if ($usuarioPuede('creditos.revisar')) {
 if ($usuarioPuede('inventario.gestionar')) {
     $tarjetas[] = [
         'box',
-        'Stock crítico',
+        '   ítico',
         count($datos['criticos']),
         'Modelos con 0 o 1 unidad',
         'inventario'
