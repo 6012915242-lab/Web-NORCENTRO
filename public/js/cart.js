@@ -60,20 +60,26 @@
   const escape = (value) =>
     String(value ?? "").replace(
       /[&<>"']/g,
-      (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+      (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char],
     );
   // Recupera el carrito guardado en el navegador.
   const readCart = () => {
     try {
       const value = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      return Array.isArray(value)
-        ? value.filter((item) =>
-            item && typeof item === "object" &&
-            Number.isInteger(Number(item.id)) && Number(item.id) > 0 &&
-            Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0 &&
-            Number(item.quantity) <= 20 && Number.isFinite(Number(item.price)) && Number(item.price) >= 0,
-          )
-        : [];
+      return Array.isArray(value) ?
+        value.filter((item) =>
+          item && typeof item === "object" &&
+          Number.isInteger(Number(item.id)) && Number(item.id) > 0 &&
+          Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0 &&
+          Number(item.quantity) <= 20 && Number.isFinite(Number(item.price)) && Number(item.price) >= 0,
+        ) :
+        [];
     } catch {
       return [];
     }
@@ -84,7 +90,7 @@
   const render = () => {
     cart = cart.filter(
       (item) =>
-        Number.isInteger(Number(item.id)) && Number(item.id) > 0 && Number(item.quantity) > 0,
+      Number.isInteger(Number(item.id)) && Number(item.id) > 0 && Number(item.quantity) > 0,
     );
     save();
     const units = cart.reduce((sum, item) => sum + Number(item.quantity), 0);
@@ -99,7 +105,7 @@
     lines.innerHTML = cart
       .map(
         (item) =>
-          `<article class="cart-line" data-line-key="${escape(item.id)}:${escape(item.colorId)}">
+        `<article class="cart-line" data-line-key="${escape(item.id)}:${escape(item.colorId)}">
             <img src="${escape(item.image)}" alt="">
             <div class="cart-line-copy">
               <strong>${escape(item.name)}</strong>
@@ -193,7 +199,10 @@
   startCheckout.addEventListener("click", () => {
     checkout.hidden = false;
     checkout.querySelector('[name="nombres"]').focus();
-    checkout.scrollIntoView({ behavior: "smooth", block: "start" });
+    checkout.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   });
   const refreshMode = () => {
     creditFields.hidden = true;
@@ -236,7 +245,11 @@
     const payload = {
       request_id: checkout.dataset.requestId || (checkout.dataset.requestId = crypto.randomUUID()),
       csrf: formData.get("_csrf"),
-      items: cart.map(({ id, colorId, quantity }) => ({
+      items: cart.map(({
+        id,
+        colorId,
+        quantity
+      }) => ({
         moto_id: id,
         color_id: colorId || null,
         cantidad: quantity,

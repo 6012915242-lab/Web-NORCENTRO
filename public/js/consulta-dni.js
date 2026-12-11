@@ -53,9 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } catch (error) {
       mensaje.textContent =
-        error instanceof SyntaxError
-          ? "La sesión pudo haber vencido. Recarga la página e inicia sesión nuevamente."
-          : error.message || "No se pudo consultar el DNI. Ingresa los datos manualmente.";
+        error instanceof SyntaxError ?
+        "La sesión pudo haber vencido. Recarga la página e inicia sesión nuevamente." :
+        error.message || "No se pudo consultar el DNI. Ingresa los datos manualmente.";
     } finally {
       boton.disabled = false;
     }

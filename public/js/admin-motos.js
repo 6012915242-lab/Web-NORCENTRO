@@ -59,16 +59,19 @@ document.addEventListener("DOMContentLoaded", () => {
           alert("Selecciona una imagen JPG, PNG o WEBP de máximo 5 MB.");
         }
         url = input.files[0] ? URL.createObjectURL(input.files[0]) : null;
-        if (url) preview.src = url; else preview.removeAttribute("src");
+        if (url) preview.src = url;
+        else preview.removeAttribute("src");
         preview.hidden = !url;
         placeholder.hidden = !!url;
         refresh();
       });
       slot.querySelector("button").addEventListener("click", () => {
         if (url) URL.revokeObjectURL(url);
-        slot.remove(); refresh();
+        slot.remove();
+        refresh();
       });
-      grid.appendChild(slot); refresh();
+      grid.appendChild(slot);
+      refresh();
     };
     grid.replaceChildren();
     addPhoto.addEventListener("click", addSlot);

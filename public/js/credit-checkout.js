@@ -21,19 +21,25 @@
   const escape = (value) =>
     String(value ?? "").replace(
       /[&<>"']/g,
-      (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+      (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char],
     );
   const readCart = () => {
     try {
       const value = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      return Array.isArray(value)
-        ? value.filter((item) =>
-            item && typeof item === "object" &&
-            Number.isInteger(Number(item.id)) && Number(item.id) > 0 &&
-            Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0 &&
-            Number(item.quantity) <= 20 && Number.isFinite(Number(item.price)) && Number(item.price) >= 0,
-          )
-        : [];
+      return Array.isArray(value) ?
+        value.filter((item) =>
+          item && typeof item === "object" &&
+          Number.isInteger(Number(item.id)) && Number(item.id) > 0 &&
+          Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0 &&
+          Number(item.quantity) <= 20 && Number.isFinite(Number(item.price)) && Number(item.price) >= 0,
+        ) :
+        [];
     } catch {
       return [];
     }
@@ -50,7 +56,7 @@
     lines.innerHTML = cart
       .map(
         (item) =>
-          `<article class="credit-cart-line">
+        `<article class="credit-cart-line">
             <img src="${escape(item.image)}" alt="">
             <div>
               <strong>${escape(item.name)}</strong>
@@ -92,7 +98,11 @@
     const payload = {
       request_id: requestId,
       csrf: values.get("_csrf"),
-      items: cart.map(({ id, colorId, quantity }) => ({
+      items: cart.map(({
+        id,
+        colorId,
+        quantity
+      }) => ({
         moto_id: id,
         color_id: colorId || null,
         cantidad: quantity,

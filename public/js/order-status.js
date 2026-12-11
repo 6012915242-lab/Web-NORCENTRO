@@ -8,17 +8,18 @@
   const badge = page.querySelector("[data-order-status]");
   const textByState = {
     Pagado: "Pago aprobado. Tu compra quedó confirmada.",
-    "Pendiente de pago":
-      "El pago sigue pendiente en Mercado Pago. Puedes actualizar esta página en unos momentos.",
+    "Pendiente de pago": "El pago sigue pendiente en Mercado Pago. Puedes actualizar esta página en unos momentos.",
     Cancelado: "El pedido se canceló o venció. Puedes volver al catálogo e intentarlo otra vez.",
     "Error de pago": "No se pudo iniciar el pago. Vuelve al catálogo y crea un nuevo pedido.",
   };
   const refresh = async () => {
     try {
       const response = await fetch(
-        `api/pedidos.php?request_id=${encodeURIComponent(page.dataset.requestId)}`,
-        {
-          headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" },
+        `api/pedidos.php?request_id=${encodeURIComponent(page.dataset.requestId)}`, {
+          headers: {
+            Accept: "application/json",
+            "X-Requested-With": "XMLHttpRequest"
+          },
           credentials: "same-origin",
           cache: "no-store",
         },

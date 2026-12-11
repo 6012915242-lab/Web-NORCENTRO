@@ -121,9 +121,14 @@
     estado.textContent = 'Buscando motocicletas...';
 
     try {
-      const parametros = new URLSearchParams({ buscar: termino });
+      const parametros = new URLSearchParams({
+        buscar: termino
+      });
       const respuesta = await fetch(`api/catalogo.php?${parametros}`, {
-        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        headers: {
+          Accept: 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
         signal: controlador.signal,
       });
       if (!respuesta.ok) throw new Error('No se pudo completar la búsqueda.');
@@ -172,16 +177,26 @@
   const observados = new Set();
   const reducir = window.matchMedia('(prefers-reduced-motion: reduce)');
   const observador = 'IntersectionObserver' in window ? new IntersectionObserver((entradas) => {
-    entradas.forEach(({ target, isIntersecting }) => {
+    entradas.forEach(({
+      target,
+      isIntersecting
+    }) => {
       if (!isIntersecting) return;
       observador.unobserve(target);
       observados.delete(target);
       if (!reducir.matches) target.classList.add('catalog-reveal');
     });
-  }, { threshold: 0.08 }) : null;
+  }, {
+    threshold: 0.08
+  }) : null;
+
   function preparar() {
     for (const elemento of observados) {
-      if (!grupos.contains(elemento)) { observador.unobserve(elemento); observados.delete(elemento); vistos.delete(elemento); }
+      if (!grupos.contains(elemento)) {
+        observador.unobserve(elemento);
+        observados.delete(elemento);
+        vistos.delete(elemento);
+      }
     }
     grupos.querySelectorAll('.catalog-brand-section').forEach(seccion => {
       const titulo = seccion.querySelector('.catalog-brand-heading');
@@ -190,10 +205,16 @@
         if (vistos.has(elemento)) return;
         vistos.add(elemento);
         elemento.style.setProperty('--reveal-delay', `${Math.min(indice % 4, 3) * 45}ms`);
-        if (observador && !reducir.matches) { observados.add(elemento); observador.observe(elemento); }
+        if (observador && !reducir.matches) {
+          observados.add(elemento);
+          observador.observe(elemento);
+        }
       });
     });
   }
   preparar();
-  new MutationObserver(preparar).observe(grupos, { childList: true, subtree: true });
+  new MutationObserver(preparar).observe(grupos, {
+    childList: true,
+    subtree: true
+  });
 })();

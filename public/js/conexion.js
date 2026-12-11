@@ -1,19 +1,19 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function() {
 
-    const aviso = document.getElementById('aviso-conexion');
+  const aviso = document.getElementById('aviso-conexion');
 
-    if (!aviso) {
-        return;
-    }
+  if (!aviso) {
+    return;
+  }
 
-    const titulo = document.getElementById('conexion-titulo');
-    const mensaje = document.getElementById('conexion-mensaje');
-    const icono = document.getElementById('conexion-icono');
-    const cerrar = document.getElementById('cerrar-aviso-conexion');
+  const titulo = document.getElementById('conexion-titulo');
+  const mensaje = document.getElementById('conexion-mensaje');
+  const icono = document.getElementById('conexion-icono');
+  const cerrar = document.getElementById('cerrar-aviso-conexion');
 
-    let temporizador = null;
+  let temporizador = null;
 
-    const iconoSinConexion = `
+  const iconoSinConexion = `
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 3l18 18"/>
             <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </svg>
     `;
 
-    const iconoConConexion = `
+  const iconoConConexion = `
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 8.5a16 16 0 0 1 20 0"/>
             <path d="M5 12.5a11 11 0 0 1 14 0"/>
@@ -34,63 +34,63 @@ document.addEventListener('DOMContentLoaded', function () {
         </svg>
     `;
 
-    function ocultarAviso() {
+  function ocultarAviso() {
 
-        clearTimeout(temporizador);
+    clearTimeout(temporizador);
 
-        aviso.hidden = true;
-    }
+    aviso.hidden = true;
+  }
 
-    function mostrarSinConexion() {
+  function mostrarSinConexion() {
 
-        clearTimeout(temporizador);
+    clearTimeout(temporizador);
 
-        aviso.classList.remove('con-conexion');
-        aviso.classList.add('sin-conexion');
+    aviso.classList.remove('con-conexion');
+    aviso.classList.add('sin-conexion');
 
-        icono.innerHTML = iconoSinConexion;
+    icono.innerHTML = iconoSinConexion;
 
-        titulo.textContent = 'Sin conexión';
+    titulo.textContent = 'Sin conexión';
 
-        mensaje.textContent =
-            'Revisa tu conexión a internet antes de continuar.';
+    mensaje.textContent =
+      'Revisa tu conexión a internet antes de continuar.';
 
-        aviso.hidden = false;
-    }
+    aviso.hidden = false;
+  }
 
-    function mostrarConConexion() {
+  function mostrarConConexion() {
 
-        clearTimeout(temporizador);
+    clearTimeout(temporizador);
 
-        aviso.classList.remove('sin-conexion');
-        aviso.classList.add('con-conexion');
+    aviso.classList.remove('sin-conexion');
+    aviso.classList.add('con-conexion');
 
-        icono.innerHTML = iconoConConexion;
+    icono.innerHTML = iconoConConexion;
 
-        titulo.textContent = 'Conexión restablecida';
+    titulo.textContent = 'Conexión restablecida';
 
-        mensaje.textContent =
-            'Ya puedes continuar utilizando NORCENTRO.';
+    mensaje.textContent =
+      'Ya puedes continuar utilizando NORCENTRO.';
 
-        aviso.hidden = false;
+    aviso.hidden = false;
 
-        temporizador = setTimeout(function () {
+    temporizador = setTimeout(function() {
 
-            ocultarAviso();
+      ocultarAviso();
 
-        }, 5000);
-    }
+    }, 5000);
+  }
 
-    window.addEventListener('offline', mostrarSinConexion);
+  window.addEventListener('offline', mostrarSinConexion);
 
-    window.addEventListener('online', mostrarConConexion);
+  window.addEventListener('online', mostrarConConexion);
 
-    cerrar.addEventListener('click', ocultarAviso);
+  cerrar.addEventListener('click', ocultarAviso);
 
-    if (!navigator.onLine) {
+  if (!navigator.onLine) {
 
-        mostrarSinConexion();
+    mostrarSinConexion();
 
-    }
+  }
 
 });

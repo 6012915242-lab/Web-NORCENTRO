@@ -1,31 +1,31 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function() {
 
-    const pagina = new URLSearchParams(window.location.search).get('page');
+  const pagina = new URLSearchParams(window.location.search).get('page');
 
-    if (pagina === 'login') {
-        return;
+  if (pagina === 'login') {
+    return;
+  }
+
+  const campos = document.querySelectorAll('input[type="password"]');
+
+  campos.forEach(function(campo) {
+
+    const nombre = campo.name.toLowerCase();
+
+    // No evaluar la contraseña actual ni la confirmación.
+    if (
+      nombre.includes('actual') ||
+      nombre.includes('anterior') ||
+      nombre.includes('confirm') ||
+      nombre.includes('repetir')
+    ) {
+      return;
     }
 
-    const campos = document.querySelectorAll('input[type="password"]');
+    const contenedor = document.createElement('div');
+    contenedor.className = 'seguridad-clave';
 
-    campos.forEach(function (campo) {
-
-        const nombre = campo.name.toLowerCase();
-
-        // No evaluar la contraseña actual ni la confirmación.
-        if (
-            nombre.includes('actual') ||
-            nombre.includes('anterior') ||
-            nombre.includes('confirm') ||
-            nombre.includes('repetir')
-        ) {
-            return;
-        }
-
-        const contenedor = document.createElement('div');
-        contenedor.className = 'seguridad-clave';
-
-        contenedor.innerHTML = `
+    contenedor.innerHTML = `
             <div class="barra-seguridad">
                 <div class="nivel-seguridad"></div>
             </div>
@@ -53,81 +53,81 @@ document.addEventListener('DOMContentLoaded', function () {
             </ul>
         `;
 
-        const campoClave = campo.closest('.campo-clave') || campo;
+    const campoClave = campo.closest('.campo-clave') || campo;
 
-        campoClave.insertAdjacentElement('afterend', contenedor);
+    campoClave.insertAdjacentElement('afterend', contenedor);
 
-        const barra = contenedor.querySelector('.nivel-seguridad');
-        const texto = contenedor.querySelector('.texto-seguridad');
+    const barra = contenedor.querySelector('.nivel-seguridad');
+    const texto = contenedor.querySelector('.texto-seguridad');
 
-        function evaluarClave() {
+    function evaluarClave() {
 
-            const clave = campo.value;
+      const clave = campo.value;
 
-            const requisitos = {
-                longitud: clave.length >= 12,
-                mayuscula: /[A-Z]/.test(clave),
-                minuscula: /[a-z]/.test(clave),
-                numero: /[0-9]/.test(clave),
-                especial: /[^a-zA-Z0-9\s]/.test(clave)
-            };
+      const requisitos = {
+        longitud: clave.length >= 12,
+        mayuscula: /[A-Z]/.test(clave),
+        minuscula: /[a-z]/.test(clave),
+        numero: /[0-9]/.test(clave),
+        especial: /[^a-zA-Z0-9\s]/.test(clave)
+      };
 
-            let puntos = 0;
+      let puntos = 0;
 
-            Object.keys(requisitos).forEach(function (requisito) {
+      Object.keys(requisitos).forEach(function(requisito) {
 
-                const elemento = contenedor.querySelector(
-                    '[data-requisito="' + requisito + '"]'
-                );
+        const elemento = contenedor.querySelector(
+          '[data-requisito="' + requisito + '"]'
+        );
 
-                elemento.classList.toggle(
-                    'cumplido',
-                    requisitos[requisito]
-                );
+        elemento.classList.toggle(
+          'cumplido',
+          requisitos[requisito]
+        );
 
-                if (requisitos[requisito]) {
-                    puntos++;
-                }
-            });
-
-            barra.className = 'nivel-seguridad';
-            texto.className = 'texto-seguridad';
-
-            if (clave.length === 0) {
-
-                texto.textContent = 'Seguridad de contraseña';
-
-            } else if (clave.length < 8 || puntos <= 2) {
-
-                barra.classList.add('debil');
-                texto.classList.add('debil');
-                texto.textContent = 'Contraseña débil';
-
-            } else if (clave.length < 12 || puntos < 5) {
-
-                barra.classList.add('regular');
-                texto.classList.add('regular');
-                texto.textContent = 'Contraseña regular';
-
-            } else {
-
-                barra.classList.add('fuerte');
-                texto.classList.add('fuerte');
-                texto.textContent = 'Contraseña fuerte';
-            }
+        if (requisitos[requisito]) {
+          puntos++;
         }
+      });
 
-        campo.addEventListener('input', evaluarClave);
+      barra.className = 'nivel-seguridad';
+      texto.className = 'texto-seguridad';
 
-        if (campo.form) {
+      if (clave.length === 0) {
 
-            campo.form.addEventListener('reset', function () {
-                setTimeout(evaluarClave, 0);
-            });
-        }
+        texto.textContent = 'Seguridad de contraseña';
 
-        evaluarClave();
+      } else if (clave.length < 8 || puntos <= 2) {
 
-    });
+        barra.classList.add('debil');
+        texto.classList.add('debil');
+        texto.textContent = 'Contraseña débil';
+
+      } else if (clave.length < 12 || puntos < 5) {
+
+        barra.classList.add('regular');
+        texto.classList.add('regular');
+        texto.textContent = 'Contraseña regular';
+
+      } else {
+
+        barra.classList.add('fuerte');
+        texto.classList.add('fuerte');
+        texto.textContent = 'Contraseña fuerte';
+      }
+    }
+
+    campo.addEventListener('input', evaluarClave);
+
+    if (campo.form) {
+
+      campo.form.addEventListener('reset', function() {
+        setTimeout(evaluarClave, 0);
+      });
+    }
+
+    evaluarClave();
+
+  });
 
 });

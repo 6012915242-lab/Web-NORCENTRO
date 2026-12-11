@@ -33,9 +33,9 @@
       const conservado = seleccionado && !coincidencias.some(
         (opcion) => opcion.value === seleccionado,
       );
-      mensaje.textContent = termino
-        ? `${coincidencias.length} modelo(s) encontrado(s).${conservado ? ' Se conserva el modelo seleccionado.' : ''}`
-        : '';
+      mensaje.textContent = termino ?
+        `${coincidencias.length} modelo(s) encontrado(s).${conservado ? ' Se conserva el modelo seleccionado.' : ''}` :
+        '';
     });
   });
 
@@ -54,16 +54,18 @@
         return;
       }
       const cantidad = Number(seleccion.dataset.stock);
-      stock.textContent = cantidad === 0
-        ? 'Sin unidades disponibles en inventario.'
-        : `${cantidad} ${cantidad === 1 ? 'unidad disponible' : 'unidades disponibles'} en inventario.`;
+      stock.textContent = cantidad === 0 ?
+        'Sin unidades disponibles en inventario.' :
+        `${cantidad} ${cantidad === 1 ? 'unidad disponible' : 'unidades disponibles'} en inventario.`;
     };
 
     const actualizarDescuento = () => {
       const normal = Number(precioNormal.value);
       const oferta = Number(precioOferta.value);
       if (normal > 0 && oferta > 0 && oferta < normal) {
-        const porcentaje = ((normal - oferta) / normal * 100).toLocaleString('es-PE', { maximumFractionDigits: 2 });
+        const porcentaje = ((normal - oferta) / normal * 100).toLocaleString('es-PE', {
+          maximumFractionDigits: 2
+        });
         resumen.textContent = `Descuento aproximado: ${porcentaje} %.`;
       } else if (normal > 0 && oferta > 0) {
         resumen.textContent = 'El precio de oferta debe ser menor que el precio normal.';
@@ -132,7 +134,13 @@
   const escapeHtml = (s) =>
     String(s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[c],
     );
   const refreshMode = () => {
     if (creditFields && mode) {
@@ -174,9 +182,9 @@
     );
     put(
       "#quote-unit",
-      hasUnit
-        ? `${selectedUnit.dataset.model} · Serie ${selectedUnit.dataset.series}`
-        : "Pendiente de seleccionar",
+      hasUnit ?
+      `${selectedUnit.dataset.model} · Serie ${selectedUnit.dataset.series}` :
+      "Pendiente de seleccionar",
     );
     put("#quote-price", formatMoney(price));
     put("#quote-discount", `− ${formatMoney(discount)}`);
@@ -192,17 +200,17 @@
     put("#quote-credit-total", formatMoney((Math.round(initial * 100) + financedCents) / 100));
     put(
       "#quote-installment",
-      baseCents > 0
-        ? `${installments} cuotas de ${formatMoney(firstInstallment)} aprox.; última ${formatMoney(lastInstallment)}`
-        : "Ingresa una inicial menor al total.",
+      baseCents > 0 ?
+      `${installments} cuotas de ${formatMoney(firstInstallment)} aprox.; última ${formatMoney(lastInstallment)}` :
+      "Ingresa una inicial menor al total.",
     );
     const due = dueInput?.value || "";
     put("#quote-due", due ? due.split("-").reverse().join("/") : "Selecciona una fecha");
     put(
       "#quote-footnote",
-      isCredit
-        ? "Recargo único del 5 % sobre el saldo después de la inicial. Algunas cuotas pueden variar un centavo por redondeo."
-        : "Cotización referencial. El total final se confirma al registrar la venta y validar nuevamente la disponibilidad.",
+      isCredit ?
+      "Recargo único del 5 % sobre el saldo después de la inicial. Algunas cuotas pueden variar un centavo por redondeo." :
+      "Cotización referencial. El total final se confirma al registrar la venta y validar nuevamente la disponibilidad.",
     );
   };
   unit?.addEventListener("change", refreshMoto);
@@ -250,7 +258,9 @@
         homePromo.close();
       }
     });
-    homePromo.addEventListener("close", rememberDismissal, { once: true });
+    homePromo.addEventListener("close", rememberDismissal, {
+      once: true
+    });
     if (!seen)
       window.setTimeout(() => {
         if (!homePromo.open) {

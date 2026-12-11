@@ -1,109 +1,109 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function() {
 
-    const ventana = document.getElementById('ventana-confirmacion');
+  const ventana = document.getElementById('ventana-confirmacion');
 
-    if (!ventana || typeof ventana.showModal !== 'function') {
-        return;
+  if (!ventana || typeof ventana.showModal !== 'function') {
+    return;
+  }
+
+  const titulo = document.getElementById('confirmacion-titulo');
+  const mensaje = document.getElementById('confirmacion-mensaje');
+  const cancelar = document.getElementById('confirmacion-cancelar');
+  const aceptar = document.getElementById('confirmacion-aceptar');
+
+  let formularioPendiente = null;
+  let botonPendiente = null;
+
+  const confirmados = new WeakSet();
+
+  document.addEventListener('submit', function(evento) {
+
+    const formulario = evento.target;
+
+    if (!(formulario instanceof HTMLFormElement)) {
+      return;
     }
 
-    const titulo = document.getElementById('confirmacion-titulo');
-    const mensaje = document.getElementById('confirmacion-mensaje');
-    const cancelar = document.getElementById('confirmacion-cancelar');
-    const aceptar = document.getElementById('confirmacion-aceptar');
+    if (!formulario.hasAttribute('data-confirmacion-personalizada')) {
+      return;
+    }
 
-    let formularioPendiente = null;
-    let botonPendiente = null;
+    if (confirmados.has(formulario)) {
+      return;
+    }
 
-    const confirmados = new WeakSet();
+    evento.preventDefault();
+    evento.stopImmediatePropagation();
 
-    document.addEventListener('submit', function (evento) {
+    if (ventana.open) {
+      return;
+    }
 
-        const formulario = evento.target;
+    formularioPendiente = formulario;
+    botonPendiente = evento.submitter;
 
-        if (!(formulario instanceof HTMLFormElement)) {
-            return;
-        }
+    titulo.textContent =
+      formulario.dataset.titulo || 'Confirmar acción';
 
-        if (!formulario.hasAttribute('data-confirmacion-personalizada')) {
-            return;
-        }
+    mensaje.textContent =
+      formulario.dataset.confirmacionPersonalizada ||
+      '¿Estás seguro de realizar esta acción?';
 
-        if (confirmados.has(formulario)) {
-            return;
-        }
+    aceptar.textContent =
+      formulario.dataset.boton || 'Confirmar';
 
-        evento.preventDefault();
-        evento.stopImmediatePropagation();
+    ventana.showModal();
 
-        if (ventana.open) {
-            return;
-        }
+    cancelar.focus();
 
-        formularioPendiente = formulario;
-        botonPendiente = evento.submitter;
+  }, true);
 
-        titulo.textContent =
-            formulario.dataset.titulo || 'Confirmar acción';
+  cancelar.addEventListener('click', function() {
 
-        mensaje.textContent =
-            formulario.dataset.confirmacionPersonalizada ||
-            '¿Estás seguro de realizar esta acción?';
+    formularioPendiente = null;
+    botonPendiente = null;
 
-        aceptar.textContent =
-            formulario.dataset.boton || 'Confirmar';
+    ventana.close();
 
-        ventana.showModal();
+  });
 
-        cancelar.focus();
+  aceptar.addEventListener('click', function() {
 
-    }, true);
+    if (!formularioPendiente) {
+      return;
+    }
 
-    cancelar.addEventListener('click', function () {
+    const formulario = formularioPendiente;
+    const boton = botonPendiente;
 
-        formularioPendiente = null;
-        botonPendiente = null;
+    formularioPendiente = null;
+    botonPendiente = null;
 
-        ventana.close();
+    ventana.close();
 
-    });
+    confirmados.add(formulario);
 
-    aceptar.addEventListener('click', function () {
+    try {
 
-        if (!formularioPendiente) {
-            return;
-        }
+      if (boton && boton.form === formulario) {
+        formulario.requestSubmit(boton);
+      } else {
+        formulario.requestSubmit();
+      }
 
-        const formulario = formularioPendiente;
-        const boton = botonPendiente;
+    } finally {
 
-        formularioPendiente = null;
-        botonPendiente = null;
+      confirmados.delete(formulario);
 
-        ventana.close();
+    }
 
-        confirmados.add(formulario);
+  });
 
-        try {
+  ventana.addEventListener('cancel', function() {
 
-            if (boton && boton.form === formulario) {
-                formulario.requestSubmit(boton);
-            } else {
-                formulario.requestSubmit();
-            }
+    formularioPendiente = null;
+    botonPendiente = null;
 
-        } finally {
-
-            confirmados.delete(formulario);
-
-        }
-
-    });
-
-    ventana.addEventListener('cancel', function () {
-
-        formularioPendiente = null;
-        botonPendiente = null;
-
-    });
+  });
 
 });

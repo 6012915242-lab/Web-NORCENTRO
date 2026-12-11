@@ -18,17 +18,17 @@
   let versionBusqueda = 0;
 
   asistente.querySelectorAll("[data-pregunta]")
-  .forEach((boton) => {
-    boton.addEventListener("click", () => {
+    .forEach((boton) => {
+      boton.addEventListener("click", () => {
 
-      if (botonEnviar.disabled) return;
+        if (botonEnviar.disabled) return;
 
-      campo.value = boton.dataset.pregunta;
+        campo.value = boton.dataset.pregunta;
 
-      formulario.requestSubmit();
+        formulario.requestSubmit();
 
+      });
     });
-  });
 
   async function solicitarApi(ruta, alternativa, opciones) {
     const respuesta = await fetch(ruta, opciones);
@@ -50,9 +50,14 @@
     estadoBusqueda.textContent = "Buscando modelos...";
 
     try {
-      const parametros = new URLSearchParams({ buscar: termino });
+      const parametros = new URLSearchParams({
+        buscar: termino
+      });
       const respuesta = await solicitarApi(`api/catalogo?${parametros}`, `api/catalogo.php?${parametros}`, {
-        headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" },
+        headers: {
+          Accept: "application/json",
+          "X-Requested-With": "XMLHttpRequest"
+        },
         signal: controlador.signal,
       });
       if (!respuesta.ok) throw new Error("No se pudieron consultar los modelos.");
@@ -113,14 +118,20 @@
           "X-CSRF-TOKEN": token,
           "X-Requested-With": "XMLHttpRequest",
         },
-        body: JSON.stringify({ mensaje: "Reiniciar", accion: "reiniciar" }),
+        body: JSON.stringify({
+          mensaje: "Reiniciar",
+          accion: "reiniciar"
+        }),
       });
       if (!r.ok) throw new Error("No se pudo reiniciar.");
       mensajes.replaceChildren();
       mostrarMensaje("¡Hola! ¿Qué motocicleta buscas?", "bot");
       estado.textContent = "";
-    } catch (e) { estado.textContent = e.message; }
-    finally { botonEnviar.disabled = false; }
+    } catch (e) {
+      estado.textContent = e.message;
+    } finally {
+      botonEnviar.disabled = false;
+    }
   });
   campo.addEventListener("input", () => {
     limpiarSugerencias();
@@ -130,7 +141,7 @@
     temporizadorBusqueda = setTimeout(() => buscarModelos(termino, version), 350);
   });
 
-    formulario.addEventListener("submit", async (evento) => {
+  formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
     if (botonEnviar.disabled) return;
@@ -150,8 +161,7 @@
     try {
       const respuesta = await solicitarApi(
         "api/asistente",
-        "api/asistente.php",
-        {
+        "api/asistente.php", {
           method: "POST",
           headers: {
             Accept: "application/json",
@@ -159,7 +169,9 @@
             "X-CSRF-TOKEN": token,
             "X-Requested-With": "XMLHttpRequest",
           },
-          body: JSON.stringify({ mensaje: texto }),
+          body: JSON.stringify({
+            mensaje: texto
+          }),
         }
       );
 
@@ -225,7 +237,7 @@
       if (!limitado) {
         botonEnviar.disabled = false;
         campo.disabled = false;
-        
+
         if (!panel.hidden) campo.focus();
       }
     }

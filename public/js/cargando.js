@@ -2,24 +2,24 @@ const pantallaCarga = document.getElementById('pantalla-carga');
 
 if (pantallaCarga) {
 
-    let tiempoMaximo;
+  let tiempoMaximo;
 
-    function ocultarCarga() {
-        clearTimeout(tiempoMaximo);
-        pantallaCarga.classList.add('ocultar');
+  function ocultarCarga() {
+    clearTimeout(tiempoMaximo);
+    pantallaCarga.classList.add('ocultar');
+  }
+
+  if (document.readyState !== 'complete') {
+    pantallaCarga.hidden = false;
+
+    tiempoMaximo = setTimeout(ocultarCarga, 5000);
+
+    window.addEventListener('load', ocultarCarga);
+  }
+
+  window.addEventListener('pageshow', function(evento) {
+    if (evento.persisted) {
+      ocultarCarga();
     }
-
-    if (document.readyState !== 'complete') {
-        pantallaCarga.hidden = false;
-
-        tiempoMaximo = setTimeout(ocultarCarga, 5000);
-
-        window.addEventListener('load', ocultarCarga);
-    }
-
-    window.addEventListener('pageshow', function (evento) {
-        if (evento.persisted) {
-            ocultarCarga();
-        }
-    });
+  });
 }
