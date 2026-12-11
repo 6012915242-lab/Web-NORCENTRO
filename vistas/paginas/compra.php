@@ -13,22 +13,22 @@ $textoCompra = match ($pedidoCompra['estado'] ?? '') {
 <main class="container public-page checkout-result"
       data-request-id="<?= Herramientas::escaparHtml($pedidoCompra['request_id'] ?? '') ?>"
       data-mode="<?= Herramientas::escaparHtml($pedidoCompra['modalidad'] ?? '') ?>">
-    <section class="panel checkout-result-card">
-        <span class="eyebrow">NORCENTRO · Compra</span>
-        <h1><?= !empty($pedidoCompra) ? 'Estado de tu pedido' : 'No encontramos este pedido' ?></h1>
+<section class="panel checkout-result-card">
+<span class="eyebrow">NORCENTRO · Compra</span>
+<h1><?= !empty($pedidoCompra) ? 'Estado de tu pedido' : 'No encontramos este pedido' ?></h1>
 
         <?php if (!empty($pedidoCompra)): ?>
             <p class="checkout-result-message" data-order-message>
                 <?= Herramientas::escaparHtml($textoCompra) ?>
             </p>
-            <div class="checkout-result-meta">
-                <span>Pedido #<?= (int) $pedidoCompra['id'] ?></span>
-                <strong><?= Herramientas::formatearDinero($pedidoCompra['total']) ?></strong>
-                <span class="pill amber" data-order-status>
+<div class="checkout-result-meta">
+<span>Pedido #<?= (int) $pedidoCompra['id'] ?></span>
+<strong><?= Herramientas::formatearDinero($pedidoCompra['total']) ?></strong>
+<span class="pill amber" data-order-status>
                     <?= Herramientas::escaparHtml($pedidoCompra['estado']) ?>
                 </span>
-            </div>
-            <p class="checkout-result-help">
+</div>
+<p class="checkout-result-help">
                 <?php if (($pedidoCompra['modalidad'] ?? '') === 'Crédito'): ?>
                     La solicitud no representa una aprobación automática.
                     Norcentro revisará la información y se comunicará contigo.
@@ -42,10 +42,10 @@ $textoCompra = match ($pedidoCompra['estado'] ?? '') {
         <?php endif; ?>
 
         <div class="checkout-result-actions">
-            <a class="button primary" href="index.php?page=catalogo">Volver al catálogo</a>
-            <a class="button subtle"
+<a class="button primary" href="index.php?page=catalogo">Volver al catálogo</a>
+<a class="button subtle"
                href="https://wa.me/51900286035?text=<?= rawurlencode('Hola, necesito ayuda con el estado de mi pedido Norcentro.') ?>"
                target="_blank" rel="noopener">Ayuda por WhatsApp ↗</a>
-        </div>
-    </section>
+</div>
+</section>
 </main>

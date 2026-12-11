@@ -84,8 +84,7 @@ if ($pagina !== 'inicio') {
 <?php if ($pagina !== 'inicio'): ?>
 
     <nav class="nc-migas" aria-label="Ruta de navegación">
-
-        <ol>
+<ol>
 
             <?php foreach ($migas as $indice => $miga): ?>
 
@@ -100,12 +99,10 @@ if ($pagina !== 'inicio') {
 
                                 <svg viewBox="0 0 24 24"
                                     aria-hidden="true">
-
-                                    <path d="M3 10l9-7 9 7"/>
-                                    <path d="M5 9v12h14V9"/>
-                                    <path d="M9 21v-8h6v8"/>
-
-                                </svg>
+<path d="M3 10l9-7 9 7"/>
+<path d="M5 9v12h14V9"/>
+<path d="M9 21v-8h6v8"/>
+</svg>
 
                             <?php endif; ?>
 
@@ -129,7 +126,6 @@ if ($pagina !== 'inicio') {
             <?php endforeach; ?>
 
         </ol>
-
-    </nav>
+</nav>
 
 <?php endif; ?>
