@@ -12,13 +12,25 @@
   html body.page-inicio .home-slide.cover-slide {
     background-color: #0b0b11;
     background-image:
-      linear-gradient(180deg, rgba(11, 11, 17, 0.4) 0%, rgba(11, 11, 17, 0) 18%),
+      linear-gradient(
+        180deg,
+        rgba(11, 11, 17, 0.4) 0%,
+        rgba(11, 11, 17, 0) 18%
+      ),
       url("../img/portada-ns400z-movil.jpg");
-    background-size: 100% 100%, 100% auto;
-    background-position: center, center bottom;
+    background-size:
+      100% 100%,
+      100% auto;
+    background-position:
+      center,
+      center bottom;
     background-repeat: no-repeat;
   }
   html body.page-inicio .home-slide.cover-slide:before {
-    background: linear-gradient(180deg, rgba(8, 10, 13, 0) 70%, rgba(8, 10, 13, 0.35) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(8, 10, 13, 0) 70%,
+      rgba(8, 10, 13, 0.35) 100%
+    );
   }
 }

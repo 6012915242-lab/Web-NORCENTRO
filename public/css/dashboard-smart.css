@@ -426,7 +426,9 @@
 .smart-shell .sidebar a {
   border-radius: 10px;
   min-height: 46px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .smart-shell .sidebar a:hover {
@@ -668,12 +670,15 @@
 .smart-kpi-link {
   color: inherit;
   text-decoration: none;
-  transition: border-color .2s, box-shadow .2s, transform .2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 .smart-kpi-link:hover,
 .smart-kpi-link:focus-visible {
   border-color: #e00024;
-  box-shadow: 0 8px 22px rgba(30, 35, 45, .12);
+  box-shadow: 0 8px 22px rgba(30, 35, 45, 0.12);
   transform: translateY(-2px);
 }
 .smart-kpi-link:focus-visible {

@@ -170,120 +170,130 @@
 }
 
 .asistente-preguntas-rapidas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
 }
 
 .asistente-preguntas-rapidas button {
-    background: #fff5f6;
-    color: #b80020;
-    border: 1px solid #e4bbc2;
-    border-radius: 20px;
-    padding: 7px 10px;
-    font-size: 11px;
-    cursor: pointer;
-    transition: 0.2s ease;
+  background: #fff5f6;
+  color: #b80020;
+  border: 1px solid #e4bbc2;
+  border-radius: 20px;
+  padding: 7px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .asistente-preguntas-rapidas button:hover {
-    background: #e60023;
-    color: white;
-    border-color: #e60023;
+  background: #e60023;
+  color: white;
+  border-color: #e60023;
 }
 
 .asistente-preguntas-rapidas button:focus-visible {
-    outline: 2px solid #c90020;
-    outline-offset: 2px;
+  outline: 2px solid #c90020;
+  outline-offset: 2px;
 }
 
 .asistente-escribiendo::after {
-    content: "";
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-left: 12px;
-    border-radius: 50%;
-    background: #e60023;
-    box-shadow:
-        11px 0 #e60023,
-        22px 0 #e60023;
-    animation: asistentePulso 1s infinite alternate;
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 12px;
+  border-radius: 50%;
+  background: #e60023;
+  box-shadow:
+    11px 0 #e60023,
+    22px 0 #e60023;
+  animation: asistentePulso 1s infinite alternate;
 }
 
 @keyframes asistentePulso {
-    from {
-        opacity: 0.3;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(-3px);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .asistente-escribiendo::after {
-        animation: none;
-    }
+  .asistente-escribiendo::after {
+    animation: none;
+  }
 }
 
 .asistente-panel:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-    width: min(400px, calc(100vw - 44px));
-    max-height: calc(100dvh - 110px);
-    overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 44px));
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
 }
 
 .asistente-mensajes {
-    flex: 1 1 260px;
-    min-height: 100px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #d90023 #f5f6f8;
+  flex: 1 1 260px;
+  min-height: 100px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d90023 #f5f6f8;
 }
 
 .asistente-cabecera,
 .asistente-formulario,
 .asistente-preguntas-rapidas {
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 @media (max-width: 480px) {
-    .asistente {
-        right: 10px;
-        bottom: 10px;
-    }
+  .asistente {
+    right: 10px;
+    bottom: 10px;
+  }
 
-    .asistente-panel:not([hidden]) {
-        width: calc(100vw - 20px);
-        max-height: calc(100dvh - 85px);
-        bottom: 55px;
-    }
+  .asistente-panel:not([hidden]) {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 85px);
+    bottom: 55px;
+  }
 
-    .asistente-mensajes {
-        flex-basis: 220px;
-    }
+  .asistente-mensajes {
+    flex-basis: 220px;
+  }
 
-    .asistente-entrada input {
-        font-size: 16px;
-    }
+  .asistente-entrada input {
+    font-size: 16px;
+  }
 
-    .asistente-preguntas-rapidas button {
-        font-size: 10px;
-    }
+  .asistente-preguntas-rapidas button {
+    font-size: 10px;
+  }
 }
 
-.asistente-reiniciar { margin: 0 1rem .5rem; padding: .4rem; background: transparent; border: 1px solid #ccc; border-radius: .5rem; cursor: pointer; }
+.asistente-reiniciar {
+  margin: 0 1rem 0.5rem;
+  padding: 0.4rem;
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
 
 @media (max-width: 600px) {
-    body:has(form:not(.asistente-formulario) input:focus) .asistente-abrir,
-    body:has(form:not(.asistente-formulario) textarea:focus) .asistente-abrir,
-    body:has(form:not(.asistente-formulario) select:focus) .asistente-abrir {
-        visibility: hidden;
-    }
+  body:has(form:not(.asistente-formulario) input:focus) .asistente-abrir,
+  body:has(form:not(.asistente-formulario) textarea:focus) .asistente-abrir,
+  body:has(form:not(.asistente-formulario) select:focus) .asistente-abrir {
+    visibility: hidden;
+  }
 }
-.asistente-mensaje { white-space: pre-wrap; overflow-wrap: anywhere; }
+.asistente-mensaje {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

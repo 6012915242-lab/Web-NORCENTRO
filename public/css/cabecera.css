@@ -144,9 +144,13 @@ html body .nc-header .cart-trigger {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
-  font: 700 13px "DM Sans", sans-serif;
+  font:
+    700 13px "DM Sans",
+    sans-serif;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 html body .nc-header .cart-trigger:hover {
   background: rgba(255, 255, 255, 0.12);
@@ -201,7 +205,9 @@ html body .nc-header .nc-menu-boton span {
   height: 2px;
   border-radius: 2px;
   background: #fff;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 html body .nc-header .nc-menu-boton[aria-expanded="true"] span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
@@ -227,7 +233,11 @@ html body.page-inicio .nc-header {
   inset: 0 0 auto;
   height: 84px;
   padding: 0 max(calc((100vw - 1240px) / 2), 5%);
-  background: linear-gradient(180deg, rgba(12, 14, 17, 0.82), rgba(12, 14, 17, 0));
+  background: linear-gradient(
+    180deg,
+    rgba(12, 14, 17, 0.82),
+    rgba(12, 14, 17, 0)
+  );
 }
 html body.page-inicio.page-error .nc-header {
   position: relative;
@@ -290,13 +300,18 @@ html body.page-inicio .nc-header .top-action > a {
     visibility: hidden;
     opacity: 0;
     transform: translateY(-8px);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
   }
   html body .nc-header.nc-menu-abierto .main-nav {
     visibility: visible;
     opacity: 1;
     transform: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
   }
   html body .nc-header .main-nav a {
     display: flex;

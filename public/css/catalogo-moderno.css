@@ -138,48 +138,146 @@
 }
 
 /* Agrupación visual del catálogo por marca */
-.catalog-brand-groups { display: grid; gap: 2.75rem; }
-.catalog-brand-section { min-width: 0; }
+.catalog-brand-groups {
+  display: grid;
+  gap: 2.75rem;
+}
+.catalog-brand-section {
+  min-width: 0;
+}
 .catalog-brand-heading {
   margin: 0 0 1.25rem;
-  padding: .7rem 0 .7rem .85rem;
+  padding: 0.7rem 0 0.7rem 0.85rem;
   border-left: 4px solid #c71925;
-  border-bottom: 1px solid rgba(128,128,128,.25);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
   font-size: clamp(1.25rem, 2.5vw, 1.8rem);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
 }
 @media (max-width: 600px) {
-  .catalog-brand-groups { gap: 1.75rem; }
-  .catalog-brand-heading { margin-bottom: .85rem; }
+  .catalog-brand-groups {
+    gap: 1.75rem;
+  }
+  .catalog-brand-heading {
+    margin-bottom: 0.85rem;
+  }
 }
 
 /* Animaciones deportivas, limitadas al catálogo. */
-.catalog-page .catalog-brand-section { --brand-accent: #c71925; --brand-glow: rgba(199,25,37,.16); }
-.catalog-page .catalog-brand-section[data-brand="bajaj"] { --brand-accent: #0055a5; --brand-glow: rgba(0,85,165,.18); }
-.catalog-page .catalog-brand-section[data-brand="ktm"] { --brand-accent: #e65c00; --brand-glow: rgba(230,92,0,.18); }
-.catalog-page .catalog-brand-section[data-brand="suzuki"] { --brand-accent: #003da5; --brand-glow: rgba(0,61,165,.18); }
-.catalog-page .catalog-brand-heading { position: relative; border-left-color: var(--brand-accent); }
-.catalog-page .catalog-brand-heading::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg,var(--brand-accent),transparent 85%); transform-origin: left; }
-.catalog-page .product-image { overflow: hidden; }
-.catalog-page .product-card { transition: transform .28s ease, box-shadow .28s ease; }
-.catalog-page .product-image img { transition: transform .35s ease; }
-.catalog-page .catalog-card-actions .button, .catalog-page .catalog-card-actions .detail-link, .catalog-page .catalog-color-swatch { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease, color .2s ease; }
-.catalog-page .catalog-card-actions :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) {
-  .catalog-page .product-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px var(--brand-glow); }
-  .catalog-page .product-card:hover .product-image img { transform: scale(1.045); }
-  .catalog-page .catalog-card-actions .detail-link:hover { background: var(--brand-accent); color: white; }
-  .catalog-page .catalog-card-actions .button:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 5px 12px var(--brand-glow); }
-  .catalog-page .catalog-color-swatch:hover { transform: scale(1.12); }
+.catalog-page .catalog-brand-section {
+  --brand-accent: #c71925;
+  --brand-glow: rgba(199, 25, 37, 0.16);
 }
-.catalog-page .catalog-card-actions .button:not(:disabled):active { transform: scale(.98); }
-.catalog-page .catalog-reveal { animation: catalog-enter .55s cubic-bezier(.2,.65,.3,1) both; animation-delay: var(--reveal-delay,0ms); }
-.catalog-page .catalog-brand-heading.catalog-reveal::after { animation: catalog-line .75s ease both; }
-@keyframes catalog-enter { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
-@keyframes catalog-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.catalog-page .catalog-brand-section[data-brand="bajaj"] {
+  --brand-accent: #0055a5;
+  --brand-glow: rgba(0, 85, 165, 0.18);
+}
+.catalog-page .catalog-brand-section[data-brand="ktm"] {
+  --brand-accent: #e65c00;
+  --brand-glow: rgba(230, 92, 0, 0.18);
+}
+.catalog-page .catalog-brand-section[data-brand="suzuki"] {
+  --brand-accent: #003da5;
+  --brand-glow: rgba(0, 61, 165, 0.18);
+}
+.catalog-page .catalog-brand-heading {
+  position: relative;
+  border-left-color: var(--brand-accent);
+}
+.catalog-page .catalog-brand-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-accent), transparent 85%);
+  transform-origin: left;
+}
+.catalog-page .product-image {
+  overflow: hidden;
+}
+.catalog-page .product-card {
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+}
+.catalog-page .product-image img {
+  transition: transform 0.35s ease;
+}
+.catalog-page .catalog-card-actions .button,
+.catalog-page .catalog-card-actions .detail-link,
+.catalog-page .catalog-color-swatch {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+.catalog-page .catalog-card-actions :focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .catalog-page .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px var(--brand-glow);
+  }
+  .catalog-page .product-card:hover .product-image img {
+    transform: scale(1.045);
+  }
+  .catalog-page .catalog-card-actions .detail-link:hover {
+    background: var(--brand-accent);
+    color: white;
+  }
+  .catalog-page .catalog-card-actions .button:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px var(--brand-glow);
+  }
+  .catalog-page .catalog-color-swatch:hover {
+    transform: scale(1.12);
+  }
+}
+.catalog-page .catalog-card-actions .button:not(:disabled):active {
+  transform: scale(0.98);
+}
+.catalog-page .catalog-reveal {
+  animation: catalog-enter 0.55s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+.catalog-page .catalog-brand-heading.catalog-reveal::after {
+  animation: catalog-line 0.75s ease both;
+}
+@keyframes catalog-enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes catalog-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .catalog-page .product-card, .catalog-page .product-image img, .catalog-page .catalog-card-actions .button, .catalog-page .catalog-card-actions .detail-link, .catalog-page .catalog-color-swatch { transition: none !important; transform: none !important; }
-  .catalog-page .catalog-reveal, .catalog-page .catalog-brand-heading.catalog-reveal::after { animation: none !important; }
+  .catalog-page .product-card,
+  .catalog-page .product-image img,
+  .catalog-page .catalog-card-actions .button,
+  .catalog-page .catalog-card-actions .detail-link,
+  .catalog-page .catalog-color-swatch {
+    transition: none !important;
+    transform: none !important;
+  }
+  .catalog-page .catalog-reveal,
+  .catalog-page .catalog-brand-heading.catalog-reveal::after {
+    animation: none !important;
+  }
 }

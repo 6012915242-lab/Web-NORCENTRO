@@ -160,8 +160,12 @@
   background: #f6f8fa;
   color: #263344;
 }
-.offer-stock strong { color: #17202d; }
-.offer-stock small { color: #66758a; }
+.offer-stock strong {
+  color: #17202d;
+}
+.offer-stock small {
+  color: #66758a;
+}
 .comprobante-venta {
   margin-bottom: 20px;
   max-width: 800px;
@@ -813,7 +817,6 @@
   .catalog-search {
     padding: 0.9rem;
   }
-
 }
 .product-card[hidden],
 #catalogo-sin-resultados[hidden] {

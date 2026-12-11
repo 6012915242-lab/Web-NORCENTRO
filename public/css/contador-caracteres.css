@@ -1,44 +1,44 @@
 /* Contador de caracteres */
 .contador-caracteres {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    width: 100%;
-    margin-top: 5px;
-    margin-bottom: 8px;
-    font-size: 12px;
-    color: #888;
-    gap: 4px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  margin-top: 5px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #888;
+  gap: 4px;
 }
 
 .contador-caracteres .cantidad {
-    font-weight: 600;
+  font-weight: 600;
 }
 
 .contador-caracteres .limite {
-    color: #999;
+  color: #999;
 }
 
 .contador-caracteres.alerta {
-    color: #d97706;
+  color: #d97706;
 }
 
 .contador-caracteres.completo {
-    color: #dc3545;
+  color: #dc3545;
 }
 
 .contador-caracteres.completo .cantidad {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 textarea.con-contador {
-    resize: vertical;
+  resize: vertical;
 }
 
 @media (max-width: 767px) {
-    .contador-caracteres {
-        font-size: 11px;
-        margin-top: 4px;
-        margin-bottom: 6px;
-    }
+  .contador-caracteres {
+    font-size: 11px;
+    margin-top: 4px;
+    margin-bottom: 6px;
+  }
 }

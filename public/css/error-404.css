@@ -1,133 +1,133 @@
 .error-404 {
-    min-height: 70vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-    background: #17191d;
-    color: white;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #17191d;
+  color: white;
 }
 
 .error-404-contenido {
-    width: 100%;
-    max-width: 650px;
-    text-align: center;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
 }
 
 .error-404-logo {
-    width: 200px;
-    max-width: 70%;
-    height: auto;
-    margin-bottom: 25px;
+  width: 200px;
+  max-width: 70%;
+  height: auto;
+  margin-bottom: 25px;
 }
 
 .error-404-numero {
-    font-size: 140px;
-    font-weight: bold;
-    line-height: 1;
-    color: #d32f2f;
-    margin: 0;
-    letter-spacing: 5px;
+  font-size: 140px;
+  font-weight: bold;
+  line-height: 1;
+  color: #d32f2f;
+  margin: 0;
+  letter-spacing: 5px;
 }
 
 .error-404-titulo {
-    font-size: 30px;
-    margin: 20px 0 12px;
-    color: #fff;
+  font-size: 30px;
+  margin: 20px 0 12px;
+  color: #fff;
 }
 
 .error-404-texto {
-    font-size: 16px;
-    line-height: 1.7;
-    color: #bbb;
-    max-width: 500px;
-    margin: 0 auto 30px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #bbb;
+  max-width: 500px;
+  margin: 0 auto 30px;
 }
 
 .error-404-botones {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .error-404-botones a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 13px 24px;
-    min-height: 45px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  min-height: 45px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
 }
 
 .error-404-inicio {
-    background-color: #c62828;
-    color: white;
+  background-color: #c62828;
+  color: white;
 }
 
 .error-404-inicio:hover {
-    background-color: #a91f1f;
-    color: white;
+  background-color: #a91f1f;
+  color: white;
 }
 
 .error-404-catalogo {
-    border: 1px solid #777;
-    color: white;
+  border: 1px solid #777;
+  color: white;
 }
 
 .error-404-catalogo:hover {
-    background-color: #333;
-    color: white;
+  background-color: #333;
+  color: white;
 }
 
 .error-404-ayuda {
-    margin-top: 30px;
-    font-size: 13px;
-    color: #999;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #999;
 }
 
 .error-404-ayuda a {
-    color: #ddd;
-    text-decoration: underline;
+  color: #ddd;
+  text-decoration: underline;
 }
 
 .error-404-botones a:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 4px;
+  outline: 2px solid white;
+  outline-offset: 4px;
 }
 
 @media (max-width: 767px) {
-    .error-404 {
-        padding: 35px 20px;
-        min-height: 65vh;
-    }
+  .error-404 {
+    padding: 35px 20px;
+    min-height: 65vh;
+  }
 
-    .error-404-numero {
-        font-size: 95px;
-    }
+  .error-404-numero {
+    font-size: 95px;
+  }
 
-    .error-404-titulo {
-        font-size: 23px;
-    }
+  .error-404-titulo {
+    font-size: 23px;
+  }
 
-    .error-404-texto {
-        font-size: 14px;
-    }
+  .error-404-texto {
+    font-size: 14px;
+  }
 
-    .error-404-logo {
-        width: 160px;
-    }
+  .error-404-logo {
+    width: 160px;
+  }
 
-    .error-404-botones {
-        flex-direction: column;
-    }
+  .error-404-botones {
+    flex-direction: column;
+  }
 
-    .error-404-botones a {
-        width: 100%;
-        box-sizing: border-box;
-    }
+  .error-404-botones a {
+    width: 100%;
+    box-sizing: border-box;
+  }
 }

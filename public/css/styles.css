@@ -1234,7 +1234,13 @@ td small {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   padding: 70px max(calc((100vw - 1240px) / 2), 6.5vw);
-  background: linear-gradient(105deg, #17191d 0%, #24272c 40%, #8b9096 75%, #d6d8da 100%);
+  background: linear-gradient(
+    105deg,
+    #17191d 0%,
+    #24272c 40%,
+    #8b9096 75%,
+    #d6d8da 100%
+  );
   color: #fff;
 }
 .home-hero:before {
@@ -1616,7 +1622,11 @@ body.page-inicio .topbar {
   z-index: 10;
   height: 94px;
   padding: 0 max(calc((100vw - 1240px) / 2), 7%);
-  background: linear-gradient(180deg, rgba(12, 14, 17, 0.78), rgba(12, 14, 17, 0.12));
+  background: linear-gradient(
+    180deg,
+    rgba(12, 14, 17, 0.78),
+    rgba(12, 14, 17, 0.12)
+  );
 }
 body.page-inicio .brand {
   background: #e21a18;
@@ -1691,7 +1701,8 @@ body.page-inicio .top-action a {
   padding: 145px max(calc((100vw - 1240px) / 2), 7%) 92px;
   color: #fff;
   background-color: #202226;
-  background-image: linear-gradient(
+  background-image:
+    linear-gradient(
       90deg,
       rgba(10, 12, 16, 0.91) 0%,
       rgba(10, 12, 16, 0.77) 33%,
@@ -2040,7 +2051,11 @@ body.page-inicio .top-action a {
     min-height: 116px;
     height: auto;
     padding: 11px 15px;
-    background: linear-gradient(180deg, rgba(10, 12, 16, 0.9), rgba(10, 12, 16, 0.16));
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 16, 0.9),
+      rgba(10, 12, 16, 0.16)
+    );
   }
   body.page-inicio .brand {
     min-width: 0;
@@ -2072,7 +2087,8 @@ body.page-inicio .top-action a {
     align-items: flex-start;
     padding: 204px 22px 45px;
     background-position: 62% center;
-    background-image: linear-gradient(
+    background-image:
+      linear-gradient(
         90deg,
         rgba(9, 11, 14, 0.9) 0%,
         rgba(9, 11, 14, 0.72) 48%,
@@ -2214,7 +2230,12 @@ body.page-inicio .footer {
   padding: 0;
   overflow: hidden;
   color: #fff;
-  background: radial-gradient(ellipse at 76% 53%, #3b4248 0, #24282c 35%, #141618 78%);
+  background: radial-gradient(
+    ellipse at 76% 53%,
+    #3b4248 0,
+    #24282c 35%,
+    #141618 78%
+  );
 }
 .home-slide.active {
   display: block;
@@ -2229,7 +2250,8 @@ body.page-inicio .footer {
   }
 }
 .home-slide.cover-slide {
-  background-image: linear-gradient(
+  background-image:
+    linear-gradient(
       90deg,
       rgba(9, 11, 14, 0.82) 0%,
       rgba(9, 11, 14, 0.66) 31%,
@@ -2458,7 +2480,11 @@ body.page-inicio .footer {
     height: auto;
     min-height: 110px;
     padding: 10px 15px;
-    background: linear-gradient(180deg, rgba(9, 11, 14, 0.84), rgba(9, 11, 14, 0));
+    background: linear-gradient(
+      180deg,
+      rgba(9, 11, 14, 0.84),
+      rgba(9, 11, 14, 0)
+    );
   }
   .home-hero {
     min-height: 780px;
@@ -2480,7 +2506,12 @@ body.page-inicio .footer {
     );
   }
   .home-slide:not(.cover-slide) {
-    background: radial-gradient(ellipse at 66% 42%, #454a4d 0, #25292c 42%, #151719 85%);
+    background: radial-gradient(
+      ellipse at 66% 42%,
+      #454a4d 0,
+      #25292c 42%,
+      #151719 85%
+    );
   }
   .home-slide:not(.cover-slide):after {
     background: linear-gradient(
